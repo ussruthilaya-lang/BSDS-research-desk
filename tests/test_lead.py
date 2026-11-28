@@ -280,7 +280,7 @@ def run_job_through_the_api(r, monkeypatch, s, plan, gather, gateway, job_id="j1
                                 args=(s, f"w{i}", stubs.claim, run, stubs.heartbeat, stubs.ack)) for i in range(n)]
     for t in threads:
         t.start()
-    return client
+    return client, threads
 
 
 def wait_final(client, job_id="j1", seconds=4.0):
@@ -303,11 +303,14 @@ def test_a_job_with_one_slow_subagent_finishes_on_time_but_incomplete_under_dead
 
     s = settings(synth_ms=1_000, gather_margin_ms=3_000)  # deadline 1.0 s, stop at 0.7 s, brief written by 0.8 s
     plan = [{"subagent_id": 0, "queries": ["fast one"]}, {"subagent_id": 1, "queries": ["slow query"]}]
-    client = run_job_through_the_api(r, monkeypatch, s, plan, "deadline_partial", gateway)
+    client, workers = run_job_through_the_api(r, monkeypatch, s, plan, "deadline_partial", gateway)
     try:
         view = wait_final(client)
     finally:
         release.set()
+        for t in workers:  # no thread may outlive the test: it would reach for a real Redis after the fixture is gone
+            t.join(timeout=5)
+    assert not any(t.is_alive() for t in workers)
     assert view["status"] == "on_time" and view["completeness"] == 0.5
     assert [sv["status"] for sv in view["subagents"]] == ["done", "running"]
     assert view["finished_at_ms"] <= int(r.hget(c.job_key("j1"), "deadline_at_ms"))  # before the deadline
@@ -319,8 +322,12 @@ def test_a_fully_successful_job_through_the_api_is_complete_under_both_policies(
         job_id = f"j-{policy}"
         s = settings(synth_ms=500, gather_margin_ms=3_000)
         plan = [{"subagent_id": i, "queries": [f"q{i} a", f"q{i} b"]} for i in range(3)]
-        client = run_job_through_the_api(r, monkeypatch, s, plan, policy, gateway, job_id=job_id, deadline_ms=20_000)
+        client, workers = run_job_through_the_api(r, monkeypatch, s, plan, policy, gateway, job_id=job_id,
+                                                  deadline_ms=20_000)
         view = wait_final(client, job_id)
+        for t in workers:
+            t.join(timeout=5)
+        assert not any(t.is_alive() for t in workers)
         assert (view["status"], view["completeness"]) == ("on_time", 1.0)
         assert all(sv["status"] == "done" and sv["steps_done"] == 2 for sv in view["subagents"])
 

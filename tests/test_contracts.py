@@ -323,3 +323,8 @@ def test_doc_says_the_heartbeat_runs_on_its_own_thread():
     assert "own thread" in section("8. Redis keys")
     row = table_row("8. Redis keys", "researchdesk.workflow.lease.heartbeat(settings, worker_id, entry_id) -> None")
     assert "own thread" in row
+
+
+def test_a_failed_subagent_records_why_in_its_hash_for_the_lead():
+    row = table_row("8. Redis keys", "rd:job:{job_id}:sub:{subagent_id}")
+    assert "`reason`" in row and "failed" in row and "lead.gather" in row

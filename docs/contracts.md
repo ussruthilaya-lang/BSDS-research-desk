@@ -247,7 +247,7 @@ final. Hosts without MCP Apps get the same data as text, so the tools never depe
 | `rd:done:{qkey}` | pub/sub channel | JSON `{"status": "ok"}` once the result is in the cache, or `{"status": "dropped", "reason": ...}` | the claimant |
 | `rd:corpus_version` | string | current corpus version (§4) | provider |
 | `rd:job:{job_id}` | hash | `status`, `n_subagents`, `done`, `failed`, `completeness`, `created_at_ms`, `finished_at_ms`, `deadline_at_ms`, `gather`, `client`, `user`, `run_id` | API, lead |
-| `rd:job:{job_id}:sub:{subagent_id}` | hash | `status`, `steps_done`, `k`, `stale_steps`, `worker_id` | runner |
+| `rd:job:{job_id}:sub:{subagent_id}` | hash | `status`, `steps_done`, `k`, `stale_steps`, `worker_id`, and `reason` (a `DropReason` value, set when `status` is `failed`; `lead.gather` reads it for the final status rule in §6) | runner |
 | `rd:ckpt:{job_id}:{subagent_id}:{step}` | string, `SET NX` | JSON `{"paper_ids": [...], "corpus_version": n, "source": "cache", "stale": false, "request_id": "..."}` (`source` as in §6; `request_id` is the provider call that produced the result, also for cache hits and merged waiters); first write wins, so writes are idempotent. `JobView.paper_ids` is built from these in step order | runner |
 | `rd:hb:{worker_id}` | string, `PX` `RD_LEASE_MS` | last heartbeat | `lease.heartbeat` |
 | `rd:metrics:{run_id}` | hash | worker-side counters (§11) | `events.count` |

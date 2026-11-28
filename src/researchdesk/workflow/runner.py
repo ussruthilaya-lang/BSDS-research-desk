@@ -335,12 +335,14 @@ def run_subagent(settings: c.Settings, task: dict, worker_id: str, dispatch: Opt
     start = resume_step(settings, job_id, sub)
     r.hset(key, mapping={"status": c.TaskStatus.RUNNING.value, "worker_id": worker_id, "k": len(queries),
                          "steps_done": start})
+    r.hdel(key, "reason")  # a task taken over after a failure starts clean
 
     def ctx_for(step):
         return _Ctx(settings, client, run_id, trace_id, job_id, sub, step, user, worker_id)
 
     def fail(step, reason):
-        r.hset(key, "status", c.TaskStatus.FAILED.value)
+        # the reason lives on the subagent hash too: the lead needs it to tell `expired` from `failed`
+        r.hset(key, mapping={"status": c.TaskStatus.FAILED.value, "reason": reason})
         _emit(ctx_for(step), c.EventName.TASK_FAILED.value, reason=reason)
         return c.TaskStatus.FAILED.value
 

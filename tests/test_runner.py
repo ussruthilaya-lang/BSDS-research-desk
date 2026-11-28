@@ -345,6 +345,7 @@ def test_a_dropped_search_fails_the_subagent_and_says_why(r):
     gw = FakeGateway(script=[None, dropped("queue_full")])
     assert run(settings(), task(r), gw) == "failed"
     assert r.hget(c.subagent_key("j1", 0), "status") == "failed"
+    assert r.hget(c.subagent_key("j1", 0), "reason") == "queue_full"  # the lead tells expired from failed by this
     assert r.exists(c.checkpoint_key("j1", 0, 0)) and not r.exists(c.checkpoint_key("j1", 0, 1))
     (failed,) = events_named(r, "task.failed")
     assert failed.fields["reason"] == "queue_full" and failed.step == 1
@@ -356,6 +357,7 @@ def test_a_task_whose_deadline_has_passed_fails_without_a_dispatch(r):
     assert run(settings(), t, gw) == "failed"
     assert gw.calls == []
     assert events_named(r, "task.failed")[0].fields["reason"] == "deadline_unmeetable"
+    assert r.hget(c.subagent_key("j1", 0), "reason") == "deadline_unmeetable"
 
 
 def test_the_remaining_deadline_shrinks_from_step_to_step(r):

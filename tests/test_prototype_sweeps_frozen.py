@@ -141,8 +141,10 @@ def test_e2_reuse_lifts_many_runs_above_the_no_reuse_ceiling_and_merging_lifts_m
     assert above == {"none": 0, "cache": 44, "cache_merge": 53}
 
 
-def test_e2_merging_matters_most_when_subagents_of_one_job_repeat_each_other():
-    """In the mostly unique pool the only overlap is inside a job, which only merging can catch."""
+def test_e2_merging_helps_in_the_mostly_unique_pool_where_the_only_overlap_is_inside_a_job():
+    """Only merging catches repeats that happen at the same moment inside one job. The gain is smallest
+    for c = 30 (fewest within-job repeats) but not monotonic in c: at N = 3 it is +0.54, +0.87, +0.16 for
+    c = 3, 9, 30, so only the c = 9 versus c = 30 comparison is pinned."""
     med = sweep.median_by(E2, lambda r: r["setting"], "complete_briefs_per_min")
     gain = {c_: med[f"reuse=cache_merge,N=3,c={c_},pool=mostly_unique"] - med[f"reuse=cache,N=3,c={c_},pool=mostly_unique"]
             for c_ in (3, 9, 30)}

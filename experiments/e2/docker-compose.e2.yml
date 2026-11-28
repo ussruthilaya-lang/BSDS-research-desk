@@ -1,0 +1,19 @@
+# Passes Experiment 2's reuse mode and time scale to every service that reads them. Used as
+#
+#   docker compose -f docker-compose.yml -f experiments/e2/docker-compose.e2.yml up -d --force-recreate
+#
+# with RD_REUSE_MODE and RD_TIME_SCALE set in the shell (experiments/e2/run_compose.py does that).
+# `environment` beats the shared config/compose.env, so no env file has to be rewritten between modes.
+x-e2-env: &e2-env
+  RD_REUSE_MODE: ${RD_REUSE_MODE:-cache_merge}
+  RD_TIME_SCALE: ${RD_TIME_SCALE:-0.1}
+
+services:
+  api:
+    environment: *e2-env
+  worker:
+    environment: *e2-env
+  gateway:
+    environment: *e2-env
+  provider:
+    environment: *e2-env

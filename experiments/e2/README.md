@@ -1,0 +1,78 @@
+# Experiment 2 on the deployed system (task S9)
+
+Runs a few Experiment 2 points on the real services and compares them with the simulator. The simulator
+sweeps 72 settings in two minutes; a deployed point takes real minutes, so three are chosen.
+
+**Status: the driver has not run against a live stack yet.** The provider and gateway services are not on
+`main`. The planning, the workload files and the comparison are tested; the Compose and AWS steps below are
+how it is meant to run.
+
+## The points
+
+| Point | Setting | Why |
+|---|---|---|
+| `base` | N=3, hot pool, c=9 | Searches repeat across jobs: where the cache lifts the ceiling most |
+| `merge` | N=3, mostly unique pool, c=9 | The only repeats are inside a job, which only merging catches |
+| `wide` | N=10, hot pool, c=9 | Wide jobs of 30 searches: 150 s of provider time each without reuse |
+
+Each point runs under all three reuse modes (`none`, `cache`, `cache_merge`) and three seeds: 27 runs.
+At `RD_TIME_SCALE=0.1` one run is about 3 real minutes plus the drain.
+
+## How simulator and deployed are counted (read this before comparing)
+
+The replay harness posts **every job in its workload file** and counts **every job that ever finishes**,
+using the run length only as the denominator of the rate. The simulator's default counts only briefs that
+finish inside the window. Compared directly, the deployed numbers would read higher for no real reason.
+
+So the reference for these points is the simulator in **drain mode** (`run_jobs(drain=True)`): only jobs
+that arrive by the end of the run, the run continues until every job has ended, and every job counts.
+`results/prototype/e2_points_sim_drain_2026-11-28.csv` holds it. The frozen window-counting sweep has the
+same settings, and the comparison prints the gap between the two as the **edge effect**: a counting
+convention (3% to 9% on these points), not a difference between the systems.
+
+## On Compose
+
+```
+pip install -e ".[dev]"
+python experiments/e2/make_workloads.py            # one workload file per point and seed (generated, not committed)
+python experiments/e2/run_compose.py --dry-run     # print every command first
+python experiments/e2/run_compose.py               # writes results/deployed/e2_compose_2026-11-28.csv
+```
+
+For each reuse mode the driver restarts the stack with `RD_REUSE_MODE` set (the mode is a service setting; the
+harness cannot switch it), waits for `/health` on the api, provider and gateway, and replays each workload.
+`experiments/e2/docker-compose.e2.yml` passes the mode and the time scale to the services, over the shared
+`config/compose.env`. A run already in the CSV is skipped, so an interrupted session resumes where it stopped.
+
+Narrow a run with `--modes`, `--points`, `--seeds`; use `--workers N` for the number of worker containers.
+
+## On AWS
+
+The same stack on EC2, per `docs/PLAN.md` section 8: EC2 only, no NAT gateway, load balancer, ElastiCache or
+RDS; the provider simulator on its own instance so the gateway-to-provider call crosses the network.
+
+- Check the credit balance in the lab console before and after each session and log it in
+  `docs/project-management/LOG.md`. Stop the instances at the end of every session.
+- Start the stack with the same two `-f` files, setting `RD_REUSE_MODE` in the shell, then run the harness from
+  a host that can reach the api, provider and Redis (`--api`, `--provider`, `--redis`).
+- Run only the points that are worth the credits (`--points base merge`), and let the resume rule carry the work
+  across sessions. Write to a separate file (`--out results/deployed/e2_aws_<date>.csv`).
+
+## Comparing
+
+```
+python experiments/e2/compare.py --deployed results/deployed/e2_compose_2026-11-28.csv --out results/deployed/e2_compare.md
+```
+
+It joins the two CSVs by setting label, takes the median over the seeds, and prints, per point,
+(deployed - simulator) / simulator. A point more than **15%** off (the proposed tolerance, contract section 12)
+needs a **measured cause** in the report. The script lists the columns where deployed differs most from the
+simulator (cache hits, merges, calls, wasted calls, expired jobs, p95) for each such point: that is where
+to look, not the cause itself. `--strict` exits 1 when any point is beyond the tolerance.
+
+Differences that real deployment brings, to check by measurement and not to assume:
+
+- the gateway adds a 5 real ms safety margin to every pacing gap (`RD_PACING_SAFETY_REAL_MS`), which is
+  1.7% of a 300 ms gap at scale 0.1, so slightly fewer calls a minute;
+- HTTP and Redis latency, and the 20 ms polling of a waiter, are real time that the simulator does not have;
+- the provider's latency jitter, if it is switched on.

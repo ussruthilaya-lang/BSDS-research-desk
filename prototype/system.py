@@ -26,7 +26,9 @@ from dataclasses import dataclass, field
 from gateway import Gateway
 from reuse import ReuseLayer
 from sim import Backend, Paper, Sim, make_corpus, query_key, search
-from workload import Job, Question, make_jobs, make_workload, repeat_fraction_across, repeat_fraction_within
+from workload import (
+    Job, JobList, Question, make_jobs, make_workload, repeat_fraction_across, repeat_fraction_within,
+)
 
 # Mirror the contract's RD_PLAN_MS, RD_SYNTH_MS and RD_GATHER_MARGIN_MS (tests/test_prototype_fanout.py
 # checks it). The one-subagent baseline passes 0 for plan and synth so it matches the frozen results.
@@ -325,6 +327,35 @@ def run_baseline(
     return summarize(system, gateway, backend, duration_s, layer)
 
 
+def jobs_for_run(
+    rate_per_min: float,
+    n_subagents: int,
+    k: int,
+    cluster_size: int,
+    pool_size: int,
+    skew: float,
+    duration_s: float = 1800.0,
+    seed: int = 0,
+    deadline_s: float = 120.0,
+    n_jobs: int | None = None,
+    within_window: bool = False,
+) -> JobList:
+    """The jobs `run_jobs` simulates, so the replay harness can be given exactly the same workload.
+
+    By default enough jobs are made to outlast the window. `within_window` keeps only the jobs that arrive
+    by the end of the run (the harness posts every job in its file) and records `duration_s` in the params.
+    """
+    if n_jobs is None:
+        n_jobs = int(rate_per_min * duration_s / 60.0 * 1.5) + 5  # enough to outlast the window
+    jobs = make_jobs(n_jobs, rate_per_min, n_subagents, k, cluster_size, pool_size, skew, deadline_s, seed)
+    if not within_window:
+        return jobs
+    kept = JobList(job for job in jobs if job.arrival <= duration_s)
+    kept.seed = jobs.seed
+    kept.params = dict(jobs.params, n_jobs=len(kept), duration_s=duration_s)
+    return kept
+
+
 def run_jobs(
     workers: int,
     rate_per_min: float,
@@ -347,18 +378,22 @@ def run_jobs(
     reuse_mode: str = "none",
     ttl_s: float = 600.0,
     slowdown: float = 1.0,
+    drain: bool = False,
 ) -> dict:
     """One run of deep-research jobs (N subagents of k searches each). `slowdown` multiplies the
-    provider's latency (Experiment 3). Counts only what finishes inside [0, duration_s]."""
+    provider's latency (Experiment 3). By default counts only what finishes inside [0, duration_s].
+
+    `drain=True` counts like the replay harness does: only jobs that arrive by the end of the run, the
+    run goes on until every job has ended, and every job counts; the rate still divides by `duration_s`.
+    It is how simulator and deployed results are compared (docs in experiments/e2/README.md)."""
     sim, backend, gateway, layer, system = _simulation(
         workers, slots_per_worker, think_time, max_queue, reuse_mode, ttl_s, latency=1.0 * slowdown,
         plan_time=plan_time, synth_time=synth_time, gather=gather, margin=margin,
     )
-    if n_jobs is None:
-        n_jobs = int(rate_per_min * duration_s / 60.0 * 1.5) + 5  # enough to outlast the window
-    jobs = make_jobs(n_jobs, rate_per_min, n_subagents, k, cluster_size, pool_size, skew, deadline_s, seed)
+    jobs = jobs_for_run(rate_per_min, n_subagents, k, cluster_size, pool_size, skew, duration_s, seed, deadline_s,
+                        n_jobs, within_window=drain)
     system.load(jobs)
-    sim.run(until=duration_s)
+    sim.run() if drain else sim.run(until=duration_s)
     result = summarize(system, gateway, backend, duration_s, layer)
     result["repeat_within"] = repeat_fraction_within(jobs)
     result["repeat_across"] = repeat_fraction_across(jobs)

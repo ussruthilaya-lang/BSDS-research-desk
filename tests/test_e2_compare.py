@@ -148,6 +148,26 @@ def test_the_command_line_writes_the_table_and_strict_fails_on_a_point_beyond_to
     assert compare.main(["--sim", str(sim_csv), "--deployed", str(dep_csv), "--out", str(out), "--strict"]) == 1
 
 
+def test_the_edge_effect_is_never_shown_as_negative_zero():
+    sim = rows(LABEL_A, [1.03] * 3)
+    p = point(compare.compare(sim, sim, window_rows=rows(LABEL_A, [1.03] * 3)))
+    assert p.edge == 0.0 and math.copysign(1.0, p.edge) == 1.0
+    assert "-0.0%" not in compare.markdown(compare.compare(sim, sim, window_rows=rows(LABEL_A, [1.03] * 3)))
+
+
+def test_the_edge_effect_on_the_deployed_points_is_between_zero_and_ten_percent():
+    """What experiments/e2/README.md says about the counting convention."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "results" / "prototype"
+    result = compare.compare(sweep.read_rows(root / "e2_points_sim_drain_2026-11-28.csv"),
+                             sweep.read_rows(root / "e2_points_sim_drain_2026-11-28.csv"),
+                             window_rows=sweep.read_rows(root / "exp2_sweep_2026-11-28.csv"))
+    edges = [p.edge for p in result.points]
+    assert len(edges) == 9 and min(edges) >= 0.0 and max(edges) == pytest.approx(0.10, abs=0.005)
+    assert "0% to 10%" in (Path(__file__).resolve().parents[1] / "experiments" / "e2" / "README.md").read_text()
+
+
 def test_the_frozen_reference_compared_with_itself_agrees_everywhere():
     from pathlib import Path
 

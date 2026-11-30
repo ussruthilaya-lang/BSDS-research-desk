@@ -97,7 +97,7 @@ def compare(sim_rows: list[dict], deployed_rows: list[dict], metric: str = "brie
         edge = _relative(sim[setting], w) if w is not None and sim[setting] else None
         out.append(PointComparison(
             setting, sim[setting], deployed[setting], diff, diff is not None and abs(diff) <= tolerance + 1e-12,
-            n_sim[setting], n_dep[setting], w, None if edge is None else -edge))
+            n_sim[setting], n_dep[setting], w, None if edge is None else 0.0 - edge))
     pending = [s for s in sim if s not in deployed]
     return Comparison(metric, tolerance, out, pending)
 

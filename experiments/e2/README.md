@@ -28,7 +28,7 @@ So the reference for these points is the simulator in **drain mode** (`run_jobs(
 that arrive by the end of the run, the run continues until every job has ended, and every job counts.
 `results/prototype/e2_points_sim_drain_2026-11-28.csv` holds it. The frozen window-counting sweep has the
 same settings, and the comparison prints the gap between the two as the **edge effect**: a counting
-convention (3% to 9% on these points), not a difference between the systems.
+convention (0% to 10% on these points: largest without reuse, and for the wide jobs), not a difference between the systems.
 
 ## On Compose
 

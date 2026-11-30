@@ -31,6 +31,74 @@ def median(rows, setting, column):
     return sweep.median_by(rows, lambda r: r["setting"], column)[setting]
 
 
+# ------------------------------------------------------------- Experiment 2 ----
+
+
+def offered(n):
+    return 1.5 * 20 / (n * 3)  # jobs a minute: 1.5 times what the provider serves without reuse
+
+
+def share(pool, cluster, mode, n):
+    """Median over the seeds of complete on-time briefs a minute, as a share of the offered jobs."""
+    setting = f"reuse={mode},N={n},c={cluster},pool={pool}"
+    return median(E2, setting, "complete_briefs_per_min") / offered(n)
+
+
+POOL_NAMES = {"mostly unique": "mostly_unique", "hot": "hot"}
+
+
+def test_e2_table_for_three_subagents_matches_the_frozen_csv():
+    rows = table_rows(REPORT / "e2-reuse.md", tuple(POOL_NAMES))
+    assert len(rows) == 6
+    for pool, cluster, none, cache, merge in rows:
+        pool, c = POOL_NAMES[pool], int(cluster)
+        assert (none, cache, merge) == tuple(f"{share(pool, c, m, 3):.2f}" for m in ("none", "cache", "cache_merge"))
+
+
+def test_e2_table_for_wide_jobs_matches_the_frozen_csv():
+    rows = table_rows(REPORT / "e2-reuse.md", ("N=10, hot, c=9", "N=10, mostly unique, c=3"))
+    assert len(rows) == 2
+    for label, none, cache, merge in rows:
+        _, pool, c = [part.strip() for part in label.split(",")]
+        pool, c = POOL_NAMES[pool], int(c.split("=")[1])
+        assert (none, cache, merge) == tuple(f"{share(pool, c, m, 10):.2f}" for m in ("none", "cache", "cache_merge"))
+
+
+def test_e2_headline_numbers_in_the_text_match_the_data():
+    text = prose(REPORT / "e2-reuse.md")
+    settings = [(p, c, n) for p in POOL_NAMES.values() for c in (3, 9, 30) for n in (1, 3, 5, 10)]
+    none_shares = [share(p, c, "none", n) for p, c, n in settings]
+    assert (f"{min(none_shares):.2f}", f"{max(none_shares):.2f}") == ("0.03", "0.18") and "0.03 to 0.18" in text
+    hot = [share("hot", c, m, n) for c in (3, 9, 30) for n in (1, 3, 5, 10) for m in ("cache", "cache_merge")]
+    assert (f"{min(hot):.2f}", f"{max(hot):.2f}") == ("0.87", "1.14") and "0.87 to 1.14" in text
+
+    above = {"none": 0, "cache": 0, "cache_merge": 0}
+    runs = 0
+    for r in E2:
+        p = sweep.parse_setting(r["setting"])
+        above[p["reuse"]] += r["complete_briefs_per_min"] > 20 / (int(p["N"]) * 3)
+        runs += p["reuse"] == "none"
+    assert runs == 72 and above == {"none": 0, "cache": 44, "cache_merge": 53}
+    assert "0 of 72" in text and "44 of 72" in text and "53 of 72" in text
+
+    gains = [round(share("mostly_unique", c, "cache_merge", 3) - share("mostly_unique", c, "cache", 3), 2) for c in (3, 9, 30)]
+    assert gains == [0.16, 0.26, 0.05] and "+0.16, +0.26 and +0.05" in text
+
+
+def test_e2_the_runs_where_merging_is_below_the_cache_are_the_four_the_text_reports():
+    by = {}
+    for r in E2:
+        p = sweep.parse_setting(r["setting"])
+        by[(p["reuse"], p["N"], p["c"], p["pool"], r["seed"])] = r["complete_briefs_per_min"]
+    worse = [(k[1:], by[("cache_merge",) + k[1:]] - v) for k, v in by.items()
+             if k[0] == "cache" and by[("cache_merge",) + k[1:]] < v - 1e-9]
+    # each key is (N, c, pool, seed)
+    assert len(worse) == 4 and all(k[0] == "1" and k[2] == "mostly_unique" for k, _ in worse)
+    assert sorted({round(-d * 30) for _, d in worse}) == [1, 2, 3]  # briefs lost in 30 minutes
+    text = prose(REPORT / "e2-reuse.md")
+    assert "4 of 72" in text and "1 to 3 briefs" in text
+
+
 # ------------------------------------------------------------- Experiment 3 ----
 
 

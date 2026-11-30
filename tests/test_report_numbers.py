@@ -99,6 +99,23 @@ def test_e2_the_runs_where_merging_is_below_the_cache_are_the_four_the_text_repo
     assert "4 of 72" in text and "1 to 3 briefs" in text
 
 
+# ----------------------------------------------- poster and blog repeat these ----
+
+E2_NUMBERS = ("0 of 72", "44 of 72", "53 of 72", "0.03 to 0.18", "0.87 to 1.14")
+E3_NUMBERS = ("18 of 18", "0 to 10 briefs", "117 late briefs", "0.61")
+SHORT_PIECES = [REPORT.parent / "poster" / "e2-e3-panels.md", REPORT.parent / "blog" / "e2-e3.md"]
+
+
+@pytest.mark.parametrize("path", SHORT_PIECES, ids=lambda p: p.parent.name)
+def test_poster_and_blog_use_the_numbers_of_the_report_and_say_what_is_pending(path):
+    text = prose(path)
+    for number in E2_NUMBERS:
+        assert number in text and number in prose(REPORT / "e2-reuse.md"), (path.name, number)
+    for number in E3_NUMBERS:
+        assert number in text and number in prose(REPORT / "e3-gather.md"), (path.name, number)
+    assert "pending" in text.lower() and "staleness" in text.lower()  # the two things not done yet
+
+
 # ------------------------------------------------------------- Experiment 3 ----
 
 

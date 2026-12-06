@@ -21,14 +21,14 @@ leases that resume a crashed subagent from its last step.
 - **Two places to run.** The simulator (`prototype/`) runs full sweeps in seconds. The deployed system
   (Docker Compose, then a few AWS points) confirms a few points of each sweep on the same workload files.
 
-## 2. Where we are (2026-12-01)
+## 2. Where we are (2026-12-05, checked against `origin/main`)
 
 | State | What |
 |---|---|
-| Merged | Contract v1 and v1.1; the simulator with jobs, fan-out, gather, cache and merge (S2, S3 and S4 without its staleness half, which waits for T1); the E1 baseline; E2 and E3 sweeps with frozen results and figures (S5); HW9 sections; the Compose file, the API, board and worker skeletons, the event helper and the replay harness |
-| Built, waiting for review | Contract v1.2; the runner (S7) and the lead (S8), tested against fakes; the E2 deployed tooling (S9); the report, poster and blog drafts (S10) |
-| On a branch, not merged | The Job API (M3) and the worker loop (M4) |
-| Not on any branch | The provider service (T4), the gateway (T5), the versioned corpus (T1), admission control (T6), leases (T7), the MCP service (T12) |
+| Merged | Contract v1 and v1.1; the simulator with jobs, fan-out, gather, cache and merge (S2, S3 and S4 without its staleness half, which waits for T1); the E1 baseline; E2 and E3 sweeps with frozen results and figures (S5); HW9 sections; the Compose file; the Job API (`POST /jobs`, `GET /jobs/{id}`, `POST /search`) and the worker loop with its heartbeat thread, which run on stubs for the runner, the lead and the leases until the real ones land; the live control room, the timeline script, the Grafana dashboard, the event helper and the replay harness |
+| Built, pushed, waiting for review | Contract v1.2; the runner (S7) and the lead (S8), tested against fakes; the E2 deployed tooling (S9) |
+| Built, on this laptop only | The report, poster and blog drafts (S10); this plan |
+| Not on the remote | The provider service (T4), the gateway (T5), the versioned corpus (T1), admission control (T6), leases (T7), the MCP service (T12). The remote has no commit from Satyaa or Muskan since 11/23 |
 
 The simulator results already say a lot: without reuse throughput collapses past the ceiling (E1 baseline and
 E2); reuse lifts it when searches overlap, and merging adds most where subagents of one job repeat each other
@@ -151,6 +151,26 @@ Out of scope, stated as limitations: consensus, configuration rollouts, data res
 | Merging was slightly below the cache alone in 4 of 72 E2 runs, cause unknown | Reported as an observation; look into it if time allows |
 
 ## 11. Open decisions
+
+**Reconcile with the team plan of 12/1** (`Research Desk team plan.pdf`, a proposal for approval). It agrees
+with section 3 on all four TA points. It differs from this plan, and from the hub and the handoff files, in
+these places, each of which needs one answer:
+
+- **Admission control in the simulator.** The 12/1 plan gives it to Muskan (Wed 12/2); S11 gives it to
+  Sruthilaya. Both edit `prototype/gateway.py` and `prototype/system.py`, so there must be one owner.
+- **E1's sweep.** The 12/1 plan keeps 4 workers and sweeps N = 1, 3, 5. The proposal and the hub promise
+  workers 1, 2 and 4, the scaling-ceiling half of E1. That half is cheap in the simulator; keep it.
+- **Owner moves.** T6 to Muskan; T7 (leases) and T12 (MCP) to Sruthilaya, Satyaa reviewing. Satyaa to confirm.
+- **Final Mastery week.** The 12/1 plan runs the Compose experiments on Mon 12/7 and the AWS ones on Tue 12/8.
+  The hub keeps the week of 12/7 free of build work.
+- **The lead (S8) is built.** The 12/1 plan schedules its `plan()` and `gather()` for 12/3 and 12/4. It needs
+  review and the contract v1.2 approval, not new work. v1.2 is in neither plan's review rotation.
+- **Provider endpoint.** The contract says `POST /search`; the 12/1 plan says `/call`. The contract wins.
+- **Its own dates.** As of 12/5 none of its Day 1 to 4 pushes (provider, gateway, admission, E1 sweep) are on the
+  remote, and the runner has no review. Either the work is local and unpushed, or the schedule has slipped.
+  The schedule needs re-baselining either way.
+
+**Earlier decisions**
 
 - Satyaa and Muskan: confirm the four changes in section 3, and the fallback in section 10.
 - Does the deployed E2 run at real speed for one point, given the AWS credits?

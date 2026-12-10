@@ -20,3 +20,9 @@ def test_the_contract_estimate_rejects_nothing_and_throughput_collapses_past_the
     assert med["workers=4,rate=6,admission=off"] < 0.5 * med["workers=4,rate=2.5,admission=off"]
     for rate in (1.5, 2.5, 6):
         assert med[f"workers=4,rate={rate:g},admission=on"] <= 1.1 * med[f"workers=4,rate={rate:g},admission=off"]
+
+
+def test_the_aws_run_has_nine_clean_rows():
+    aws = sweep.read_rows(CSV.with_name("e1_aws_2026-12-09.csv"))
+    assert len(aws) == 9
+    assert all(r["violations"] == 0 and r["wrong_briefs"] == 0 and r["rejected"] == 0 for r in aws)

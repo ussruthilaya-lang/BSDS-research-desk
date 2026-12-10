@@ -81,6 +81,22 @@ def run_point(*, workers: int, rate: float, admission: bool, scale: float, seed:
             compose(override, "down", "-v", check=False)
 
 
+def run_remote_point(*, workers: int, rate: float, admission: bool, scale: float, seed: int, out: Path,
+                     api: str, provider: str, redis_url: str) -> None:
+    """One replay against a stack that is already running (AWS): same workload, nothing is restarted.
+
+    The stack keeps its own settings (time scale, admission, workers); `scale`, `workers` and `admission` only label the row.
+    """
+    run_id = f"e1-aws-w{workers}-r{rate:g}-{'on' if admission else 'off'}-s{seed}"
+    with tempfile.TemporaryDirectory() as tmp:
+        wl = Path(tmp) / "workload.json"
+        wl.write_text(build_workload(rate, seed))
+        subprocess.run([sys.executable, "-m", "harness.replay", str(wl), "--run-id", run_id, "--setting",
+                        setting_label(workers, rate, admission), "--seed", str(seed), "--out", str(out),
+                        "--scale", str(scale), "--api", api, "--provider", provider, "--redis", redis_url],
+                       cwd=REPO, check=True, stdout=subprocess.DEVNULL)
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--out", type=Path, required=True)
@@ -89,12 +105,18 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--rates", default="1.5,2.5,6")
     p.add_argument("--admission", default="off,on")
     p.add_argument("--seeds", default="0,1,2")
+    p.add_argument("--remote", nargs=3, metavar=("API", "PROVIDER", "REDIS"),
+                   help="replay against a running stack (AWS) instead of starting Compose; admission is whatever it runs")
     a = p.parse_args(argv)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     for rate in (float(x) for x in a.rates.split(",")):
         for mode in a.admission.split(","):
             for seed in (int(x) for x in a.seeds.split(",")):
                 print(f"point: workers={a.workers} rate={rate:g} admission={mode} seed={seed}", flush=True)
+                if a.remote:
+                    run_remote_point(workers=a.workers, rate=rate, admission=(mode == "on"), scale=a.scale, seed=seed,
+                                     out=a.out, api=a.remote[0], provider=a.remote[1], redis_url=a.remote[2])
+                    continue
                 run_point(workers=a.workers, rate=rate, admission=(mode == "on"), scale=a.scale, seed=seed, out=a.out)
     rows = list(csv.DictReader(a.out.open()))
     print(f"wrote {a.out} ({len(rows)} rows)")

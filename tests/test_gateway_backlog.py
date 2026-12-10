@@ -132,3 +132,14 @@ def test_http_admit_estimates_rise_with_each_admitted_job_and_the_event_carries_
     assert [o["admitted"] for o in out] == [True, True, True, True, False]
     evs = [c.EventRecord.from_json(f[c.EVENT_FIELD]) for _i, f in r.xrange(c.EVENT_STREAM)]
     assert [e.fields["calls_ahead"] for e in evs if e.event == "gateway.admission"] == [0, 9, 18, 27, 36]
+
+
+def test_the_admit_endpoint_runs_on_the_event_loop_not_in_a_worker_thread():
+    """admit() adds and deletes entries of the backlog ledger; two threads doing that at once can raise
+    'dictionary changed size during iteration', and the dispatcher edits the same ledger on the loop."""
+    import inspect
+
+    from researchdesk.gateway import app as gateway_app
+
+    source = inspect.getsource(gateway_app.create_app)
+    assert "async def post_admit" in source

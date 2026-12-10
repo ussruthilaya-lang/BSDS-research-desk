@@ -34,12 +34,16 @@ DEFAULT_PLAN_TIME = 2.0
 DEFAULT_SYNTH_TIME = 4.0
 DEFAULT_MARGIN = 5.0
 GATHER_POLICIES = ("wait_all", "deadline_partial")
+# Admission control (contract section 5, section 6 step 2). `on` is the contract's estimate: the job's calls plus
+# the gateway queue depth, times the pacing gap. `backlog` counts instead every call the admitted jobs still have
+# to make, which includes tasks that are waiting for a worker slot (the gateway queue cannot see those).
+ADMISSION_MODES = ("off", "on", "backlog")
 
 
 @dataclass(frozen=True)
 class Outcome:
     qid: int
-    status: str  # "on_time" | "late" | "expired" | "failed"  ("rejected" = refused at admission, not modelled yet)
+    status: str  # "on_time" | "late" | "expired" | "failed" | "rejected" (refused at admission, no provider call)
     finish: float  # when the brief was written
     latency: float
     correct: bool
@@ -62,7 +66,7 @@ def job_status(done: int, failure_reasons: list, brief_time: float, deadline: fl
     return "expired"
 
 
-@dataclass
+@dataclass(eq=False)  # compared by identity, so tasks can sit in a set
 class _Task:
     job: "_Job"
     index: int
@@ -98,9 +102,13 @@ class System:
         synth_time: float = 0.0,
         gather: str = "wait_all",
         margin: float = DEFAULT_MARGIN,
+        admission: str = "off",
+        expected_hit_rate: float = 0.0,  # the Job API sends 0 (conservative)
     ):
         if gather not in GATHER_POLICIES:
             raise ValueError(f"gather must be one of {GATHER_POLICIES}, got {gather!r}")
+        if admission not in ADMISSION_MODES:
+            raise ValueError(f"admission must be one of {ADMISSION_MODES}, got {admission!r}")
         if synth_time > margin:
             raise ValueError("synth_time must not exceed the gather margin (the brief has to fit inside it)")
         self.sim = sim
@@ -111,6 +119,9 @@ class System:
         self.synth_time = synth_time
         self.gather = gather
         self.margin = margin
+        self.admission = admission
+        self.expected_hit_rate = expected_hit_rate
+        self.open_tasks: set[_Task] = set()  # admitted tasks that are not done, failed or expired
         self.free_slots = n_workers * slots_per_worker
         self.pending: deque[_Task] = deque()  # subagent tasks waiting for a free worker slot
         self.max_pending = 0
@@ -137,12 +148,33 @@ class System:
         else:
             self._enqueue(job)
 
+    def estimate(self, item) -> float:
+        """Seconds the job needs at the gateway: (its calls + the calls ahead of it) x the pacing gap."""
+        job = item if isinstance(item, _Job) else self._as_job(item)
+        k = max(len(queries) for queries in job.subagents)
+        calls = len(job.subagents) * k * (1.0 - self.expected_hit_rate)
+        if self.admission == "backlog":
+            ahead = sum(len(t.queries) - len(t.results) for t in self.open_tasks)
+        else:
+            ahead = self.gateway.depth
+        return (calls + ahead) * self.gateway.backend.pacing
+
+    def _reject(self, job: _Job) -> None:
+        """Refused at admission: final at once, and no task, so no provider call."""
+        job.stopped = True  # the deadline_partial timer set at arrival must not write a second outcome
+        now = self.sim.now
+        self.outcomes.append(Outcome(job.id, "rejected", now, now - job.arrival, False, 0.0, len(job.subagents)))
+
     def _enqueue(self, job: _Job) -> None:
         if job.stopped:  # the gather already gave up while the lead was still planning
+            return
+        if self.admission != "off" and self.estimate(job) > job.deadline - self.sim.now:
+            self._reject(job)
             return
         for index, queries in enumerate(job.subagents):
             task = _Task(job, index, queries)
             job.tasks.append(task)
+            self.open_tasks.add(task)
             self.pending.append(task)
         self.max_pending = max(self.max_pending, len(self.pending))
         self._assign()
@@ -188,6 +220,7 @@ class System:
 
     def _end(self, task: _Task, status: str, reason: str | None) -> None:
         task.status, task.reason = status, reason
+        self.open_tasks.discard(task)
         job = task.job
         job.terminal += 1
         if job.terminal == len(job.subagents):
@@ -307,6 +340,7 @@ def run_baseline(
     n_questions: int | None = None,
     reuse_mode: str = "none",
     ttl_s: float = 600.0,
+    admission: str = "off",
 ) -> dict:
     """One run of one-subagent jobs (no reuse unless `reuse_mode` says so). Counts only what finishes
     inside [0, duration_s].
@@ -314,7 +348,7 @@ def run_baseline(
     `n_questions` fixes the number of jobs (a burst); by default enough arrive to outlast the window.
     """
     sim, backend, gateway, layer, system = _simulation(
-        workers, slots_per_worker, think_time, max_queue, reuse_mode, ttl_s
+        workers, slots_per_worker, think_time, max_queue, reuse_mode, ttl_s, admission=admission
     )
     if n_questions is None:
         n_questions = int(rate_per_min * duration_s / 60.0 * 1.5) + 5  # enough to outlast the window
@@ -347,12 +381,14 @@ def run_jobs(
     reuse_mode: str = "none",
     ttl_s: float = 600.0,
     slowdown: float = 1.0,
+    admission: str = "off",
 ) -> dict:
     """One run of deep-research jobs (N subagents of k searches each). `slowdown` multiplies the
     provider's latency (Experiment 3). Counts only what finishes inside [0, duration_s]."""
     sim, backend, gateway, layer, system = _simulation(
         workers, slots_per_worker, think_time, max_queue, reuse_mode, ttl_s, latency=1.0 * slowdown,
         plan_time=plan_time, synth_time=synth_time, gather=gather, margin=margin,
+        admission=admission,
     )
     if n_jobs is None:
         n_jobs = int(rate_per_min * duration_s / 60.0 * 1.5) + 5  # enough to outlast the window

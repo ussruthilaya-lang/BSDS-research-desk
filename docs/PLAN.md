@@ -160,7 +160,7 @@ these places, each of which needs one answer:
   Sruthilaya. Both edit `prototype/gateway.py` and `prototype/system.py`, so there must be one owner.
 - **E1's sweep.** The 12/1 plan keeps 4 workers and sweeps N = 1, 3, 5. The proposal and the hub promise
   workers 1, 2 and 4, the scaling-ceiling half of E1. That half is cheap in the simulator; keep it.
-- **Owner moves.** T6 to Muskan; T7 (leases) and T12 (MCP) to Sruthilaya, Satyaa reviewing. Satyaa to confirm.
+- **Owner moves.** T6 to Muskan. T7 (leases) and T12 (MCP) were proposed for Sruthilaya; **changed 12/9 (proposed by Muskan, Satyaa and Sruthilaya to confirm): both stay with Satyaa**, as in `docs/handoff/satyaa.md`, so one person presents leases and E4 together. Sruthilaya has already written and merged the lease code (`lease.py`, #48), so Satyaa takes it over as it stands and Sruthilaya reviews the MCP server.
 - **Final Mastery week.** The 12/1 plan runs the Compose experiments on Mon 12/7 and the AWS ones on Tue 12/8.
   The hub keeps the week of 12/7 free of build work.
 - **The lead (S8) is built.** The 12/1 plan schedules its `plan()` and `gather()` for 12/3 and 12/4. It needs

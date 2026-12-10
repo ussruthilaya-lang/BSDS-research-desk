@@ -65,3 +65,22 @@ Table: `results/e1/e1_sim_vs_deployed_2026-12-09.md` (`python -m experiments.e1.
   runs count briefs of jobs that arrive in the last two minutes, which the simulator does not (see the driver's
   docstring). No cause is measured here, so treat the wasted-call match at 1.5 and 2.5 jobs a minute as unexplained.
 - **Limits.** One workers setting (4), three rates, one laptop, scale 0.1. Workers 1 and 2 and the AWS points are not run.
+
+## Deployed on AWS (4 workers, scale 0.1, 2026-12-09)
+
+`deploy/up.sh` (#71): a `t3.small` for the provider and a `t3.large` for redis, gateway, api and 4 workers, us-east-1. The
+replay ran from this laptop against their public addresses, so the runs include real network delay (the Compose runs did not).
+The stack was left on its default admission setting (`on`, the contract estimate), so all rows are labelled `admission=on`.
+Data: `results/e1/e1_aws_2026-12-09.csv` (9 rows, violations 0, wrong briefs 0, rejected 0). Table: `results/e1/e1_sim_vs_aws_2026-12-09.md`.
+
+| Jobs/min | AWS briefs/min | Compose | Simulator | AWS vs simulator |
+|---|---|---|---|---|
+| 1.5 | 1.53 | 1.47 | 1.37 | +12% |
+| 2.5 | 1.70 | 1.53 | 1.53 | +11% |
+| 6 | 0.57 | 0.47 | 0.43 | **+31%, over the 15% tolerance** |
+
+- The collapse past the ceiling holds on AWS (0.57 at 6 jobs a minute against 1.70 at 2.5), and the contract estimate again rejects 0 jobs.
+- **The rate-6 point is 31% above the simulator. No cause is measured.** One run (seed 2) had to be redone under a new run id
+  (`-retry`) after the API dropped a connection while 180 jobs were posted at once; the median of the three includes it.
+- Limits: one laptop as the load generator, one workers setting, 3 rates, 3 seeds, admission was not switched off on AWS.
+- Cost: balance read $8.20 before and $8.20 after (the lab page may lag); the instances ran about 1.5 hours, roughly $0.15.

@@ -39,6 +39,7 @@ class FakeProvider:
         self.latency_sim_ms, self.fail, self.hold, self.late_first_ms = latency_sim_ms, fail, hold, late_first_ms
         self.fail_first = fail_first  # fail this many calls, then succeed
         self.starts, self.ids, self.in_flight, self.max_in_flight = [], [], 0, 0
+        self.keys, self.users = [], []  # what each call asked for, and for whom
 
     async def __call__(self, request_id, r_):
         if self.late_first_ms and not self.starts:  # the first request takes a while to reach the provider
@@ -47,6 +48,8 @@ class FakeProvider:
         self.max_in_flight = max(self.max_in_flight, self.in_flight)
         self.starts.append(time.monotonic() * 1000)
         self.ids.append(request_id)
+        self.keys.append(r_.key)
+        self.users.append(r_.user)
         if self.hold is not None:
             await self.hold.wait()
         await asyncio.sleep(self.latency_sim_ms * SCALE / 1000)
@@ -195,7 +198,7 @@ def test_a_full_queue_drops_with_queue_full():
         await asyncio.sleep(0.02)  # it is now in flight, held
         queued = [asyncio.create_task(gw.dispatch(req(key=f"q{i}"))) for i in range(2)]
         await asyncio.sleep(0.01)
-        overflow = await gw.dispatch(req(key="overflow"))
+        overflow = await asyncio.wait_for(gw.dispatch(req(key="overflow")), 1)  # a missing drop fails, not hangs
         hold.set()
         done = await asyncio.gather(first, *queued)
         return overflow, done

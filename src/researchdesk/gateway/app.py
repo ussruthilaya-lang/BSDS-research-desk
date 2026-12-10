@@ -1,4 +1,4 @@
-"""Gateway service (contract section 5): POST /dispatch, GET /health, GET /metrics.
+"""Gateway service (contract section 5): POST /dispatch, POST /admit, GET /health, GET /metrics.
 
 POST /dispatch holds the HTTP request open until the result or a drop, so a caller's HTTP timeout
 must be longer than its deadline (converted to real time).
@@ -82,6 +82,18 @@ def create_app(settings: c.Settings, send=None) -> FastAPI:
             code = 429 if res.reason == c.DropReason.USER_QUOTA.value else 503
         return JSONResponse(res.to_dict(), status_code=code)
 
+    @app.post("/admit")
+    def post_admit(payload: dict = Body(...)):
+        try:
+            req = c.AdmitRequest.from_dict(payload)
+        except ValueError as err:
+            _bad(str(err))
+        if req.n_subagents < 1 or req.k < 1 or req.deadline_ms < 0 or not 0 <= req.expected_hit_rate <= 1:
+            _bad("n_subagents and k must be at least 1, deadline_ms not negative, expected_hit_rate in [0, 1]")
+        if not c.valid_user(req.user):
+            _bad("user must match [a-z0-9-]{1,32}")
+        return holder["gateway"].admit(req).to_dict()  # always 200: the answer is in `admitted`
+
     @app.get("/metrics")
     def metrics():
         g = holder["gateway"]
@@ -90,6 +102,9 @@ def create_app(settings: c.Settings, send=None) -> FastAPI:
         lines += [f'rd_gateway_calls_total{{run_id="{run}"}} {n}' for run, n in sorted(g.calls.items())]
         lines.append("# TYPE rd_gateway_retries_total counter")
         lines += [f'rd_gateway_retries_total{{run_id="{run}"}} {n}' for run, n in sorted(g.retries.items())]
+        lines.append("# TYPE rd_admission_total counter")
+        lines += [f'rd_admission_total{{run_id="{run}",decision="{decision}"}} {n}'
+                  for (run, decision), n in sorted(g.admissions.items())]
         lines.append("# TYPE rd_gateway_drops_total counter")
         lines += [f'rd_gateway_drops_total{{run_id="{run}",reason="{reason}"}} {n}'
                   for (run, reason), n in sorted(g.drops.items())]

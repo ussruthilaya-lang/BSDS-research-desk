@@ -15,15 +15,18 @@ import math
 import random
 import time
 import uuid
-from collections import Counter, deque
+from collections import Counter, defaultdict, deque
 from dataclasses import dataclass
 from typing import Awaitable, Callable
 
 from researchdesk import contracts as c
+from researchdesk.gateway import admission
+from researchdesk.gateway.queueing import make_queue
 from researchdesk.metrics import events
 
 SERVICE = "gateway"
 LATENCY_WINDOW = 100  # the p95 estimate looks at the last 100 provider latencies
+SIM_MINUTE_MS = 60_000  # the per-user quota counts calls in a rolling simulated minute
 
 
 @dataclass
@@ -43,6 +46,7 @@ class _Pending:
     arrived_ms: float  # monotonic real ms
     deadline_ms: float  # absolute, monotonic real ms
     failures: int = 0  # provider attempts that failed so far
+    unsent: bool = False  # waiting for its next provider call (queued, or in a retry backoff)
 
 
 def nearest_rank_p95(values: list[float]) -> float:
@@ -56,7 +60,7 @@ class Gateway:
         self.settings = settings
         self._send = send
         self._mono_ms = mono_ms or (lambda: time.monotonic() * 1000)
-        self.queue: deque[_Pending] = deque()
+        self.queue = make_queue(settings.queue_policy)
         self._wake = asyncio.Event()
         self._next_allowed_ms = 0.0  # earliest monotonic real ms the next call may start
         self._latencies: deque[float] = deque(maxlen=LATENCY_WINDOW)  # simulated ms
@@ -65,6 +69,10 @@ class Gateway:
         self.retries: Counter[str] = Counter()  # run_id -> retries scheduled
         self._rng = random.Random(settings.seed)  # retry backoff
         self._timers: set[asyncio.Task] = set()  # backoff waits in progress
+        self._sent: defaultdict[str, deque[float]] = defaultdict(deque)  # user -> send times, monotonic real ms
+        self._unsent: Counter[str] = Counter()  # user -> requests waiting for a provider call
+        self._queued_by_user: Counter[str] = Counter()  # user -> requests in the queue itself
+        self.admissions: Counter[tuple[str, str]] = Counter()  # (run_id, decision) -> /admit answers
         self.last_run_id = settings.run_id
         self._task: asyncio.Task | None = None
 
@@ -112,15 +120,55 @@ class Gateway:
         self.last_run_id = req.run_id
         now = self._mono_ms()
         pending = _Pending(req, asyncio.get_running_loop().create_future(), now, now + self._real(req.deadline_ms))
+        if self._over_user_quota(req.user, now):
+            self._drop(pending, c.DropReason.USER_QUOTA)
+            return pending.future.result()
         if len(self.queue) >= self.settings.queue_max:
             self._drop(pending, c.DropReason.QUEUE_FULL)
             return pending.future.result()
-        self.queue.append(pending)
+        self._set_unsent(pending, True)
+        self._enqueue(pending)
         self._emit(c.EventName.GATEWAY_QUEUED.value, req, depth=len(self.queue))
         self._wake.set()
         return await pending.future  # a caller that gives up cancels the future; the loop skips it
 
+    # ------------------------------------------------- per-user quotas ---
+
+    def _calls_in_window(self, user: str, now: float) -> int:
+        """Provider calls sent for `user` in the last simulated minute."""
+        sent = self._sent[user]
+        cutoff = now - self._real(SIM_MINUTE_MS)
+        while sent and sent[0] <= cutoff:
+            sent.popleft()
+        return len(sent)
+
+    def _over_user_quota(self, user: str, now: float) -> bool:
+        """At arrival: would this request push the user past either per-user limit?
+
+        Calls already sent in the window plus requests still waiting for a call is what the user is about
+        to use. The queue limit counts only requests sitting in the queue.
+        """
+        cap, queue_cap = self.settings.user_calls_per_min, self.settings.user_queue_max
+        if cap > 0 and self._calls_in_window(user, now) + self._unsent[user] >= cap:
+            return True
+        return queue_cap > 0 and self._queued_by_user[user] >= queue_cap
+
+    def _set_unsent(self, p: _Pending, unsent: bool) -> None:
+        if p.unsent != unsent:
+            self._unsent[p.req.user] += 1 if unsent else -1
+            p.unsent = unsent
+
+    def _enqueue(self, p: _Pending) -> None:
+        self.queue.append(p)
+        self._queued_by_user[p.req.user] += 1
+
+    def _dequeue(self) -> _Pending:
+        p = self.queue.popleft()
+        self._queued_by_user[p.req.user] -= 1
+        return p
+
     def _drop(self, p: _Pending, reason: c.DropReason) -> None:
+        self._set_unsent(p, False)
         self.drops[(p.req.run_id, reason.value)] += 1
         self._emit(c.EventName.GATEWAY_DROPPED.value, p.req, reason=reason.value)
         if not p.future.done():
@@ -139,8 +187,9 @@ class Gateway:
             if wait_ms > 0:
                 await asyncio.sleep(wait_ms / 1000)
                 continue  # look again: the queue may have changed while we waited
-            p = self.queue.popleft()
+            p = self._dequeue()
             if p.future.done():  # the caller gave up while it was queued
+                self._set_unsent(p, False)
                 continue
             await self._attempt(p)
 
@@ -150,6 +199,12 @@ class Gateway:
         if self._sim(p.deadline_ms - now) < self.p95_sim_ms():
             self._drop(p, c.DropReason.DEADLINE_UNMEETABLE)
             return
+        cap = self.settings.user_calls_per_min
+        if cap > 0 and self._calls_in_window(p.req.user, now) >= cap:  # a retry can push a user over: stop it here
+            self._drop(p, c.DropReason.USER_QUOTA)
+            return
+        self._set_unsent(p, False)
+        self._sent[p.req.user].append(now)
         self._next_allowed_ms = now + self._real(self.settings.pacing_ms) + self.settings.pacing_safety_real_ms
         request_id = uuid.uuid4().hex
         queue_wait = self._sim(now - p.arrived_ms)
@@ -192,6 +247,7 @@ class Gateway:
             self._drop(p, c.DropReason.PROVIDER_ERROR)
             return
         self.retries[p.req.run_id] += 1
+        self._set_unsent(p, True)
         self._emit(c.EventName.GATEWAY_RETRY.value, p.req, attempt=p.failures, backoff_ms=round(backoff, 1))
         timer = asyncio.get_running_loop().create_task(self._requeue_after(p, self._real(backoff) / 1000))
         self._timers.add(timer)
@@ -205,7 +261,23 @@ class Gateway:
         """
         await asyncio.sleep(delay_s)
         if p.future.done():
+            self._set_unsent(p, False)
             return
-        self.queue.append(p)
+        self._enqueue(p)
         self._emit(c.EventName.GATEWAY_QUEUED.value, p.req, depth=len(self.queue), retry=p.failures)
         self._wake.set()
+
+    # -------------------------------------------------------- admission ---
+
+    def admit(self, req: c.AdmitRequest) -> c.AdmitResult:
+        """POST /admit: estimate the job against the current queue depth and say yes or no."""
+        result = admission.decide(self.settings, req, len(self.queue))
+        decision = "admitted" if result.admitted else "rejected"
+        self.admissions[(self.last_run_id, decision)] += 1
+        # AdmitRequest carries no client or run id (contract gap): the event uses the run id of the latest
+        # dispatch and client `test`, so it is for the live board, not for measured counts.
+        events.emit(self.settings, c.EventRecord(
+            ts_ms=events.now_ms(self.settings), run_id=self.last_run_id, client=c.Client.TEST.value, service=SERVICE,
+            event=c.EventName.GATEWAY_ADMISSION.value, job_id=req.job_id, user=req.user,
+            fields={"admitted": result.admitted, "estimated_ms": result.estimated_ms, "reason": result.reason}))
+        return result

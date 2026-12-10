@@ -271,7 +271,7 @@ class Gateway:
 
     def admit(self, req: c.AdmitRequest) -> c.AdmitResult:
         """POST /admit: estimate the job against the current queue depth and say yes or no."""
-        result = admission.decide(self.settings, req, len(self.queue))
+        result = admission.decide(req, self.settings, len(self.queue))
         decision = "admitted" if result.admitted else "rejected"
         self.admissions[(self.last_run_id, decision)] += 1
         # AdmitRequest carries no client or run id (contract gap): the event uses the run id of the latest

@@ -221,27 +221,27 @@ def areq(**kw):
 
 def test_the_estimate_is_calls_plus_queue_depth_times_the_pacing_gap():
     s = c.Settings(pacing_ms=3000)
-    assert admission.estimate_ms(s, areq(), 0) == 27_000  # 9 calls
-    assert admission.estimate_ms(s, areq(), 10) == 57_000  # 9 + 10 queued
-    assert admission.estimate_ms(s, areq(expected_hit_rate=0.5), 0) == 13_500  # 4.5 calls
+    assert admission.estimate_ms(areq(), s, 0) == 27_000  # 9 calls
+    assert admission.estimate_ms(areq(), s, 10) == 57_000  # 9 + 10 queued
+    assert admission.estimate_ms(areq(expected_hit_rate=0.5), s, 0) == 13_500  # 4.5 calls
 
 
 def test_reject_when_the_estimate_exceeds_the_deadline():
     s = c.Settings()
-    ok = admission.decide(s, areq(deadline_ms=27_000), 0)
+    ok = admission.decide(areq(deadline_ms=27_000), s, 0)
     assert (ok.admitted, ok.estimated_ms, ok.reason) == (True, 27_000, None)  # equal is fine
-    no = admission.decide(s, areq(deadline_ms=26_999), 0)
-    assert (no.admitted, no.reason) == (False, "deadline_unmeetable")
-    assert not admission.decide(s, areq(deadline_ms=120_000), 40).admitted  # a deep queue pushes it over
+    no = admission.decide(areq(deadline_ms=26_999), s, 0)
+    assert (no.admitted, no.reason) == (False, "admission_rejected")
+    assert not admission.decide(areq(deadline_ms=120_000), s, 40).admitted  # a deep queue pushes it over
 
 
 def test_reject_with_user_quota_when_the_job_alone_needs_more_calls_than_the_cap_allows():
     s = c.Settings(user_calls_per_min=8)
     # 15 calls; a 2 minute deadline allows 16, a 1 minute deadline allows 8
-    assert admission.decide(s, areq(n_subagents=3, k=5, deadline_ms=120_000), 0).admitted
-    res = admission.decide(s, areq(n_subagents=3, k=5, deadline_ms=60_000), 0)
+    assert admission.decide(areq(n_subagents=3, k=5, deadline_ms=120_000), s, 0).admitted
+    res = admission.decide(areq(n_subagents=3, k=5, deadline_ms=60_000), s, 0)
     assert (res.admitted, res.reason) == (False, "user_quota")
-    assert admission.decide(c.Settings(user_calls_per_min=0), areq(n_subagents=3, k=5, deadline_ms=120_000), 0).admitted
+    assert admission.decide(areq(n_subagents=3, k=5, deadline_ms=120_000), c.Settings(user_calls_per_min=0), 0).admitted
 
 
 def test_gateway_admit_uses_the_live_queue_depth():
@@ -269,7 +269,7 @@ def test_http_admit_answers_200_either_way_counts_and_emits(r):
         text = client.get("/metrics").text
     assert yes.status_code == no.status_code == 200
     assert c.AdmitResult.from_dict(yes.json()).admitted and not c.AdmitResult.from_dict(no.json()).admitted
-    assert no.json()["reason"] == "deadline_unmeetable"
+    assert no.json()["reason"] == "admission_rejected"
     assert 'rd_admission_total{run_id="t",decision="admitted"} 1' in text
     assert 'rd_admission_total{run_id="t",decision="rejected"} 1' in text
     evs = [c.EventRecord.from_json(f[c.EVENT_FIELD]) for _i, f in r.xrange(c.EVENT_STREAM)]

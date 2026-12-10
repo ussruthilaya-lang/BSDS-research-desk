@@ -7,7 +7,8 @@ requires-python = ">=3.11"
 # redis: the shared state, task stream and event stream (contract section 8)
 # httpx: the gateway calls the provider with it, and the runner and the Job API call the gateway (it was
 # only in the dev extra, so those service containers failed to import it)
-dependencies = ["redis", "fastapi", "uvicorn", "httpx"]
+# mcp: the public MCP server (contract section 7). Version 2 renamed FastMCP to MCPServer, so stay on 2.x.
+dependencies = ["redis", "fastapi", "uvicorn", "httpx", "mcp>=2,<3"]
 
 [project.optional-dependencies]
 # pytest runs the suite; fakeredis tests Redis code without a server; httpx is needed by FastAPI TestClient

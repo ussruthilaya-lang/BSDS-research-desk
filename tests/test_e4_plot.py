@@ -2,8 +2,12 @@
 import csv
 import math
 
-from experiments.e4 import plot
-from experiments.e4.run import COLUMNS
+import pytest
+
+pytest.importorskip("matplotlib")  # not a project dependency (CI does not install it): skip, as the other plot tests do
+
+from experiments.e4 import plot  # noqa: E402
+from experiments.e4.run import COLUMNS  # noqa: E402
 
 
 def row(**kw):

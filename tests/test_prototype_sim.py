@@ -60,3 +60,59 @@ def test_backend_returns_the_deterministic_result():
     sim.at(0.0, backend.call, "raft", got.append)
     sim.run()
     assert got == [search(corpus, "raft")]
+
+
+# ---- T1: versioned corpus and seeded latency jitter (contract section 4) ----
+
+
+def test_search_version_zero_equals_the_old_ranking():
+    corpus = make_corpus(100)
+    assert search(corpus, "raft", version=0) == search(corpus, "raft")
+
+
+def test_search_changes_after_a_version_bump_and_stays_deterministic():
+    corpus = make_corpus(100)
+    assert search(corpus, "raft", version=1) != search(corpus, "raft", version=0)
+    assert search(corpus, "raft", version=1) == search(corpus, "raft", version=1)
+    assert search(corpus, "raft", version=2) != search(corpus, "raft", version=1)
+
+
+def _latencies(seed, jitter, n=8):
+    sim, got = Sim(), []
+    backend = Backend(sim, make_corpus(50), latency=1.0, jitter=jitter, seed=seed)
+    for i in range(n):
+        sim.at(i * 3.0, backend.call, f"q{i}", lambda r, i=i: got.append(round(sim.now - i * 3.0, 9)))
+    sim.run()
+    return got
+
+
+def test_same_seed_gives_the_same_latencies_and_another_seed_does_not():
+    assert _latencies(7, 0.5) == _latencies(7, 0.5)
+    assert _latencies(7, 0.5) != _latencies(8, 0.5)
+
+
+def test_jitter_stays_within_the_band_and_zero_jitter_is_the_fixed_latency():
+    assert all(0.5 - 1e-9 <= x <= 1.5 + 1e-9 for x in _latencies(3, 0.5, n=40))
+    assert _latencies(3, 0.0) == [1.0] * 8
+
+
+def test_backend_version_rises_on_schedule_and_results_follow_it():
+    sim, got = Sim(), []
+    corpus = make_corpus(50)
+    backend = Backend(sim, corpus, version_every=10.0)
+    assert backend.corpus_version() == 0
+    sim.at(0.0, backend.call, "raft", got.append)
+    sim.at(25.0, backend.call, "raft", got.append)  # two bumps later: version 2
+    sim.run()
+    assert [r.corpus_version for r in got] == [0, 2]
+    assert got[0] == search(corpus, "raft", version=0)
+    assert got[1] == search(corpus, "raft", version=2)
+    assert got[0] != got[1]
+
+
+def test_backend_without_version_every_never_bumps():
+    sim = Sim()
+    backend = Backend(sim, make_corpus(10))
+    sim.run(until=1000.0)
+    sim.now = 1000.0
+    assert backend.corpus_version() == 0

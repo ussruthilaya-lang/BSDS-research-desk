@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import math
+import random
 import time
 import uuid
 from collections import Counter, deque
@@ -41,6 +42,7 @@ class _Pending:
     future: asyncio.Future
     arrived_ms: float  # monotonic real ms
     deadline_ms: float  # absolute, monotonic real ms
+    failures: int = 0  # provider attempts that failed so far
 
 
 def nearest_rank_p95(values: list[float]) -> float:
@@ -60,6 +62,9 @@ class Gateway:
         self._latencies: deque[float] = deque(maxlen=LATENCY_WINDOW)  # simulated ms
         self.calls: Counter[str] = Counter()  # run_id -> provider calls sent
         self.drops: Counter[tuple[str, str]] = Counter()  # (run_id, reason) -> drops
+        self.retries: Counter[str] = Counter()  # run_id -> retries scheduled
+        self._rng = random.Random(settings.seed)  # retry backoff
+        self._timers: set[asyncio.Task] = set()  # backoff waits in progress
         self.last_run_id = settings.run_id
         self._task: asyncio.Task | None = None
 
@@ -91,6 +96,8 @@ class Gateway:
         self._task = asyncio.get_running_loop().create_task(self._run())
 
     async def stop(self) -> None:
+        for timer in list(self._timers):
+            timer.cancel()
         if self._task is not None:
             self._task.cancel()
             try:
@@ -168,5 +175,37 @@ class Gateway:
                 status="ok", key=p.req.key, paper_ids=res.paper_ids, queue_wait_ms=queue_wait, provider_ms=provider_ms,
                 corpus_version=res.corpus_version, request_id=request_id))
 
+    def backoff_sim_ms(self, failures: int) -> float:
+        """Uniform between 0 and min(RD_PACING_MS x 2^failures, 4 x RD_PACING_MS), in simulated ms."""
+        pacing = self.settings.pacing_ms
+        return self._rng.uniform(0, min(pacing * 2**failures, 4 * pacing))
+
     def _on_provider_error(self, p: _Pending) -> None:
-        self._drop(p, c.DropReason.PROVIDER_ERROR)
+        """Retry after a backoff, unless the budget is spent or the deadline leaves no time for one."""
+        p.failures += 1
+        if p.failures > self.settings.retry_budget:
+            self._drop(p, c.DropReason.RETRY_BUDGET_EXHAUSTED)
+            return
+        backoff = self.backoff_sim_ms(p.failures)
+        remaining = self._sim(p.deadline_ms - self._mono_ms())
+        if remaining - backoff < self.p95_sim_ms():  # not enough time left to wait and then make a call
+            self._drop(p, c.DropReason.PROVIDER_ERROR)
+            return
+        self.retries[p.req.run_id] += 1
+        self._emit(c.EventName.GATEWAY_RETRY.value, p.req, attempt=p.failures, backoff_ms=round(backoff, 1))
+        timer = asyncio.get_running_loop().create_task(self._requeue_after(p, self._real(backoff) / 1000))
+        self._timers.add(timer)
+        timer.add_done_callback(self._timers.discard)
+
+    async def _requeue_after(self, p: _Pending, delay_s: float) -> None:
+        """Wait out the backoff without holding the dispatcher, then queue the request again.
+
+        A retry goes to the back of the queue and still waits for a pacing slot. It does not count
+        against the queue bound: it was already admitted.
+        """
+        await asyncio.sleep(delay_s)
+        if p.future.done():
+            return
+        self.queue.append(p)
+        self._emit(c.EventName.GATEWAY_QUEUED.value, p.req, depth=len(self.queue), retry=p.failures)
+        self._wake.set()

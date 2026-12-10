@@ -34,8 +34,10 @@ def req(key="raft", deadline_ms=60_000, user="anon", job_id="j1", **kw):
 class FakeProvider:
     """A stand-in provider: records every call start and how many were in flight."""
 
-    def __init__(self, latency_sim_ms=1000, fail=False, hold: asyncio.Event | None = None, late_first_ms=0):
+    def __init__(self, latency_sim_ms=1000, fail=False, hold: asyncio.Event | None = None, late_first_ms=0,
+                 fail_first=0):
         self.latency_sim_ms, self.fail, self.hold, self.late_first_ms = latency_sim_ms, fail, hold, late_first_ms
+        self.fail_first = fail_first  # fail this many calls, then succeed
         self.starts, self.ids, self.in_flight, self.max_in_flight = [], [], 0, 0
 
     async def __call__(self, request_id, r_):
@@ -50,7 +52,7 @@ class FakeProvider:
         await asyncio.sleep(self.latency_sim_ms * SCALE / 1000)
         self.in_flight -= 1
         real = int(self.latency_sim_ms * SCALE)
-        if self.fail:
+        if self.fail or len(self.starts) <= self.fail_first:
             return Outcome(None, real)
         return Outcome(c.ProviderSearchResult(r_.key, [1, 2, 3], 0, 0, real), real)
 
@@ -222,14 +224,6 @@ def test_a_caller_that_gives_up_while_queued_costs_no_provider_call():
     assert len(p.starts) == 1
 
 
-def test_a_provider_failure_drops_with_provider_error_for_now():
-    async def go(gw, p):
-        return await gw.dispatch(req())
-
-    res = run(go, provider=FakeProvider(fail=True))
-    assert (res.status, res.reason, res.request_id) == ("dropped", "provider_error", None)
-
-
 def test_events_queued_sent_and_dropped(r):
     async def go(gw, p):
         await gw.dispatch(req(key="ok"))
@@ -246,6 +240,104 @@ def test_events_queued_sent_and_dropped(r):
     assert next(e for e in evs if e.event == "gateway.queued").fields["depth"] == 1
 
 
+# -------------------------------------------------------------- retries ---
+
+
+class Top:
+    """A stand-in random generator that always draws the top of the range."""
+
+    def uniform(self, lo, hi):
+        return hi
+
+
+def test_a_request_that_succeeds_on_its_second_attempt_returns_the_second_request_id():
+    p = FakeProvider(fail_first=1)
+
+    async def go(gw, p):
+        return await gw.dispatch(req(deadline_ms=600_000))
+
+    res = run(go, provider=p)
+    assert res.status == "ok" and len(p.ids) == 2 and len(set(p.ids)) == 2
+    assert res.request_id == p.ids[1]
+
+
+def test_a_failure_past_the_budget_drops_with_retry_budget_exhausted():
+    p = FakeProvider(fail=True)
+
+    async def go(gw, p):
+        return await gw.dispatch(req(deadline_ms=600_000))
+
+    res = run(go, provider=p)  # RD_RETRY_BUDGET defaults to 2: one try and two retries
+    assert (res.status, res.reason, res.request_id) == ("dropped", "retry_budget_exhausted", None)
+    assert len(p.starts) == 3
+
+
+def test_a_budget_of_zero_makes_no_retry():
+    p = FakeProvider(fail=True)
+
+    async def go(gw, p):
+        return await gw.dispatch(req(deadline_ms=600_000))
+
+    res = run(go, settings=c.Settings(time_scale=SCALE, run_id="t", retry_budget=0), provider=p)
+    assert res.reason == "retry_budget_exhausted" and len(p.starts) == 1
+
+
+def test_no_time_left_to_retry_drops_with_provider_error():
+    p = FakeProvider(fail=True)
+
+    async def go(gw, p):
+        return await gw.dispatch(req(deadline_ms=1500))  # after the 1000 ms try, 500 left; p95 is 1000
+
+    res = run(go, provider=p)
+    assert (res.status, res.reason) == ("dropped", "provider_error") and len(p.starts) == 1
+
+
+def test_a_retry_still_waits_for_a_pacing_slot():
+    p = FakeProvider(fail_first=2)
+
+    async def go(gw, p):
+        gw._rng = Top()  # longest backoff, so the pacing wait is not what decides
+        return await gw.dispatch(req(deadline_ms=600_000))
+
+    run(go, provider=p)
+    assert min(b - a for a, b in zip(p.starts, p.starts[1:])) >= 30
+
+
+def test_a_backoff_does_not_hold_up_other_requests():
+    p = FakeProvider(fail_first=1)
+
+    async def go(gw, p):
+        gw._rng = Top()  # first retry waits min(3000 x 2, 12000) = 6000 sim ms = 60 ms real
+        a = asyncio.create_task(gw.dispatch(req(key="a", deadline_ms=600_000)))
+        await asyncio.sleep(0.002)
+        b = asyncio.create_task(gw.dispatch(req(key="b", deadline_ms=600_000)))
+        return await asyncio.gather(a, b)
+
+    a, b = run(go, provider=p)
+    assert a.status == b.status == "ok"
+    assert p.ids.index(b.request_id) == 1 and p.ids.index(a.request_id) == 2  # a, then b, then a again
+
+
+def test_backoff_is_uniform_up_to_the_capped_range():
+    gw = Gateway(c.Settings(pacing_ms=3000, seed=1), FakeProvider())
+    for failures, top in ((1, 6000), (2, 12000), (3, 12000), (5, 12000)):
+        draws = [gw.backoff_sim_ms(failures) for _ in range(300)]
+        assert 0 <= min(draws) and max(draws) <= top
+        assert max(draws) > 0.8 * top and min(draws) < 0.2 * top  # it actually spans the range
+
+
+def test_retry_event_and_counter(r):
+    async def go(gw, p):
+        await gw.dispatch(req(deadline_ms=600_000))
+        return gw.retries["t"]
+
+    n = run(go, provider=FakeProvider(fail_first=1))
+    assert n == 1
+    evs = [c.EventRecord.from_json(f[c.EVENT_FIELD]) for _i, f in r.xrange(c.EVENT_STREAM)]
+    retry = next(e for e in evs if e.event == "gateway.retry")
+    assert retry.fields["attempt"] == 1 and 0 <= retry.fields["backoff_ms"] <= 6000
+
+
 # ----------------------------------------------------------------- HTTP ---
 
 
@@ -260,6 +352,15 @@ def test_http_health_dispatch_drop_codes_and_metrics():
     assert 'rd_gateway_calls_total{run_id="t"} 1' in text
     assert 'rd_gateway_drops_total{run_id="t",reason="deadline_unmeetable"} 1' in text
     assert "rd_gateway_queue_depth" in text
+
+
+def test_http_exhausted_retries_reply_503_and_show_in_metrics():
+    with TestClient(create_app(S, send=FakeProvider(fail=True))) as client:
+        res = client.post("/dispatch", json=req(deadline_ms=600_000).to_dict())
+        assert res.status_code == 503 and res.json()["reason"] == "retry_budget_exhausted"
+        text = client.get("/metrics").text
+    assert 'rd_gateway_retries_total{run_id="t"} 2' in text
+    assert 'rd_gateway_drops_total{run_id="t",reason="retry_budget_exhausted"} 1' in text
 
 
 def test_http_bad_requests_get_400():

@@ -88,6 +88,8 @@ def create_app(settings: c.Settings, send=None) -> FastAPI:
         lines = ["# TYPE rd_gateway_queue_depth gauge", f'rd_gateway_queue_depth{{run_id="{g.last_run_id}"}} {len(g.queue)}',
                  "# TYPE rd_gateway_calls_total counter"]
         lines += [f'rd_gateway_calls_total{{run_id="{run}"}} {n}' for run, n in sorted(g.calls.items())]
+        lines.append("# TYPE rd_gateway_retries_total counter")
+        lines += [f'rd_gateway_retries_total{{run_id="{run}"}} {n}' for run, n in sorted(g.retries.items())]
         lines.append("# TYPE rd_gateway_drops_total counter")
         lines += [f'rd_gateway_drops_total{{run_id="{run}",reason="{reason}"}} {n}'
                   for (run, reason), n in sorted(g.drops.items())]

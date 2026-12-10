@@ -44,6 +44,10 @@ class ReuseLayer:
         self.hits = 0
         self.merged = 0
 
+    @property
+    def depth(self) -> int:
+        return self.gateway.depth
+
     def submit(self, key: str, deadline: float, on_result, on_drop) -> None:
         if self.mode == "none":
             self.gateway.submit(key, deadline, on_result, on_drop)

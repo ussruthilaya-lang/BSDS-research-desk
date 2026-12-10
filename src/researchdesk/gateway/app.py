@@ -83,7 +83,7 @@ def create_app(settings: c.Settings, send=None) -> FastAPI:
         return JSONResponse(res.to_dict(), status_code=code)
 
     @app.post("/admit")
-    def post_admit(payload: dict = Body(...)):
+    async def post_admit(payload: dict = Body(...)):  # on the event loop: admit() edits the backlog ledger the loop also reads
         try:
             req = c.AdmitRequest.from_dict(payload)
         except ValueError as err:

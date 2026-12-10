@@ -25,7 +25,9 @@ import random
 import subprocess
 import tempfile
 import time
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Callable
 
 import httpx
 import redis
@@ -40,6 +42,19 @@ SERVICES = ["redis", "api", "provider", "gateway", "worker"]
 ENV_SERVICES = ["api", "provider", "gateway", "worker"]
 API, PROVIDER, GATEWAY = "http://localhost:8000", "http://localhost:8001", "http://localhost:8002"
 REDIS_URL = "redis://localhost:6379/0"
+
+@dataclass
+class Target:
+    """Where one point runs and how to reach it: three addresses, and the two things that differ between a local
+    Compose stack and EC2, which are listing the worker containers and killing one."""
+    api: str
+    provider: str
+    redis_url: str
+    wait_ready: Callable[[], None]
+    worker_containers: Callable[[], list[str]]
+    kill: Callable[[str], int | None]  # returns the kill time in ms on the shared clock, or None to read it afterwards
+    where: str = "compose"
+
 
 COLUMNS = ("run_id", "setting", "seed", "time_scale", "leases", "lease_ms", "workers", "n_subagents", "k", "killed_sub",
            "recovered", "detection_s", "recovery_time_s", "finish_s", "duplicate_calls", "false_takeovers", "reclaims",
@@ -129,6 +144,17 @@ def commit() -> str:
     return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
 
 
+def local_target(override: Path) -> Target:
+    """The Compose stack on this machine: the kill is a local `docker kill`."""
+    def kill(container: str) -> None:
+        subprocess.run(["docker", "kill", container], check=True, capture_output=True)
+
+    return Target(
+        api=API, provider=PROVIDER, redis_url=REDIS_URL,
+        wait_ready=lambda: wait_healthy([API, PROVIDER, GATEWAY]),
+        worker_containers=lambda: compose(override, "ps", "-q", "worker").stdout.split(), kill=kill)
+
+
 # ------------------------------------------------------------------- a point ---
 
 
@@ -143,8 +169,8 @@ def run_point(*, leases: bool, lease_ms: int, scale: float, seed: int, workers: 
         compose(override, "down", "-v", check=False)
         compose(override, "up", "-d", "--build", "--force-recreate", "--scale", f"worker={workers}", *SERVICES)
         try:
-            return _measure(override, settings, run_id=run_id, leases=leases, lease_ms=lease_ms, seed=seed,
-                            workers=workers, n=n, k=k, kill_after=kill_after)
+            return measure(local_target(override), settings, run_id=run_id, leases=leases, lease_ms=lease_ms,
+                           seed=seed, workers=workers, n=n, k=k, kill_after=kill_after)
         finally:
             compose(override, "down", "-v", check=False)
 
@@ -159,10 +185,11 @@ def _wait_for(r: redis.Redis, run_id: str, predicate, timeout_s: float, what: st
     raise RuntimeError(f"timed out waiting for {what}")
 
 
-def _measure(override: Path, settings: c.Settings, *, run_id: str, leases: bool, lease_ms: int, seed: int,
-             workers: int, n: int, k: int, kill_after: int) -> dict:
-    wait_healthy([API, PROVIDER, GATEWAY])
-    r = redis.Redis.from_url(REDIS_URL, decode_responses=True)
+def measure(target: Target, settings: c.Settings, *, run_id: str, leases: bool, lease_ms: int, seed: int,
+            workers: int, n: int, k: int, kill_after: int) -> dict:
+    """One point on a stack that is already up: submit the job, kill the worker, wait, and analyse the events."""
+    target.wait_ready()
+    r = redis.Redis.from_url(target.redis_url, decode_responses=True)
     http = httpx.Client(timeout=30)
     # every worker is up before the job, so the claim order is not a race with start-up
     end = time.time() + 60
@@ -171,12 +198,12 @@ def _measure(override: Path, settings: c.Settings, *, run_id: str, leases: bool,
         if len(started) >= workers:
             break
         time.sleep(0.3)
-    http.post(f"{PROVIDER}/reset", json={"run_id": run_id}).raise_for_status()
+    http.post(f"{target.provider}/reset", json={"run_id": run_id}).raise_for_status()
     job_id = f"{run_id}-job"
     deadline_ms = int(60 * 60 * 1000)  # an hour of simulated time: the deadline must never be what ends a subagent
     req = c.JobRequest(question="e4 crash recovery", deadline_ms=deadline_ms, client=c.Client.HARNESS.value,
                        run_id=run_id, plan=build_plan(seed, n, k), job_id=job_id, gather="wait_all")
-    http.post(f"{API}/jobs", json=req.to_dict()).raise_for_status()
+    http.post(f"{target.api}/jobs", json=req.to_dict()).raise_for_status()
 
     victim_sub = 0
     claimed = _wait_for(r, run_id, lambda evs: next((e for e in evs if e["event"] == "task.claimed"
@@ -185,12 +212,11 @@ def _measure(override: Path, settings: c.Settings, *, run_id: str, leases: bool,
     _wait_for(r, run_id, lambda evs: sum(e["event"] == "task.step_done" and e["subagent_id"] == victim_sub
                                          for e in evs) >= kill_after, 300, f"{kill_after} finished steps")
     time.sleep(kill_delay_real_s(seed, settings, n))
-    ids = compose(override, "ps", "-q", "worker").stdout.split()
+    ids = target.worker_containers()
     container = victim_container(ids, victim_worker)
     if container is None:
         raise RuntimeError(f"no container for worker {victim_worker}: {ids}")
-    subprocess.run(["docker", "kill", container], check=True, capture_output=True)
-    killed_at = c.redis_time_to_ms(r.time())
+    killed_at = target.kill(container) or c.redis_time_to_ms(r.time())
 
     budget = wait_budget_real_s(settings, n=n, k=k, lease_ms=lease_ms)
     end = time.time() + budget
@@ -200,19 +226,19 @@ def _measure(override: Path, settings: c.Settings, *, run_id: str, leases: bool,
             break
         time.sleep(0.5)
     events = read_events(r, run_id)
-    stats = http.get(f"{PROVIDER}/stats", params={"run_id": run_id}).json()
-    view = http.get(f"{API}/jobs/{job_id}").json()
+    stats = http.get(f"{target.provider}/stats", params={"run_id": run_id}).json()
+    view = http.get(f"{target.api}/jobs/{job_id}").json()
     for _ in range(40):  # the lead writes the final status a moment after the last subagent is done
         if view["status"] in {x.value for x in c.FINAL_JOB_STATUSES}:
             break
         time.sleep(0.25)
-        view = http.get(f"{API}/jobs/{job_id}").json()
+        view = http.get(f"{target.api}/jobs/{job_id}").json()
     result = analyze_point(events, job_id=job_id, k=k, victim_worker=victim_worker, victim_sub=victim_sub,
                            killed_at_ms=killed_at, time_scale=settings.time_scale)
     done_subs = {e["subagent_id"] for e in events if e["event"] == "task.done" and e["job_id"] == job_id}
     return {
         "run_id": run_id, "setting": f"leases={'on' if leases else 'off'},lease_ms={lease_ms if leases else ''},"
-                                      f"scale={settings.time_scale}",
+                                      f"scale={settings.time_scale}" + ("" if target.where == "compose" else f",where={target.where}"),
         "seed": seed, "time_scale": settings.time_scale, "leases": "on" if leases else "off",
         "lease_ms": lease_ms if leases else "", "workers": workers, "n_subagents": n, "k": k, "killed_sub": victim_sub,
         **result, "subagents_done": len(done_subs), "upstream_calls": stats["calls"],

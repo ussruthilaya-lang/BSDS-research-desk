@@ -1,0 +1,13 @@
+run_id,setting,seed,time_scale,leases,lease_ms,workers,n_subagents,k,killed_sub,recovered,detection_s,recovery_time_s,finish_s,duplicate_calls,false_takeovers,reclaims,subagents_done,upstream_calls,violations,job_status,commit
+e4c-off-0-s0,"leases=off,lease_ms=,scale=0.1",0,0.1,off,,4,3,6,0,False,,,,0,0,0,2,15,0,admitted,8dd4e25
+e4c-on-5000-s0,"leases=on,lease_ms=5000,scale=0.1",0,0.1,on,5000,4,3,6,0,True,2.24,28.26,30.5,0,0,1,3,18,0,on_time,8dd4e25
+e4c-on-10000-s0,"leases=on,lease_ms=10000,scale=0.1",0,0.1,on,10000,4,3,6,0,True,8.44,30.02,38.46,0,0,1,3,18,0,on_time,8dd4e25
+e4c-on-20000-s0,"leases=on,lease_ms=20000,scale=0.1",0,0.1,on,20000,4,3,6,0,True,19.15,29.08,48.23,0,0,1,3,18,0,on_time,8dd4e25
+e4c-off-0-s1,"leases=off,lease_ms=,scale=0.1",1,0.1,off,,4,3,6,0,False,,,,0,0,0,2,14,0,admitted,8dd4e25
+e4c-on-5000-s1,"leases=on,lease_ms=5000,scale=0.1",1,0.1,on,5000,4,3,6,0,True,4.1,40.66,44.76,0,0,1,3,18,0,on_time,8dd4e25
+e4c-on-10000-s1,"leases=on,lease_ms=10000,scale=0.1",1,0.1,on,10000,4,3,6,0,True,7.9,39.97,47.87,0,0,1,3,18,0,on_time,8dd4e25
+e4c-on-20000-s1,"leases=on,lease_ms=20000,scale=0.1",1,0.1,on,20000,4,3,6,0,True,18.24,39.48,57.72,0,0,1,3,18,0,on_time,8dd4e25
+e4c-off-0-s2,"leases=off,lease_ms=,scale=0.1",2,0.1,off,,4,3,6,0,False,,,,0,0,0,2,15,0,admitted,8dd4e25
+e4c-on-5000-s2,"leases=on,lease_ms=5000,scale=0.1",2,0.1,on,5000,4,3,6,0,True,5.28,28.62,33.9,0,0,1,3,18,0,on_time,8dd4e25
+e4c-on-10000-s2,"leases=on,lease_ms=10000,scale=0.1",2,0.1,on,10000,4,3,6,0,True,9.46,28.69,38.15,0,0,1,3,18,0,on_time,8dd4e25
+e4c-on-20000-s2,"leases=on,lease_ms=20000,scale=0.1",2,0.1,on,20000,4,3,6,0,True,19.54,28.44,47.98,0,0,1,3,18,0,on_time,8dd4e25

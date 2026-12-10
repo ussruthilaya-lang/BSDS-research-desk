@@ -141,7 +141,7 @@ def run_point(*, leases: bool, lease_ms: int, scale: float, seed: int, workers: 
         override = Path(tmp) / "override.yml"
         override.write_text(override_yaml(env))
         compose(override, "down", "-v", check=False)
-        compose(override, "up", "-d", "--force-recreate", "--scale", f"worker={workers}", *SERVICES)
+        compose(override, "up", "-d", "--build", "--force-recreate", "--scale", f"worker={workers}", *SERVICES)
         try:
             return _measure(override, settings, run_id=run_id, leases=leases, lease_ms=lease_ms, seed=seed,
                             workers=workers, n=n, k=k, kill_after=kill_after)
@@ -202,6 +202,11 @@ def _measure(override: Path, settings: c.Settings, *, run_id: str, leases: bool,
     events = read_events(r, run_id)
     stats = http.get(f"{PROVIDER}/stats", params={"run_id": run_id}).json()
     view = http.get(f"{API}/jobs/{job_id}").json()
+    for _ in range(40):  # the lead writes the final status a moment after the last subagent is done
+        if view["status"] in {x.value for x in c.FINAL_JOB_STATUSES}:
+            break
+        time.sleep(0.25)
+        view = http.get(f"{API}/jobs/{job_id}").json()
     result = analyze_point(events, job_id=job_id, k=k, victim_worker=victim_worker, victim_sub=victim_sub,
                            killed_at_ms=killed_at, time_scale=settings.time_scale)
     done_subs = {e["subagent_id"] for e in events if e["event"] == "task.done" and e["job_id"] == job_id}

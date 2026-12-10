@@ -19,6 +19,11 @@ deploy/down.sh    # terminates every instance tagged Project=research-desk, then
   (8004) and Redis (6379, no password, so keep it that way). The two instances reach each other freely.
 - **Credits.** The Learner Lab balance cannot be read from the CLI. Read it in the lab page before `up.sh` and after
   `down.sh` and write both in `docs/project-management/LOG.md`. `deploy/sessions.log` (not committed) records the times.
-- **No tunnel yet.** The Cloudflare quick tunnel for the MCP server (task M8, second half) is not here; it waits for T12.
-- **Status.** Syntax-checked only (`tests/test_deploy_scripts.py`). Not run against a real account: the first lab
-  session is the test. Read `up.sh` once first; it launches two billable instances.
+- **Public MCP service.** `RD_PUBLIC=1 deploy/up.sh` also starts the `mcp` service, sets per-user quotas (8 calls a minute,
+  10 queued) with the `fair_user` queue, and starts a Cloudflare quick tunnel; it prints `https://….trycloudflare.com/mcp/u/YOURHANDLE`
+  to add as a custom connector in Claude Desktop. Leave it off for experiments: the quotas and the fair queue change the numbers.
+  Cloudflare answers 429 now and then when it is asked for a quick tunnel, so the script tries up to six times. The address
+  changes every time the stack is brought up, and the tunnel has no uptime guarantee.
+- **Status.** First real run 2026-12-09 (Learner Lab, us-east-1): `up.sh` found one bug (the repo was cloned by root, so
+  `ec2-user` could not write the override file; fixed with a `chown` in user-data), then brought both instances up and
+  healthy from nothing; `down.sh` removed everything. It launches two billable instances, so read it before you run it.

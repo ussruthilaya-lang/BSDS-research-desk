@@ -53,6 +53,7 @@ curl -fsSL https://github.com/docker/compose/releases/download/v2.29.7/docker-co
   -o /usr/local/lib/docker/cli-plugins/docker-compose
 chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
 git clone --branch $REF $REPO /opt/rd
+chown -R ec2-user:ec2-user /opt/rd
 touch /opt/rd-ready
 EOF
 

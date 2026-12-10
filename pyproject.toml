@@ -5,7 +5,9 @@ description = "Backend for an AI research assistant: shared caching and in-fligh
 requires-python = ">=3.11"
 # fastapi + uvicorn: the Job API and the board (contract section 1)
 # redis: the shared state, task stream and event stream (contract section 8)
-dependencies = ["redis", "fastapi", "uvicorn"]
+# httpx: the gateway calls the provider with it, and the runner and the Job API call the gateway (it was
+# only in the dev extra, so those service containers failed to import it)
+dependencies = ["redis", "fastapi", "uvicorn", "httpx"]
 
 [project.optional-dependencies]
 # pytest runs the suite; fakeredis tests Redis code without a server; httpx is needed by FastAPI TestClient

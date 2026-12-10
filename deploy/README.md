@@ -23,7 +23,6 @@ deploy/down.sh    # terminates every instance tagged Project=research-desk, then
   --seeds 0` (with `RD_KEY_FILE` set) runs the crash-recovery points over ssh on the two instances; it reads
   `deploy/.state`, makes no AWS call, and `--dry-run` prints the commands. Run it last, with nothing else on the stack. The driver rewrites `aws.override.yml` for every point,
   so the public service's quotas (`RD_PUBLIC=1`) are not in force during an E4 point.
-
 - **Public MCP service.** `RD_PUBLIC=1 deploy/up.sh` also starts the `mcp` service, sets per-user quotas (8 calls a minute,
   10 queued) with the `fair_user` queue, and starts a Cloudflare quick tunnel; it prints `https://….trycloudflare.com/mcp/u/YOURHANDLE`
   to add as a custom connector in Claude Desktop. Leave it off for experiments: the quotas and the fair queue change the numbers.

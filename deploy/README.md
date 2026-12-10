@@ -21,7 +21,14 @@ deploy/down.sh    # terminates every instance tagged Project=research-desk, then
   `down.sh` and write both in `docs/project-management/LOG.md`. `deploy/sessions.log` (not committed) records the times.
 - **E4 on this stack.** `python -m experiments.e4.aws --out results/e4/e4_aws_<date>.csv --leases on --lease-ms 10000
   --seeds 0` (with `RD_KEY_FILE` set) runs the crash-recovery points over ssh on the two instances; it reads
-  `deploy/.state`, makes no AWS call, and `--dry-run` prints the commands. Run it last, with nothing else on the stack.
-- **No tunnel yet.** The Cloudflare quick tunnel for the MCP server (task M8, second half) is not here; it waits for T12.
-- **Status.** Syntax-checked only (`tests/test_deploy_scripts.py`). Not run against a real account: the first lab
-  session is the test. Read `up.sh` once first; it launches two billable instances.
+  `deploy/.state`, makes no AWS call, and `--dry-run` prints the commands. Run it last, with nothing else on the stack. The driver rewrites `aws.override.yml` for every point,
+  so the public service's quotas (`RD_PUBLIC=1`) are not in force during an E4 point.
+
+- **Public MCP service.** `RD_PUBLIC=1 deploy/up.sh` also starts the `mcp` service, sets per-user quotas (8 calls a minute,
+  10 queued) with the `fair_user` queue, and starts a Cloudflare quick tunnel; it prints `https://….trycloudflare.com/mcp/u/YOURHANDLE`
+  to add as a custom connector in Claude Desktop. Leave it off for experiments: the quotas and the fair queue change the numbers.
+  Cloudflare answers 429 now and then when it is asked for a quick tunnel, so the script tries up to six times. The address
+  changes every time the stack is brought up, and the tunnel has no uptime guarantee.
+- **Status.** First real run 2026-12-09 (Learner Lab, us-east-1): `up.sh` found one bug (the repo was cloned by root, so
+  `ec2-user` could not write the override file; fixed with a `chown` in user-data), then brought both instances up and
+  healthy from nothing; `down.sh` removed everything. It launches two billable instances, so read it before you run it.

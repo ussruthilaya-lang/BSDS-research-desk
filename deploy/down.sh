@@ -15,7 +15,7 @@ if [ -n "$IDS" ]; then
 fi
 for sg in $(aws ec2 describe-security-groups --filters Name=tag:Project,Values=research-desk \
     --query 'SecurityGroups[].GroupId' --output text); do
-  for _ in $(seq 1 12); do aws ec2 delete-security-group --group-id "$sg" 2>/dev/null && break; sleep 5; done
+  for _ in $(seq 1 12); do aws ec2 delete-security-group --group-id "$sg" >/dev/null 2>&1 && break; sleep 5; done
 done
 rm -f "$STATE"
 echo "$(date -u +%FT%TZ) down done" >> sessions.log

@@ -37,9 +37,9 @@ the baseline at 0.5 jobs a minute for every worker count).
 ## What this does not show
 - **Simulator only.** No deployed point yet. The simulator-vs-deployed table (M9) needs the gateway, the Compose stack
   and AWS, and the deployed rule must be the backlog rule or it will reproduce the `on` row.
-- **The backlog rule is not in the contract.** Section 5 says queue depth. Using the backlog means `POST /admit` has
-  to know what admitted jobs still owe: the Job API can send it, or the gateway can track admitted calls. Proposed to
-  Satyaa in the PR; not built in the service.
+- **The backlog rule is now in the contract and the service** (2026-12-10). The gateway tracks the calls admitted jobs
+  still owe and passes that to the estimate; section 5 says so. The deployed rows above are from before this change
+  (`admission=on` was the queue-depth rule); the deployed backlog rows are in `results/e1/e1_compose_backlog_2026-12-09.csv`.
 - **Complete briefs stay scarce at 1 worker.** The rule lifts briefs per minute there (0.80 against 0.27 at 6 jobs a
   minute), but complete ones stay at 0.03 a minute with or without it, because one worker is the limit, not admission.
 - **Admitted-but-late jobs remain.** The estimate assumes the pacing gap is the only cost; think time and worker

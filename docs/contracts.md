@@ -139,9 +139,16 @@ Replies: 200 with `status` `ok`, or `status` `dropped` with a `reason`: 429 for 
 - `AdmitRequest`: `job_id`, `n_subagents`, `k`, `deadline_ms`, `expected_hit_rate`, `user`
 - `AdmitResult`: `admitted`, `estimated_ms`, `reason`
 
-Estimate: calls = `n_subagents × k × (1 − expected_hit_rate)`; time = (calls + current queue depth)
-× `RD_PACING_MS`. Reject when time exceeds `deadline_ms`, or when the job alone needs more calls
-than its user's `RD_USER_CALLS_PER_MIN` allows before the deadline (reason `user_quota`).
+Estimate: calls = `n_subagents × k × (1 − expected_hit_rate)`; time = (calls + the calls the admitted jobs
+still owe) × `RD_PACING_MS`. Reject when time exceeds `deadline_ms` (reason `admission_rejected`), or when the
+job alone needs more calls than its user's `RD_USER_CALLS_PER_MIN` allows before the deadline (reason
+`user_quota`).
+
+The gateway keeps that backlog itself: it adds a job's calls when it admits the job, takes one off for each of the
+job's searches it sends or drops, and forgets the job at its deadline. A rejected job owes nothing. (Changed
+2026-12-10: this said "current queue depth". With W workers at most W searches are ever at the gateway, so that
+depth never exceeded W and no job was ever rejected, in the simulator or on Compose: `experiments/e1/README.md`.
+The wire names are unchanged, so `CONTRACT_VERSION` stays 1.)
 
 ## 6. Job API (Muskan)
 

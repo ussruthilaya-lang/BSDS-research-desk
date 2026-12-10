@@ -45,3 +45,23 @@ the baseline at 0.5 jobs a minute for every worker count).
 - **Admitted-but-late jobs remain.** The estimate assumes the pacing gap is the only cost; think time and worker
   waits make some admitted jobs finish late. The `backlog` rows still waste 233 calls at 4 workers and 6 jobs a minute.
 - **Per-user quotas (`user_quota`) are not modelled** here (one user).
+
+## Deployed on Compose (4 workers, scale 0.1)
+
+`python -m experiments.e1.run_compose` replays the same workload shape through the real stack (api, gateway, provider,
+4 workers, leases on) for rates 1.5, 2.5 and 6 jobs a minute, admission off and on, seeds 0 to 2.
+Data: `results/e1/e1_compose_2026-12-09.csv` (18 rows, `violations` 0 and `wrong_briefs` 0 in every row).
+Table: `results/e1/e1_sim_vs_deployed_2026-12-09.md` (`python -m experiments.e1.compare`).
+
+- **The collapse is reproduced.** Median correct on-time briefs a minute: 1.47 at 1.5 jobs a minute, 1.53 at 2.5 and
+  0.47 at 6 (simulator 1.37, 1.53 and 0.43). Every point is within 15% of the simulator (+7%, 0%, +8%).
+- **The contract estimate rejects nothing on the deployed system either.** All 9 runs with admission `on` have 0
+  rejected jobs and the same briefs a minute as `off`, as the simulator predicted. The backlog rule is not built in the
+  service, so the deployed half of the admission result is "no effect", not "stops the collapse".
+- **Provider calls match.** 413, 536 and 605 calls in the window against 395, 534 and 594 in the simulator. The provider is
+  saturated from 2.5 jobs a minute up, as in the simulator.
+- **Wasted calls differ more at low load.** At 1.5 jobs a minute 29 against 37 (-22%), at 2.5 jobs 149 against 172 (-13%)
+  and 135 against 172 with admission on (-22%). These are counts of a few dozen from three seeds, and the deployed
+  runs count briefs of jobs that arrive in the last two minutes, which the simulator does not (see the driver's
+  docstring). No cause is measured here, so treat the wasted-call match at 1.5 and 2.5 jobs a minute as unexplained.
+- **Limits.** One workers setting (4), three rates, one laptop, scale 0.1. Workers 1 and 2 and the AWS points are not run.

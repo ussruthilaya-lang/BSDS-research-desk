@@ -67,6 +67,10 @@ def draw(rows: list[dict], out: Path) -> None:
         ax.set_xlabel("lease length (simulated s)")
         ax.set_ylabel(ylabel)
         ax.set_xticks([x / 1000 for x in lengths])
+        if col in ("duplicate_calls", "false_takeovers"):  # counts: a flat zero must not get a +-0.04 axis
+            top = max([_num(r[col]) for r in on if not math.isnan(_num(r[col]))] + [1])
+            ax.set_ylim(-0.25, top + 0.5)
+            ax.set_yticks(range(0, int(top) + 1))
 
     panel(axes[0], "detection_s", "Time to notice a dead worker", "seconds after the kill (simulated)", "tab:orange",
           "kill to lease expired")

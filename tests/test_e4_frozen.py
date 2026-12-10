@@ -54,3 +54,39 @@ def test_a_longer_lease_takes_longer_to_notice_a_dead_worker(compose):
 
 def test_the_figure_is_there():
     assert (RESULTS / "e4_compose_2026-12-09.png").stat().st_size > 5000
+
+
+# ---- the same experiment at real speed (RD_TIME_SCALE=1.0), the TA's lease-timing check ----
+
+
+@pytest.fixture(scope="module")
+def realspeed():
+    return rows("e4_realspeed_2026-12-09.csv")
+
+
+def test_realspeed_has_the_same_shape_at_scale_one(realspeed):
+    assert len(realspeed) == 12 and {r["time_scale"] for r in realspeed} == {"1.0"}
+    assert sorted({int(r["seed"]) for r in realspeed}) == [0, 1, 2]
+
+
+def test_realspeed_gives_the_same_results_as_scale_point_one(realspeed):
+    assert all(r["violations"] == "0" for r in realspeed)
+    off = [r for r in realspeed if r["leases"] == "off"]
+    on = [r for r in realspeed if r["leases"] == "on"]
+    assert all(r["recovered"] == "False" and r["subagents_done"] == "2" for r in off)
+    assert len(on) == 9 and all(r["recovered"] == "True" and r["reclaims"] == "1" and r["upstream_calls"] == "18"
+                                and r["false_takeovers"] == "0" and r["duplicate_calls"] == "0" for r in on)
+
+
+def test_realspeed_times_agree_with_scale_point_one_within_a_few_seconds(compose, realspeed):
+    def median(rs, length, col):
+        v = sorted(float(r[col]) for r in rs if r["lease_ms"] == str(length))
+        return v[len(v) // 2]
+
+    for length in (5000, 10000, 20000):
+        for col in ("detection_s", "finish_s"):
+            assert abs(median(compose, length, col) - median(realspeed, length, col)) < 3, (length, col)
+
+
+def test_the_realspeed_figure_is_there():
+    assert (RESULTS / "e4_realspeed_2026-12-09.png").stat().st_size > 5000

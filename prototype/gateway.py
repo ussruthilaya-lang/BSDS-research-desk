@@ -30,6 +30,11 @@ class Gateway:
         self.expired = 0
         self.max_depth = 0
 
+    @property
+    def depth(self) -> int:
+        """Requests waiting in the queue (the one in flight is not counted)."""
+        return len(self.queue)
+
     def submit(self, key: str, deadline: float, on_result, on_drop) -> None:
         """Queue a search. Rejects immediately if the bounded queue is full."""
         if len(self.queue) >= self.max_queue:

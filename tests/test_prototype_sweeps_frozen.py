@@ -150,3 +150,31 @@ def test_e2_merging_helps_in_the_mostly_unique_pool_where_the_only_overlap_is_in
             for c_ in (3, 9, 30)}
     assert gain[9] > gain[30] > 0  # a bigger cluster means fewer within-job repeats, so less for merging to catch
     assert gain[9] > 0.5
+
+
+def test_e2_without_reuse_the_gateway_queue_is_set_by_the_worker_slots_and_never_reaches_its_bound():
+    """What docs/PLAN.md says after the TA's feedback: with 16 worker slots the queue sits at the gateway,
+    near the number of slots, for every fan-out, and the bound (RD_QUEUE_MAX = 50) is never reached, so no
+    job fails for a full queue and admission control is the control that matters."""
+    import statistics
+
+    none = [r for r in E2 if sweep.parse_setting(r["setting"])["reuse"] == "none"]
+    assert len(none) == 72
+    by_n: dict = {}
+    for r in none:
+        by_n.setdefault(sweep.parse_setting(r["setting"])["N"], []).append(r["max_queue_depth"])
+    assert sorted(by_n) == ["1", "10", "3", "5"]
+    for n, depths in by_n.items():
+        assert statistics.median(depths) == 14, n
+        assert max(depths) <= exp2_sweep.WORKERS - 1, n  # one slot's search is in flight, the rest are queued
+    assert all(r["max_queue_depth"] < 50 for r in none)
+    assert all(r["failed"] == 0 for r in none)
+
+
+def test_e2_without_reuse_most_calls_are_wasted_at_every_fan_out():
+    import statistics
+
+    for n in ("1", "3", "5", "10"):
+        shares = [r["wasted_calls"] / r["upstream_calls"] for r in E2
+                  if sweep.parse_setting(r["setting"])["reuse"] == "none" and sweep.parse_setting(r["setting"])["N"] == n]
+        assert 0.6 < statistics.median(shares) < 0.9, n  # about two thirds to seven eighths, 1.5x overload

@@ -47,7 +47,7 @@ def test_task_ids_in_need_tables_exist():
 
 
 DATED_DOCS = [ROOT / "CLAUDE.md", ROOT / "docs" / "contracts.md", ROOT / "docs" / "handoff" / "README.md",
-              *[ROOT / "docs" / "handoff" / f"{p}.md" for p in PEOPLE]]
+              ROOT / "docs" / "PLAN.md", *[ROOT / "docs" / "handoff" / f"{p}.md" for p in PEOPLE]]
 
 
 @pytest.mark.parametrize("path", DATED_DOCS, ids=lambda p: p.name)
@@ -81,3 +81,34 @@ def test_handoff_names_exist_in_contract(person):
         if probe not in CONTRACT:
             missing.append(token)
     assert not missing, f"{person}.md names things the contract does not define: {missing}"
+
+
+# ---------------------------------------- the plan after the TA's feedback (2026-12-01) ----
+
+PLAN = (ROOT / "docs" / "PLAN.md").read_text(encoding="utf-8")
+HUB = (ROOT / "docs" / "handoff" / "README.md").read_text(encoding="utf-8")
+
+
+def test_plan_md_is_the_current_plan_and_no_longer_marked_superseded():
+    assert "Superseded" not in PLAN.split("## 1.", 1)[0]
+    for experiment in ("E1", "E2", "E3", "E4"):
+        assert experiment in PLAN
+
+
+def test_plan_md_only_names_tasks_that_exist_in_the_handoff_files():
+    named = set(re.findall(r"\b([STM]\d+[a-z]?)\b", PLAN))
+    assert named, "the plan should point at its tasks"
+    assert named <= set(ALL_TASKS), f"unknown tasks in docs/PLAN.md: {sorted(named - set(ALL_TASKS))}"
+
+
+def test_the_ta_feedback_is_recorded_in_the_hub_the_plan_and_a_new_task():
+    assert "S11" in ALL_TASKS and ALL_TASKS["S11"][0] == "sruthilaya"
+    _task, _files, target, done_when = ALL_TASKS["S11"][1]
+    assert "Thu 12/3" in target and "rejected" in done_when
+    assert "Changes after the TA" in HUB and "S11" in HUB
+    assert "S11" in PLAN and "admission" in PLAN.lower()
+
+
+def test_the_build_order_puts_the_services_and_the_measurements_before_the_demo():
+    order = HUB.split("## The order things fit together", 1)[1].split("\n## ", 1)[0]
+    assert order.index("**Services**") < order.index("**Measured:**") < order.index("MCP")

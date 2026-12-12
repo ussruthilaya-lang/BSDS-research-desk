@@ -20,6 +20,14 @@ TOLERANCE = 0.15
 METRICS = ("briefs_per_min", "wasted_calls", "upstream_calls")
 
 
+def relabel(rows: list[dict], old: str, new: str) -> list[dict]:
+    """Copies of the rows with `admission=old` in the setting replaced by `admission=new`, so that a deployed
+    `admission=on` run (the backlog rule since 2026-12-10) lines up with the simulator's `admission=backlog` rows.
+    Rows that already say `admission=new` are a different rule and are dropped, or the two would share a setting."""
+    kept = [r for r in rows if f"admission={new}" not in r["setting"]]
+    return [{**r, "setting": r["setting"].replace(f"admission={old}", f"admission={new}")} for r in kept]
+
+
 def medians(rows: list[dict], metric: str) -> dict[str, float]:
     return sweep.median_by(rows, lambda r: r["setting"], metric)
 
@@ -53,8 +61,13 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("deployed_csv", type=Path)
     p.add_argument("--sim-csv", type=Path, default=SIM_CSV)
     p.add_argument("--out", type=Path)
+    p.add_argument("--sim-admission", help="compare the deployed `admission=on` rows with this simulator mode "
+                                           "(`backlog` for the rule in the service since 2026-12-10)")
     a = p.parse_args(argv)
-    text = markdown(sweep.read_rows(a.sim_csv), sweep.read_rows(a.deployed_csv))
+    sim_rows = sweep.read_rows(a.sim_csv)
+    if a.sim_admission:
+        sim_rows = relabel(sim_rows, a.sim_admission, "on")
+    text = markdown(sim_rows, sweep.read_rows(a.deployed_csv))
     print(text)
     if a.out:
         a.out.write_text(text)

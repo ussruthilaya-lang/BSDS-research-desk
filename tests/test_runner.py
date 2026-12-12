@@ -226,11 +226,12 @@ def test_the_claimant_renews_its_claim_while_the_dispatch_is_open(r):
     seen = []
 
     def slow(s, req):
-        time.sleep(0.2)  # longer than the 60 real ms lease: only renewal keeps the claim alive
+        time.sleep(0.4)  # longer than the 150 real ms lease: only renewal keeps the claim alive
         seen.append(bool(r.exists(c.inflight_key("raft"))))
         return c.DispatchResult("ok", req.key, [1], 0.0, 1.0, 0, request_id="p1")
 
-    search(settings(inflight_lease_ms=600), gw=slow)
+    # 150 real ms lease, renewed every 50 ms: a 100 ms thread stall on a busy Windows laptop cannot lapse it
+    search(settings(inflight_lease_ms=1_500), gw=slow)
     assert seen == [True]
 
 

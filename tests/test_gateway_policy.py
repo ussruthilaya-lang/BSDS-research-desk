@@ -244,24 +244,6 @@ def test_reject_with_user_quota_when_the_job_alone_needs_more_calls_than_the_cap
     assert admission.decide(areq(n_subagents=3, k=5, deadline_ms=120_000), c.Settings(user_calls_per_min=0), 0).admitted
 
 
-def test_gateway_admit_uses_the_live_queue_depth():
-    hold = asyncio.Event()
-    p = FakeProvider(hold=hold)
-
-    async def go(gw, p):
-        first = asyncio.create_task(gw.dispatch(req(key="first", deadline_ms=600_000)))
-        await asyncio.sleep(0.02)
-        queued = [asyncio.create_task(gw.dispatch(req(key=f"q{i}", deadline_ms=600_000))) for i in range(4)]
-        await asyncio.sleep(0.01)
-        verdict = gw.admit(areq())
-        hold.set()
-        await asyncio.gather(first, *queued)
-        return verdict
-
-    verdict = run(go, provider=p)
-    assert verdict.estimated_ms == (9 + 4) * 3000  # four requests were waiting
-
-
 def test_http_admit_answers_200_either_way_counts_and_emits(r):
     with TestClient(create_app(S, send=FakeProvider())) as client:
         yes = client.post("/admit", json=areq().to_dict())

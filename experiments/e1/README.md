@@ -37,9 +37,9 @@ the baseline at 0.5 jobs a minute for every worker count).
 ## What this does not show
 - **Simulator only.** No deployed point yet. The simulator-vs-deployed table (M9) needs the gateway, the Compose stack
   and AWS, and the deployed rule must be the backlog rule or it will reproduce the `on` row.
-- **The backlog rule is not in the contract.** Section 5 says queue depth. Using the backlog means `POST /admit` has
-  to know what admitted jobs still owe: the Job API can send it, or the gateway can track admitted calls. Proposed to
-  Satyaa in the PR; not built in the service.
+- **The backlog rule is now in the contract and the service** (2026-12-10). The gateway tracks the calls admitted jobs
+  still owe and passes that to the estimate; section 5 says so. The deployed rows above are from before this change
+  (`admission=on` was the queue-depth rule); the deployed backlog rows are in `results/e1/e1_compose_backlog_2026-12-09.csv`.
 - **Complete briefs stay scarce at 1 worker.** The rule lifts briefs per minute there (0.80 against 0.27 at 6 jobs a
   minute), but complete ones stay at 0.03 a minute with or without it, because one worker is the limit, not admission.
 - **Admitted-but-late jobs remain.** The estimate assumes the pacing gap is the only cost; think time and worker
@@ -56,8 +56,9 @@ Table: `results/e1/e1_sim_vs_deployed_2026-12-09.md` (`python -m experiments.e1.
 - **The collapse is reproduced.** Median correct on-time briefs a minute: 1.47 at 1.5 jobs a minute, 1.53 at 2.5 and
   0.47 at 6 (simulator 1.37, 1.53 and 0.43). Every point is within 15% of the simulator (+7%, 0%, +8%).
 - **The contract estimate rejects nothing on the deployed system either.** All 9 runs with admission `on` have 0
-  rejected jobs and the same briefs a minute as `off`, as the simulator predicted. The backlog rule is not built in the
-  service, so the deployed half of the admission result is "no effect", not "stops the collapse".
+  rejected jobs and the same briefs a minute as `off`, as the simulator predicted. The backlog rule was not built in the
+  service when these 18 runs were made, so their admission result is "no effect". With the backlog rule in the service
+  (2026-12-10) the deployed `on` rows stop the collapse: see "Deployed, backlog rule" below.
 - **Provider calls match.** 413, 536 and 605 calls in the window against 395, 534 and 594 in the simulator. The provider is
   saturated from 2.5 jobs a minute up, as in the simulator.
 - **Wasted calls differ more at low load.** At 1.5 jobs a minute 29 against 37 (-22%), at 2.5 jobs 149 against 172 (-13%)
@@ -84,3 +85,28 @@ Data: `results/e1/e1_aws_2026-12-09.csv` (9 rows, violations 0, wrong briefs 0, 
   (`-retry`) after the API dropped a connection while 180 jobs were posted at once; the median of the three includes it.
 - Limits: one laptop as the load generator, one workers setting, 3 rates, 3 seeds, admission was not switched off on AWS.
 - Cost: balance read $8.20 before and $8.20 after (the lab page may lag); the instances ran about 1.5 hours, roughly $0.15.
+
+## Deployed, backlog rule (4 workers, scale 0.1)
+
+Since 2026-12-10 the gateway admits against the calls the admitted jobs still owe (contract section 5). The nine
+`admission=on` runs of rates 1.5, 2.5 and 6 jobs a minute, seeds 0 to 2, were repeated on Compose with the new gateway:
+`results/e1/e1_compose_backlog_2026-12-09.csv` (violations 0 and wrong_briefs 0 in every row). The comparison with the
+simulator's `backlog` rows is `python -m experiments.e1.compare results/e1/e1_compose_backlog_2026-12-09.csv --sim-admission backlog`.
+
+| Jobs a minute | Rule | Correct on-time briefs a minute | Rejected | Expired | Wasted calls |
+|---|---|---|---|---|---|
+| 1.5 | no admission | 1.47 | 0 | 4 | 29 |
+| 1.5 | queue depth (the 18 runs above) | 1.47 | 0 | 4 | 29 |
+| 1.5 | **backlog** | 1.43 | 2 | 3 | 25 |
+| 2.5 | no admission | 1.53 | 0 | 36 | 149 |
+| 2.5 | queue depth | 1.53 | 0 | 34 | 135 |
+| 2.5 | **backlog** | **1.90** | 19 | 5 | 38 |
+| 6 | no admission | 0.47 | 0 | 183 | 487 |
+| 6 | queue depth | 0.43 | 0 | 184 | 494 |
+| 6 | **backlog** | **1.97** | 126 | 12 | 92 |
+
+(Medians over the three seeds.) Past the ceiling the collapse is stopped on the real stack: 1.97 briefs a minute against
+0.47, as the simulator predicted (2.07). Briefs agree with the simulator within 5% at all three rates. **Wasted calls are
+51% and 61% below the simulator's at 2.5 and 6 jobs a minute (38 against 77, 92 against 233), over the 15% tolerance; the
+cause is not measured.** The AWS runs in `results/e1/e1_aws_2026-12-09.csv` used the queue-depth rule. Limits: one
+workers setting, one laptop, no AWS point for the backlog rule, no per-user quota.

@@ -110,3 +110,47 @@ simulator's `backlog` rows is `python -m experiments.e1.compare results/e1/e1_co
 51% and 61% below the simulator's at 2.5 and 6 jobs a minute (38 against 77, 92 against 233), over the 15% tolerance; the
 cause is not measured.** The AWS runs in `results/e1/e1_aws_2026-12-09.csv` used the queue-depth rule. Limits: one
 workers setting, one laptop, no AWS point for the backlog rule, no per-user quota.
+
+## Wasted calls under the calls-still-owed rule: the cause, partly measured (2026-12-13)
+
+Deployed wasted calls are 51% and 61% below the simulator's at 2.5 and 6 jobs a minute (38 against 77, 92 against 233),
+while briefs and upstream calls agree within 5%. So the same number of calls were made, and more of them count as used.
+
+**Cause found: the simulator and the harness define "used" differently.**
+
+- The simulator (`prototype/system.py`, `_finalize`) counts a call as used when its result is in a subagent that is
+  *in the brief*, meaning done when the gather stopped.
+- The harness (`harness/replay.py`) counts a call as used when it has a `task.step_done` event for a job whose brief was on
+  time and correct, whichever subagent made it. Contract section 12 says "a step that belongs to an on-time correct brief",
+  which both readings fit.
+
+The two agree when every subagent is in the brief and differ when the brief is partial. Completeness at 6 jobs a minute
+is 0.57 deployed (0.64 simulated), so the gap is large there and small at 1.5 jobs a minute (0.97).
+
+`python -m experiments.e1.wasted_calls_check` runs the simulator on the same three settings and counts both ways:
+
+| Jobs a minute | Simulator, calls in the brief (its own definition) | Simulator, any step of a good job (the harness's definition) | Deployed |
+|---|---|---|---|
+| 1.5 | 27 | 21 | 25 |
+| 2.5 | 77 | 21 | 38 |
+| 6 | 233 | 55 | 92 |
+
+The definition accounts for most of the gap, but not all: the deployed number lies between the two simulator counts.
+
+The same check on the runs **without admission** (E1 on Compose, the nine `off` runs) shows the definition also explains the
+low-load gaps in the first E1 table (-22%, -13%, -3% at 1.5, 2.5 and 6 jobs a minute):
+
+| Jobs a minute | Simulator, calls in the brief | Simulator, any step of a good job | Deployed |
+|---|---|---|---|
+| 1.5 | 37 | 28 | 29 |
+| 2.5 | 172 | 123 | 149 |
+| 6 | 504 | 482 | 487 |
+
+Counted the harness's way, the simulator is within 4% of the deployed system at 1.5 and 6 jobs a minute (28 against 29, 482
+against 487). At 2.5 it is 17% below the deployed 149, so the definition does not explain that point on its own.
+
+**Not measured:** why the deployed number is higher than the harness-style simulator count at 2.5 jobs a minute (with no
+admission) and at 2.5 and 6 jobs a minute (with the calls-still-owed rule). A likely reason is that the deployed worker
+runs a subagent's remaining steps for a different time after the brief is written than the simulator does, but the
+deployed runs kept no event streams (only the CSV), so this cannot be checked without a new run. Report both numbers with the
+definition they use.

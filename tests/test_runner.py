@@ -226,11 +226,12 @@ def test_the_claimant_renews_its_claim_while_the_dispatch_is_open(r):
     seen = []
 
     def slow(s, req):
-        time.sleep(0.2)  # longer than the 60 real ms lease: only renewal keeps the claim alive
+        time.sleep(0.4)  # longer than the 150 real ms lease: only renewal keeps the claim alive
         seen.append(bool(r.exists(c.inflight_key("raft"))))
         return c.DispatchResult("ok", req.key, [1], 0.0, 1.0, 0, request_id="p1")
 
-    search(settings(inflight_lease_ms=600), gw=slow)
+    # 150 real ms lease, renewed every 50 ms: a 100 ms thread stall on a busy Windows laptop cannot lapse it
+    search(settings(inflight_lease_ms=1_500), gw=slow)
     assert seen == [True]
 
 
@@ -345,6 +346,7 @@ def test_a_dropped_search_fails_the_subagent_and_says_why(r):
     gw = FakeGateway(script=[None, dropped("queue_full")])
     assert run(settings(), task(r), gw) == "failed"
     assert r.hget(c.subagent_key("j1", 0), "status") == "failed"
+    assert r.hget(c.subagent_key("j1", 0), "reason") == "queue_full"  # the lead tells expired from failed by this
     assert r.exists(c.checkpoint_key("j1", 0, 0)) and not r.exists(c.checkpoint_key("j1", 0, 1))
     (failed,) = events_named(r, "task.failed")
     assert failed.fields["reason"] == "queue_full" and failed.step == 1
@@ -356,6 +358,7 @@ def test_a_task_whose_deadline_has_passed_fails_without_a_dispatch(r):
     assert run(settings(), t, gw) == "failed"
     assert gw.calls == []
     assert events_named(r, "task.failed")[0].fields["reason"] == "deadline_unmeetable"
+    assert r.hget(c.subagent_key("j1", 0), "reason") == "deadline_unmeetable"
 
 
 def test_the_remaining_deadline_shrinks_from_step_to_step(r):

@@ -233,10 +233,10 @@ const chartBase = {
   const s = pres.addSlide({ masterName: "LIGHT" });
   title(s, "What we did not do");
   s.addText("Not measured", { x: 0.5, y: 1.4, w: 4.3, h: 0.4, fontFace: F.head, fontSize: 20, bold: true, color: TEAL, margin: 0, isTextBox: true });
-  bullets(s, ["Staleness of cached results (the simulator's cache never goes stale)", "How short a lease can be before a healthy worker is taken", "The new admission rule on AWS"], 0.5, 1.9, 4.3, 3.0, 15);
+  bullets(s, ["Staleness on the real system (only a small simulator sweep)", "How short a lease can be before a healthy worker is taken", "The new admission rule on AWS"], 0.5, 1.9, 4.3, 3.0, 15);
   s.addText("Not built", { x: 5.2, y: 1.4, w: 4.3, h: 0.4, fontFace: F.head, fontSize: 20, bold: true, color: RED, margin: 0, isTextBox: true });
   bullets(s, ["A standby gateway with a fencing token (E6); the gateway is a single point of failure", "client_gone: dropping a queued request whose caller died", "Login: a handle is not an identity (OAuth is future work)"], 5.2, 1.9, 4.3, 3.0, 15);
-  s.addNotes("Sources: docs/report/failure-handling.md and docs/report/gateway.md limitations. client_gone is in contract v1.2 but no gateway code implements it (searched src/researchdesk/gateway on 2026-12-13). Staleness: prototype/reuse.py says 'Not modelled yet'; update this slide if Sruthilaya's staleness run lands.");
+  s.addNotes("Sources: docs/report/failure-handling.md and docs/report/gateway.md limitations. client_gone is in contract v1.2 but no gateway code implements it (searched src/researchdesk/gateway on 2026-12-13). Staleness: measured only in the simulator sweep in docs/report/e2-reuse.md (prototype/exp2_staleness.py, results/prototype/exp2_staleness_2026-12-13.csv); at one corpus version every 300 s the stale share of cache hits goes from 0.02 (30 s lifetime) to 0.59 (600 s).");
 }
 
 // 12. Takeaways ----------------------------------------------------------------------------------------------

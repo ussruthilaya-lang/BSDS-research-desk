@@ -102,18 +102,84 @@ def test_e2_the_runs_where_merging_is_below_the_cache_are_the_four_the_text_repo
 # ----------------------------------------------- poster and blog repeat these ----
 
 E2_NUMBERS = ("0 of 72", "44 of 72", "53 of 72", "0.03 to 0.18", "0.87 to 1.14")
+E2_DEPLOYED_NUMBERS = ("27 runs", "7 of 9")
 E3_NUMBERS = ("18 of 18", "0 to 10 briefs", "117 late briefs", "0.61")
 SHORT_PIECES = [REPORT.parent / "poster" / "e2-e3-panels.md", REPORT.parent / "blog" / "e2-e3.md"]
 
 
 @pytest.mark.parametrize("path", SHORT_PIECES, ids=lambda p: p.parent.name)
-def test_poster_and_blog_use_the_numbers_of_the_report_and_say_what_is_pending(path):
+def test_poster_and_blog_use_the_numbers_of_the_report_and_say_what_is_not_measured(path):
     text = prose(path)
-    for number in E2_NUMBERS:
+    for number in E2_NUMBERS + E2_DEPLOYED_NUMBERS:
         assert number in text and number in prose(REPORT / "e2-reuse.md"), (path.name, number)
     for number in E3_NUMBERS:
         assert number in text and number in prose(REPORT / "e3-gather.md"), (path.name, number)
-    assert "pending" in text.lower() and "staleness" in text.lower()  # the two things not done yet
+    assert "staleness" in text.lower()  # not measured
+    assert not re.search(r"\bpending\b", text.lower())  # the deployed comparison is done: no text may call it pending
+
+
+# ------------------------------------------- Experiment 2 on the deployed system ----
+
+DEPLOYED = sweep.read_rows(ROOT / "results" / "deployed" / "e2_compose_2026-12-12.csv")
+SIM_DRAIN = sweep.read_rows(RESULTS / "e2_points_sim_drain_2026-11-28.csv")
+
+
+def percent(value: float) -> str:
+    text = f"{value:+.0f}%"
+    return "0%" if text in ("+0%", "-0%") else text
+
+
+def deployed_vs_simulator():
+    from experiments.e2 import points
+
+    sim = sweep.median_by(SIM_DRAIN, lambda r: r["setting"], "briefs_per_min")
+    dep = sweep.median_by(DEPLOYED, lambda r: r["setting"], "briefs_per_min")
+    for name in points.POINTS:
+        for mode in points.REUSE_MODES:
+            label = points.label(name, mode)
+            yield f"{name} / {mode}", sim[label], dep[label], 100 * (dep[label] - sim[label]) / sim[label]
+
+
+def test_e2_deployed_table_matches_the_two_csvs():
+    expected = list(deployed_vs_simulator())
+    assert len(expected) == 9
+    cells = table_rows(REPORT / "e2-reuse.md", tuple(name for name, *_ in expected))
+    assert len(cells) == 9
+    for (name, sim, dep, diff), row in zip(expected, cells):
+        assert row[:4] == [name, f"{sim:.2f}", f"{dep:.2f}", percent(diff)], row
+
+
+def test_e2_deployed_headline_numbers_match_the_data():
+    assert len(DEPLOYED) == 27 and all(float(r["violations"]) == 0 for r in DEPLOYED)
+    within = sum(abs(diff) <= 15 for *_, diff in deployed_vs_simulator())
+    assert within == 7
+    outside = [name for name, *_, diff in deployed_vs_simulator() if abs(diff) > 15]
+    assert outside == ["base / none", "merge / none"]
+    text = prose(REPORT / "e2-reuse.md")
+    assert "27 runs" in text and "7 of 9" in text and "not measured" in text
+
+
+# ------------------------------------------------------- the bottleneck result ----
+
+
+def test_bottleneck_table_matches_the_frozen_csv():
+    import statistics
+
+    import queue_bottleneck as qb
+
+    import csv
+
+    with (RESULTS / "bottleneck_2026-12-13.csv").open(newline="") as f:
+        data = list(csv.DictReader(f))
+    med = lambda setting, col: statistics.median(float(r[col]) for r in data if r["setting"] == setting)
+    expected = []
+    for label, params in qb.settings():
+        n, load = params["n_subagents"], label.split("load=")[1].split(",")[0]
+        expected.append([f"N={n} / {load}x", f"{med(label, 'complete_briefs_per_min'):.2f}",
+                         f"{med(label, 'wasted_share'):.2f}", f"{med(label, 'max_gateway_queue'):.0f}",
+                         f"{med(label, 'max_tasks_waiting'):.0f}"])
+    cells = table_rows(REPORT / "bottleneck.md", tuple(row[0] for row in expected))
+    assert [c[:5] for c in cells] == expected
 
 
 # ------------------------------------------------------------- Experiment 3 ----
@@ -166,3 +232,41 @@ def test_e3_headline_numbers_in_the_text_match_the_data():
     expired_w = median(E3, "gather=wait_all,slowdown=1,load=heavy", "expired")
     expired_p = median(E3, "gather=deadline_partial,slowdown=1,load=heavy", "expired")
     assert (expired_w, expired_p) == (8, 14) and "14 expired jobs against 8" in text
+
+
+def test_e2_shares_above_one_are_explained_by_the_random_number_of_arrivals():
+    """The share divides by the nominal arrival rate; the jobs that actually arrive are random (Poisson)."""
+    import exp2_sweep
+    from system import jobs_for_run
+
+    params = dict(exp2_sweep.settings())["reuse=cache_merge,N=3,c=30,pool=hot"]
+    arrived = {s: len(jobs_for_run(rate_per_min=params["rate_per_min"], n_subagents=3, k=params["k"],
+                                   cluster_size=params["cluster_size"], pool_size=params["pool_size"],
+                                   skew=params["skew"], duration_s=params["duration_s"], seed=s, within_window=True))
+               for s in (0, 1)}
+    assert arrived == {0: 115, 1: 123}  # against 100 expected at 3.33 jobs a minute for 30 minutes
+    text = prose(REPORT / "e2-reuse.md")
+    assert "above 1" in text and "115" in text and "123" in text and "100" in text
+
+
+# ------------------------------------------------------------ staleness sweep ----
+
+
+def test_staleness_table_matches_the_frozen_csv():
+    import csv
+    import statistics
+
+    import exp2_staleness as ex
+
+    with (RESULTS / "exp2_staleness_2026-12-13.csv").open(newline="") as f:
+        data = list(csv.DictReader(f))
+    med = lambda ttl, every, col: statistics.median(float(r[col]) for r in data
+                                                    if r["ttl_s"] == str(ttl) and r["version_every_s"] == str(every))
+    expected = []
+    for ttl in ex.TTLS:
+        row = [f"{ttl} s", f"{med(ttl, 0, 'upstream_calls'):.0f}", f"{med(ttl, 0, 'cache_hits'):.0f}"]
+        row += [f"{med(ttl, every, 'stale_share'):.2f}" for every in ex.VERSION_EVERY if every]
+        expected.append(row)
+    cells = table_rows(REPORT / "e2-reuse.md", tuple(r[0] for r in expected))
+    assert [c[:6] for c in cells] == expected
+    assert "stale" in prose(REPORT / "e2-reuse.md").lower()

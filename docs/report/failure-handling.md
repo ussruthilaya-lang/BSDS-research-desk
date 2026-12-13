@@ -17,7 +17,7 @@ and **designed** with no test of the failure itself.
 | Too many jobs arrive for the provider | Admission control rejects a job at the door when the calls still owed plus its own do not fit before its deadline. | **Measured**: Experiment 1, on Compose and in the simulator (see the gateway section) |
 | One subagent is slow or fails | The lead stops waiting at the deadline minus a margin and writes the brief from the subagents that are done (`deadline_partial`). | **Measured in the simulator only**: Experiment 3. Not run on a deployed system with an injected slowdown |
 | Two workers ask the same question | One claims it with a short lease and the others wait for its result. If the claimant is dropped, a waiter whose deadline is still ahead claims again. | **Measured**: Experiment 2 (deployed on Compose) for the effect on calls; the claimant's death itself is **tested** only |
-| The corpus changes while a result is cached | A cache hit older than the provider's current corpus version is served but counted as stale. | **Designed and counted**. The simulator does not model it, so staleness is **not measured** (see below) |
+| The corpus changes while a result is cached | A cache hit older than the provider's current corpus version is served but counted as stale. | **Measured in the simulator only**: a small sweep of cache lifetime against how often the corpus changes (`prototype/exp2_staleness.py`, in the E2 section). Not measured on the deployed system, and the cost of a stale answer to a reader is not measured |
 
 **What is not handled.** These failures stop the system, and we did not test them:
 

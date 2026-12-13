@@ -16,8 +16,13 @@ and a test keeps them equal.
 - When searches repeat, the cache and merging finish 0.87 to 1.14 of the offered jobs. Runs that beat the
   no-reuse limit: 0 of 72 without reuse, 44 of 72 with the cache, 53 of 72 with cache and merging.
 - Merging adds most where the subagents of one job repeat each other at the same moment.
+- A longer cache lifetime saves calls but serves older answers: from 30 s to 600 s, provider calls fall from 426 to 130
+  and, if the corpus changes every 300 s, the stale share of the hits rises from 0.02 to 0.59 (simulator sweep).
+- On the real services (27 runs, Docker Compose), 7 of 9 points match the simulator within 15%; the cache lifts
+  the hot pool from 0.53 to 3.27 briefs a minute. The two no-reuse points at N = 3 are 26% to 30% below it; we did
+  not measure why.
 
-**Limit.** Simulator only. Staleness is not measured yet. Deployed comparison pending.
+**Limit.** The sweep is simulator only; the deployed runs are three settings on one laptop, not on AWS. Staleness is measured only in that small simulator sweep.
 
 ## Panel: Experiment 3, partial answers
 

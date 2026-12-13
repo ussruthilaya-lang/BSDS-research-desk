@@ -124,9 +124,9 @@ const chartBase = {
     "Per-user quotas drop only the user who is over the limit",
     "Admission control rejects jobs the system cannot finish",
   ], 0.5, 1.4, 5.6, 3.4, 16);
-  stat(s, 6.5, 1.5, 3.0, "0", "pacing violations in 87 deployed runs", GREEN);
+  stat(s, 6.5, 1.5, 3.0, "0", "pacing violations in 89 deployed runs", GREEN);
   s.addText("E1, E2 and E4; Compose and AWS", { x: 6.5, y: 3.35, w: 3.0, h: 0.4, fontFace: F.body, fontSize: 12, color: GREY, align: "center", margin: 0, isTextBox: true });
-  s.addNotes("Suggested presenter: Satyaa. Source: docs/report/gateway.md; the 87 runs = E1 36 (18 + 9 + 9) + E2 27 + E4 24, all with violations 0 (tests/test_report_numbers_t11.py checks the E1 and E4 files; the E2 file is results/deployed/e2_compose_2026-12-12.csv). Pacing is measured from the provider's reported start, because a slow first request once made 1 call in 20 start under the gap (LOG 2026-12-09).");
+  s.addNotes("Suggested presenter: Satyaa. Source: docs/report/gateway.md; the 89 runs = E1 36 (18 + 9 + 9) + E2 27 + E4 26 (24 Compose + 2 AWS), all with violations 0 (tests/test_report_numbers_t11.py checks the E1 and E4 files; the E2 file is results/deployed/e2_compose_2026-12-12.csv). Pacing is measured from the provider's reported start, because a slow first request once made 1 call in 20 start under the gap (LOG 2026-12-09).");
 }
 
 // 5. Admission (E1) ------------------------------------------------------------------------------------------
@@ -185,8 +185,8 @@ const chartBase = {
     dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", valAxisMaxVal: 60, valAxisMinVal: 0,
   });
   stat(s, 6.5, 1.5, 3.0, "9 of 9", "recovered with leases at each speed; 0 of 3 without", GREEN);
-  s.addText("0 false takeovers, 0 duplicate provider calls. Measured on Docker Compose only.", { x: 6.5, y: 3.35, w: 3.0, h: 1.2, fontFace: F.body, fontSize: 14, color: NAVY, margin: 0, valign: "top", isTextBox: true });
-  s.addNotes("Source: results/e4/e4_realspeed_2026-12-09.csv and e4_compose_2026-12-09.csv, checked by tests/test_report_numbers_t11.py. One job of 3 subagents x 6 steps, 4 workers, the worker running subagent 0 is killed after 2 steps. Duplicate calls are 0 because the crash window is a few ms, not because the in-flight step is safe. AWS point: if docs/report/e4-leases.md still says 'measured on Docker Compose only', say so here; replace this note with the AWS row if the run happened. Suggested presenter: Satyaa.");
+  s.addText("0 false takeovers, 0 duplicate calls. AWS (1 seed per arm): the same, detection 8.9 s.", { x: 6.5, y: 3.35, w: 3.0, h: 1.2, fontFace: F.body, fontSize: 14, color: NAVY, margin: 0, valign: "top", isTextBox: true });
+  s.addNotes("Source: results/e4/e4_realspeed_2026-12-09.csv and e4_compose_2026-12-09.csv, checked by tests/test_report_numbers_t11.py. One job of 3 subagents x 6 steps, 4 workers, the worker running subagent 0 is killed after 2 steps. Duplicate calls are 0 because the crash window is a few ms, not because the in-flight step is safe. AWS, 2026-12-13, results/e4/e4_aws_2026-12-13.csv: leases off never recovered (15 calls); leases on at 10 s recovered with detection 8.89 s, kill to done 38.48 s, 18 calls, 0 duplicates, 0 false takeovers, violations 0. One seed per arm. Suggested presenter: Satyaa.");
 }
 
 // 9. Simulator vs deployed -----------------------------------------------------------------------------------
@@ -249,7 +249,7 @@ const chartBase = {
     { text: "Reuse pays when searches overlap; leases recover dead workers.", options: { bullet: true } },
   ], { x: 0.7, y: 1.9, w: 8.6, h: 2.2, fontFace: F.body, fontSize: 22, color: "FFFFFF", margin: 0, valign: "top", isTextBox: true });
   s.addText("Questions", { x: 0.7, y: 4.4, w: 8.6, h: 0.5, fontFace: F.head, fontSize: 24, color: AMBER, margin: 0, isTextBox: true });
-  s.addNotes("Close on the three claims, each with its number: 0 violations in 87 runs; 1.97 against 0.47 briefs a minute at 6 jobs a minute; 9 of 9 recovered with leases.");
+  s.addNotes("Close on the three claims, each with its number: 0 violations in 89 runs; 1.97 against 0.47 briefs a minute at 6 jobs a minute; 9 of 9 recovered with leases.");
 }
 
 (async () => {

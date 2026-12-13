@@ -42,8 +42,8 @@ python -m experiments.e4.aws --out results/e4/e4_aws_<date>.csv --leases on --le
 ```
 
 Checked on 2026-12-13 with a stand-in `deploy/.state` and key file: the flags above are accepted and `--dry-run`
-prints the override files and `docker compose` commands for both instances. Not checked: any command against a real
-instance (the driver has never run on AWS).
+prints the override files and `docker compose` commands for both instances. Run for real on 2026-12-13 from Satyaa's own
+Learner Lab (results in `results/e4/e4_aws_2026-12-13.csv`), so this section is now only needed for a rerun.
 
 Expect about 3 minutes of waiting after each kill (the driver waits two leases, the subagent again, and 20 s), plus the
 stack restart, so about 10 minutes for both points.
@@ -57,8 +57,7 @@ stack restart, so about 10 minutes for both points.
 - `detection_s` for a 10 s lease near the Compose median (8.2 s at real speed). A value far from that means the ssh
   kill added delay; say so in the report rather than hiding it.
 
-If the AWS run does not happen, the E4 section already says "E4 was measured on Docker Compose only"
-(`docs/report/e4-leases.md`, last paragraph).
+The AWS run happened on 2026-12-13; its table is in `docs/report/e4-leases.md` (Table 2).
 
 ## 3. Connector check (Satyaa, first, before the others connect)
 

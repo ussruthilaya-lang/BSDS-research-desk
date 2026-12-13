@@ -14,7 +14,7 @@ provider call and a repeated call is easy to see. We compare leases off with lea
 with 3 seeds each, which is 12 runs per speed. Each point starts from a fresh stack. We ran every point twice:
 on Docker Compose at a tenth of real time (`RD_TIME_SCALE=0.1`, results #66), and again at real speed
 (`RD_TIME_SCALE=1.0`, results #68), because a heartbeat every 0.3 s of real time is easy to disturb on a laptop.
-All times below are simulated seconds. Every number comes from the event stream, never from the simulator.
+All times below are simulated seconds. Every number comes from the event stream, never from the simulator. All 24 runs were driven from Satyaa's laptop, against one Docker host.
 
 We measure four things for the killed subagent:
 
@@ -66,9 +66,20 @@ host. The crash always lands after 2 finished steps of subagent 0, at a seeded p
 calls are 0 because the window between a provider reply and its checkpoint is a few milliseconds long, not because
 the step that was in flight at the crash is safe to repeat: a crash inside that window would repeat one call. The
 test never slowed a healthy worker down, so it shows no false takeover but also does not show where the short leases
-would start to produce them. The AWS point is **not measured yet** (see below). We did not test the loss of the
+would start to produce them. The AWS check is one seed per arm (see below). We did not test the loss of the
 gateway, the provider or Redis: they are single points of failure here, and the failover of the gateway (E6) is future work.
 
-**On AWS.** The ssh driver `experiments/e4/aws.py` (#81) kills the worker with `docker kill` on the app instance.
-It has never run on AWS. This paragraph is the place for its CSV; if the run does not happen before
-the deadline, the report says "E4 was measured on Docker Compose only".
+**On AWS.** We ran one seed of each arm on two EC2 instances (the provider on its own `t3.small`; Redis, the gateway, the
+API and 4 workers on a `t3.large`), at real speed, on 2026-12-13. The ssh driver `experiments/e4/aws.py` (#81) killed the
+worker with `docker kill` on the app instance, from Satyaa's laptop, in her own Learner Lab account.
+
+| Leases | Lease (s) | Recovered | Detection (s) | Recovery time (s) | Kill to done (s) | Duplicate calls | False takeovers | Provider calls | Violations |
+|---|---|---|---|---|---|---|---|---|---|
+| off | none | no | never | never | never | 0 | 0 | 15 | 0 |
+| on | 10 | yes | 8.89 | 29.59 | 38.48 | 0 | 0 | 18 | 0 |
+
+*Table 2. AWS, real speed, seed 0 (`results/e4/e4_aws_2026-12-13.csv`).*
+
+The AWS run agrees with Docker Compose at real speed: detection 8.89 s against a median of 8.22 s, and kill to done
+38.48 s against 38.15 s. Without leases the job never finished (2 of 3 subagents, status still `running` when the driver
+stopped waiting). One seed per arm shows that recovery works across two machines, not how long it takes on average.

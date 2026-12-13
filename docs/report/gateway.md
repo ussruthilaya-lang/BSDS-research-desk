@@ -58,8 +58,8 @@ deadline. This changed contract section 5 (PR #79).
   provider calls are wasted on jobs that expire.
 - **Counting the calls still owed stops the collapse.** At 6 jobs a minute it finishes 1.97 briefs a minute, 4.2
   times as many, by rejecting 126 jobs at the door. The simulator predicted 2.07, within 5%.
-- **The provider never saw a violation.** Across the 87 deployed runs (Experiments 1, 2 and 4, on Compose and AWS),
-  `violations` is 0 in every row. This also holds in the 24 runs where a worker was killed.
+- **The provider never saw a violation.** Across the 89 deployed runs (Experiments 1, 2 and 4, on Compose and AWS),
+  `violations` is 0 in every row. This also holds in the 26 runs where a worker was killed.
 - **Quotas drop only the user over the limit.** The public stack's control room showed 35 `user_quota` drops for
   one handle, whose calls in the last minute stood at 8 (`docs/demo/control-room-aws-quota-2026-12-10.png`).
   We did not measure how much of a second user's share is kept; that is Scene 3 of the demo.

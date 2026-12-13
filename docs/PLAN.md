@@ -21,19 +21,19 @@ leases that resume a crashed subagent from its last step.
 - **Two places to run.** The simulator (`prototype/`) runs full sweeps in seconds. The deployed system
   (Docker Compose, then a few AWS points) confirms a few points of each sweep on the same workload files.
 
-## 2. Where we are (2026-12-05, checked against `origin/main`)
+## 2. Where we are (2026-12-13, checked against `origin/main`)
 
 | State | What |
 |---|---|
-| Merged | Contract v1 and v1.1; the simulator with jobs, fan-out, gather, cache and merge (S2, S3 and S4 without its staleness half, which waits for T1); the E1 baseline; E2 and E3 sweeps with frozen results and figures (S5); HW9 sections; the Compose file; the Job API (`POST /jobs`, `GET /jobs/{id}`, `POST /search`) and the worker loop with its heartbeat thread, which run on stubs for the runner, the lead and the leases until the real ones land; the live control room, the timeline script, the Grafana dashboard, the event helper and the replay harness |
-| Built, pushed, waiting for review | Contract v1.2; the runner (S7) and the lead (S8), tested against fakes; the E2 deployed tooling (S9) |
-| Built, on this laptop only | The report, poster and blog drafts (S10); this plan |
-| Not on the remote | The provider service (T4), the gateway (T5), the versioned corpus (T1), admission control (T6), leases (T7), the MCP service (T12). The remote has no commit from Satyaa or Muskan since 11/23 |
+| Merged and measured | Contract v1.2 and the section 5 wording change (admission counts the calls the admitted jobs still owe); the simulator with jobs, fan-out, gather, cache, merge and admission; the provider (T4), gateway (T5, T6), Job API, workers, runner (S7), lead (S8), leases (T7), versioned corpus (T1), the public MCP service (T12), the live control room, Grafana dashboard and the replay harness |
+| Experiments done | E1 on the simulator, Compose (4 workers) and AWS (queue-depth rule); E1 backlog rule on Compose; E2 on the simulator and on Compose (27 runs, 7 of 9 points within 15%); E3 on the simulator; E4 on Compose at scale 0.1 and 1.0 |
+| Report material on `main` | E2 and E3 report sections, poster panels and blog section (S10); architecture, observability, E1 and simulator-against-deployed draft (M11, `docs/report/architecture-observability-e1.md`) |
+| Not done, to state as limitations if it stays so | E1 on AWS with the backlog rule and with 1 or 2 workers; E2 and E4 on AWS; staleness in the simulator (`prototype/reuse.py` does not model corpus versions yet); the causes of the wasted-call gaps and of the E2 N=3 no-reuse gap; a real Claude Desktop connector test; the demo video and slides (not in the repository) |
 
-The simulator results already say a lot: without reuse throughput collapses past the ceiling (E1 baseline and
-E2); reuse lifts it when searches overlap, and merging adds most where subagents of one job repeat each other
-(E2); stopping at the deadline finishes more briefs on time but no more complete ones (E3). Two things are
-missing: admission control, which is the main E1 result, and anything running on the deployed stack.
+The simulator results already say a lot: without reuse throughput collapses past the ceiling (E1 baseline and E2);
+reuse lifts it when searches overlap, and merging adds most where subagents of one job repeat each other (E2); stopping
+at the deadline finishes more briefs on time but no more complete ones (E3); admission that counts the calls admitted
+jobs still owe stops the collapse, in the simulator and on Compose (E1), where the first rule never rejected a job.
 
 ## 3. What the TA's feedback changed (proposed)
 

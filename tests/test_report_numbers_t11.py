@@ -1,8 +1,7 @@
 """The numbers in the gateway, failure-handling and E4 report sections (task T11) must match the result files.
 
 The text is written by hand. These tests read its tables back and compare them with results/e1 and results/e4,
-so a rerun of an experiment or an edit to the text cannot leave the two apart. The E2 file is on #85, so the
-run count that includes it is skipped until that file is on main.
+so a rerun of an experiment or an edit to the text cannot leave the two apart.
 """
 import csv
 import statistics
@@ -102,7 +101,7 @@ def test_no_deployed_run_has_a_pacing_violation():
     assert all(int(float(r["violations"])) == 0 for r in data)
 
 
-@pytest.mark.skipif(not E2.exists(), reason="the E2 results are on #85, not on main yet")
+@pytest.mark.skipif(not E2.exists(), reason="the E2 results file is missing")
 def test_the_87_run_claim_includes_the_27_e2_runs_with_no_violation():
     data = rows(E2)
     assert len(data) == 27 and all(int(float(r["violations"])) == 0 for r in data)

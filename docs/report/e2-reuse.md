@@ -74,8 +74,8 @@ decides everything: with a hot pool the cache alone is almost enough, with a mos
 depends on repeats inside a job, and merging is what catches those. When searches are unique, nothing helps.
 
 **Limitations.** The corpus never changes in the simulator, and the cache lifetime is fixed at 10 minutes, so
-the staleness cost of reuse, which is half of the tradeoff, is not measured; that needs the versioned corpus,
-which is not built yet. The results come from the simulator, with scripted agents and a synthetic corpus, at one
+the staleness cost of reuse, which is half of the tradeoff, is not measured. The versioned corpus exists (`prototype/sim.py` and the provider service), but the
+simulator's reuse layer (`prototype/reuse.py`) does not model staleness yet. The results come from the simulator, with scripted agents and a synthetic corpus, at one
 overload level (1.5 times the limit) and with 16 worker slots. The hot pool has 60 queries; real traffic may
 repeat less, so the results show when reuse pays, not how often. Three seeds show the direction well but not
 the size of small differences, such as the four runs where merging was worse.

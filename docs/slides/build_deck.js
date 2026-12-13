@@ -75,7 +75,10 @@ const chartBase = {
   const s = pres.addSlide({ masterName: "DARK" });
   s.addText("Research Desk", { x: 0.7, y: 1.4, w: 8.6, h: 1.0, fontFace: F.head, fontSize: 48, bold: true, color: "FFFFFF", margin: 0, isTextBox: true });
   s.addText("Many AI agents, one rate-limited search budget", { x: 0.7, y: 2.45, w: 8.6, h: 0.6, fontFace: F.body, fontSize: 24, color: AMBER, margin: 0, isTextBox: true });
-  s.addText("CS6650 final project  |  Sruthilaya Umasankari Sundaram, Satyaa Sudarshan G S, Muskan Jain  |  12/14", { x: 0.7, y: 4.5, w: 8.6, h: 0.4, fontFace: F.body, fontSize: 14, color: "CADCFC", margin: 0, isTextBox: true });
+  s.addText([
+    { text: "Sruthilaya Umasankari Soma Shanmuga Sundaram, Satyaa Sudarshan Guruswamy Sethuraman, Muskan Jain", options: { breakLine: true } },
+    { text: "CS6650 final project  |  12/14" },
+  ], { x: 0.7, y: 4.2, w: 8.6, h: 0.8, fontFace: F.body, fontSize: 14, color: "CADCFC", margin: 0, valign: "top", isTextBox: true });
   s.addNotes("Suggested presenter: Satyaa (leads the presentation). One sentence: we built the backend that lets many agents share one provider that allows a single call every 3 seconds, and we measured what keeps it useful under load. Final deliverables are due Mon 12/14 12:00pm; presentations 4-6pm (EST).");
 }
 
@@ -123,7 +126,7 @@ const chartBase = {
   ], 0.5, 1.4, 5.6, 3.4, 16);
   stat(s, 6.5, 1.5, 3.0, "0", "pacing violations in 87 deployed runs", GREEN);
   s.addText("E1, E2 and E4; Compose and AWS", { x: 6.5, y: 3.35, w: 3.0, h: 0.4, fontFace: F.body, fontSize: 12, color: GREY, align: "center", margin: 0, isTextBox: true });
-  s.addNotes("Suggested presenter: Satyaa. Source: docs/report/gateway.md; the 87 runs = E1 36 (18 + 9 + 9) + E2 27 + E4 24, all with violations 0 (tests/test_report_numbers_t11.py checks the E1 and E4 files; the E2 file is on PR #85). Pacing is measured from the provider's reported start, because a slow first request once made 1 call in 20 start under the gap (LOG 2026-12-09).");
+  s.addNotes("Suggested presenter: Satyaa. Source: docs/report/gateway.md; the 87 runs = E1 36 (18 + 9 + 9) + E2 27 + E4 24, all with violations 0 (tests/test_report_numbers_t11.py checks the E1 and E4 files; the E2 file is results/deployed/e2_compose_2026-12-12.csv). Pacing is measured from the provider's reported start, because a slow first request once made 1 call in 20 start under the gap (LOG 2026-12-09).");
 }
 
 // 5. Admission (E1) ------------------------------------------------------------------------------------------
@@ -155,7 +158,7 @@ const chartBase = {
   });
   stat(s, 6.8, 1.5, 2.7, "7 of 9", "deployed points within 15% of the simulator", TEAL);
   s.addText("Cluster size: how many subagents of one job repeat each other's searches (small = more repeats).", { x: 6.8, y: 3.35, w: 2.7, h: 1.5, fontFace: F.body, fontSize: 13, color: NAVY, margin: 0, valign: "top", isTextBox: true });
-  s.addNotes("Source: docs/report/e2-reuse.md (simulator, 216 runs; the table values are checked against results/prototype/exp2_sweep_2026-11-28.csv by tests/test_report_numbers.py on PR #84). Deployed: results/deployed/e2_compose_2026-12-12.csv on PR #85: 27 runs, violations 0; two 'no reuse' points with 3 subagents are 26% and 30% below the simulator, cause not found. Suggested presenter: Sruthilaya. Staleness of cached results is not measured.");
+  s.addNotes("Source: docs/report/e2-reuse.md (simulator, 216 runs; the table values are checked against results/prototype/exp2_sweep_2026-11-28.csv by tests/test_report_numbers.py). Deployed: results/deployed/e2_compose_2026-12-12.csv: 27 runs, violations 0; two 'no reuse' points with 3 subagents are 26% and 30% below the simulator, cause not found. Suggested presenter: Sruthilaya. Staleness of cached results is not measured.");
 }
 
 // 7. Gather (E3) ---------------------------------------------------------------------------------------------
@@ -166,7 +169,7 @@ const chartBase = {
   stat(s, 3.6, 1.5, 2.8, "117", "late briefs written by wait_all over the same runs", RED);
   stat(s, 6.7, 1.5, 2.8, "0.61", "completeness of the extra briefs at the worst setting", AMBER);
   s.addText("The gain is small (0 to 10 briefs in 30 minutes) and its extra briefs are incomplete. Whether that is worth it depends on how a reader values a partial brief; a simulator cannot say.", { x: 0.5, y: 3.55, w: 9.0, h: 1.2, fontFace: F.body, fontSize: 18, color: NAVY, margin: 0, valign: "top", isTextBox: true });
-  s.addNotes("Source: docs/report/e3-gather.md (PR #84), simulator only (results/prototype/exp3_gather_2026-11-28.csv). Suggested presenter: Sruthilaya.");
+  s.addNotes("Source: docs/report/e3-gather.md, simulator only (results/prototype/exp3_gather_2026-11-28.csv). Suggested presenter: Sruthilaya.");
 }
 
 // 8. Leases (E4) ---------------------------------------------------------------------------------------------
@@ -201,7 +204,7 @@ const chartBase = {
     [cell("Wasted calls under the new rule"), cell("51% and 61% below", RED), cell("most from a different 'used' definition")],
   ], { x: 0.5, y: 1.4, w: 9.0, colW: [3.3, 2.7, 3.0], rowH: 0.5, border: { type: "solid", color: "D5DCE6", pt: 0.5 }, fontFace: F.body, valign: "middle", margin: 0.08 });
   s.addText("We report each gap with its cause, or say that the cause is not measured.", { x: 0.5, y: 4.55, w: 9.0, h: 0.4, fontFace: F.body, fontSize: 16, italic: true, color: GREY, margin: 0, isTextBox: true });
-  s.addNotes("Sources: results/e1/e1_sim_vs_deployed_2026-12-09.md, results/deployed/e2_compare_2026-12-12.md (PR #85), experiments/e1/README.md 'Wasted calls under the calls-still-owed rule'. The wasted-call finding: the simulator counts a call as used when it is in the brief; the harness counts any step of an on-time correct job. Counted the harness's way, the simulator gives 28, 123, 482 against deployed 29, 149, 487 with no admission. The AWS +31% rerun with the new rule and the E2 N=3 cause are open; update this slide if they land.");
+  s.addNotes("Sources: results/e1/e1_sim_vs_deployed_2026-12-09.md, results/deployed/e2_compare_2026-12-12.md, experiments/e1/README.md 'Wasted calls under the calls-still-owed rule'. The wasted-call finding: the simulator counts a call as used when it is in the brief; the harness counts any step of an on-time correct job. Counted the harness's way, the simulator gives 28, 123, 482 against deployed 29, 149, 487 with no admission. The AWS +31% rerun with the new rule and the E2 N=3 cause are open; update this slide if they land.");
 }
 
 // 10. Demo ---------------------------------------------------------------------------------------------------

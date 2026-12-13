@@ -16,6 +16,7 @@ E4_COMPOSE = ROOT / "results" / "e4" / "e4_compose_2026-12-09.csv"
 E1_OFF = ROOT / "results" / "e1" / "e1_compose_2026-12-09.csv"
 E1_BACKLOG = ROOT / "results" / "e1" / "e1_compose_backlog_2026-12-09.csv"
 E2 = ROOT / "results" / "deployed" / "e2_compose_2026-12-12.csv"
+E4_AWS = ROOT / "results" / "e4" / "e4_aws_2026-12-13.csv"
 
 
 def rows(path: Path) -> list[dict]:
@@ -38,7 +39,7 @@ def table(path: Path, first_cells: tuple) -> list[list[str]]:
 
 def test_e4_table_matches_the_real_speed_csv():
     data = rows(E4_REAL)
-    text = table(REPORT / "e4-leases.md", ("off", "on"))
+    text = [row for row in table(REPORT / "e4-leases.md", ("off", "on")) if len(row) == 9]
     assert len(text) == 4
     for leases, lease_s, recovered, detection, recovery, finish, dup, false, viol in text:
         sel = [r for r in data if r["leases"] == leases and (leases == "off" or int(r["lease_ms"]) == int(lease_s) * 1000)]
@@ -95,14 +96,28 @@ def test_gateway_table_matches_the_e1_csvs():
 
 
 def test_no_deployed_run_has_a_pacing_violation():
-    paths = [E1_OFF, E1_BACKLOG, ROOT / "results" / "e1" / "e1_aws_2026-12-09.csv", E4_REAL, E4_COMPOSE]
+    paths = [E1_OFF, E1_BACKLOG, ROOT / "results" / "e1" / "e1_aws_2026-12-09.csv", E4_REAL, E4_COMPOSE, E4_AWS]
     data = [r for p in paths for r in rows(p)]
-    assert len(data) == 60  # 18 + 9 + 9 + 12 + 12
+    assert len(data) == 62  # 18 + 9 + 9 + 12 + 12 + 2
     assert all(int(float(r["violations"])) == 0 for r in data)
 
 
 @pytest.mark.skipif(not E2.exists(), reason="the E2 results file is missing")
-def test_the_87_run_claim_includes_the_27_e2_runs_with_no_violation():
+def test_the_89_run_claim_includes_the_27_e2_runs_with_no_violation():
     data = rows(E2)
     assert len(data) == 27 and all(int(float(r["violations"])) == 0 for r in data)
-    assert "87 deployed runs" in (REPORT / "gateway.md").read_text(encoding="utf-8")
+    assert "89 deployed runs" in (REPORT / "gateway.md").read_text(encoding="utf-8")
+
+
+def test_e4_aws_table_matches_the_aws_csv():
+    data = {r["leases"]: r for r in rows(E4_AWS)}
+    text = table(REPORT / "e4-leases.md", ("off", "on"))
+    aws = [row for row in text if len(row) == 10]
+    assert len(aws) == 2
+    for leases, lease_s, recovered, detection, recovery, finish, dup, false, calls, viol in aws:
+        r = data[leases]
+        assert recovered == ("yes" if r["recovered"] == "True" else "no")
+        assert (dup, false, calls, viol) == (r["duplicate_calls"], r["false_takeovers"], r["upstream_calls"], r["violations"])
+        if leases == "on":
+            assert int(lease_s) * 1000 == int(r["lease_ms"])
+            assert (detection, recovery, finish) == tuple(f"{float(r[k]):.2f}" for k in ("detection_s", "recovery_time_s", "finish_s"))

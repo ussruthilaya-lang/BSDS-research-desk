@@ -248,8 +248,12 @@ class System:
         now = self.sim.now
         included = job.included
         status = job_status(len(included), job.failures, now, job.deadline)
+        # each answer is checked against the search at the corpus version it was served from (0 when nothing changes)
         correct = bool(included) and all(
-            list(t.results) == [search(self.corpus, query_key(q)) for q in t.queries] for t in included
+            len(t.results) == len(t.queries)
+            and all(tuple(r) == search(self.corpus, query_key(q), version=getattr(r, "corpus_version", 0))
+                    for r, q in zip(t.results, t.queries))
+            for t in included
         )
         used = frozenset(r.call_id for t in included for r in t.results if hasattr(r, "call_id"))
         self.outcomes.append(
@@ -296,6 +300,7 @@ def summarize(system: System, gateway: Gateway, backend: Backend, horizon: float
         "p95_latency_s": p95([o.latency for o in good]),
         "completeness_mean": sum(o.completeness for o in on_time) / len(on_time) if on_time else math.nan,
         "cache_hits": layer.hits if layer else 0,
+        "stale_hits": layer.stale_hits if layer else 0,
         "merged": layer.merged if layer else 0,
         "wasted_calls": backend.calls - len(used),
         "max_queue_depth": gateway.max_depth,
@@ -317,10 +322,11 @@ def csv_row(result: dict, run_id: str, setting: str, seed: int) -> dict:
     return {name: row[name] for name in c.HARNESS_CSV_COLUMNS}
 
 
-def _simulation(workers, slots_per_worker, think_time, max_queue, reuse_mode, ttl_s, latency=1.0, **system_kwargs):
+def _simulation(workers, slots_per_worker, think_time, max_queue, reuse_mode, ttl_s, latency=1.0, version_every=0.0,
+                **system_kwargs):
     sim = Sim()
     corpus = make_corpus(200)
-    backend = Backend(sim, corpus, latency=latency)
+    backend = Backend(sim, corpus, latency=latency, version_every=version_every)
     gateway = Gateway(sim, backend, max_queue=max_queue)
     layer = ReuseLayer(sim, gateway, backend, mode=reuse_mode, ttl_s=ttl_s)
     system = System(sim, layer, corpus, workers, slots_per_worker, think_time, **system_kwargs)
@@ -414,6 +420,7 @@ def run_jobs(
     slowdown: float = 1.0,
     drain: bool = False,
     admission: str = "off",
+    version_every: float = 0.0,
 ) -> dict:
     """One run of deep-research jobs (N subagents of k searches each). `slowdown` multiplies the
     provider's latency (Experiment 3). By default counts only what finishes inside [0, duration_s].
@@ -424,7 +431,7 @@ def run_jobs(
     sim, backend, gateway, layer, system = _simulation(
         workers, slots_per_worker, think_time, max_queue, reuse_mode, ttl_s, latency=1.0 * slowdown,
         plan_time=plan_time, synth_time=synth_time, gather=gather, margin=margin,
-        admission=admission,
+        admission=admission, version_every=version_every,
     )
     jobs = jobs_for_run(rate_per_min, n_subagents, k, cluster_size, pool_size, skew, duration_s, seed, deadline_s,
                         n_jobs, within_window=drain)

@@ -14,7 +14,9 @@ Merge rules, as in docs/contracts.md section 8:
   * if the call is dropped for its deadline, waiters that can still make it claim again together
   * a call rejected because the queue is full fails its waiters at once, with no retry
 
-Not modelled yet: corpus versions, so cached answers can never be stale here.
+Staleness (docs/contracts.md section 8): a cache hit is stale when the cached answer's corpus version is older than
+the provider's version now (`stale_hits`). It is still served, as a real cache would; only a hit can be stale, never
+a result just fetched from the provider. With `version_every` = 0 the corpus never changes and nothing is stale.
 """
 from dataclasses import dataclass
 
@@ -42,6 +44,7 @@ class ReuseLayer:
         self.cache: dict[str, tuple[object, float]] = {}  # key -> (result, time stored)
         self.inflight: dict[str, list[_Waiter]] = {}  # key -> waiters (cache_merge only)
         self.hits = 0
+        self.stale_hits = 0
         self.merged = 0
 
     @property
@@ -55,6 +58,8 @@ class ReuseLayer:
         hit = self._lookup(key)
         if hit is not None:
             self.hits += 1
+            if getattr(hit, "corpus_version", 0) < self.backend.corpus_version():
+                self.stale_hits += 1
             self.sim.after(0.0, on_result, hit)  # scheduled, not called, like every other result
             return
         if self.mode == "cache":

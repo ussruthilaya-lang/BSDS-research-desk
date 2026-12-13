@@ -14,7 +14,7 @@ provider call and a repeated call is easy to see. We compare leases off with lea
 with 3 seeds each, which is 12 runs per speed. Each point starts from a fresh stack. We ran every point twice:
 on Docker Compose at a tenth of real time (`RD_TIME_SCALE=0.1`, results #66), and again at real speed
 (`RD_TIME_SCALE=1.0`, results #68), because a heartbeat every 0.3 s of real time is easy to disturb on a laptop.
-All times below are simulated seconds. Every number comes from the event stream, never from the simulator.
+All times below are simulated seconds. Every number comes from the event stream, never from the simulator. All 24 runs were driven from Satyaa's laptop, against one Docker host.
 
 We measure four things for the killed subagent:
 
@@ -70,5 +70,7 @@ would start to produce them. The AWS point is **not measured yet** (see below). 
 gateway, the provider or Redis: they are single points of failure here, and the failover of the gateway (E6) is future work.
 
 **On AWS.** The ssh driver `experiments/e4/aws.py` (#81) kills the worker with `docker kill` on the app instance.
-It has never run on AWS. This paragraph is the place for its CSV; if the run does not happen before
+The plan is one seed per arm (leases off, and on with a 10 s lease) at real speed, driven from Muskan's laptop, because
+the stack accepts connections only from it. One seed per arm shows whether recovery works on AWS, not how long it
+takes on average. It has never run on AWS. This paragraph is the place for its CSV; if the run does not happen before
 the deadline, the report says "E4 was measured on Docker Compose only".

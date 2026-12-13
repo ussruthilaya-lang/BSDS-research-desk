@@ -154,3 +154,18 @@ admission) and at 2.5 and 6 jobs a minute (with the calls-still-owed rule). A li
 runs a subagent's remaining steps for a different time after the brief is written than the simulator does, but the
 deployed runs kept no event streams (only the CSV), so this cannot be checked without a new run. Report both numbers with the
 definition they use.
+
+**The queue-depth rows and AWS (added 2026-12-13).** The same check on the Compose runs with the queue-depth rule
+(`admission=on` in `e1_compose_2026-12-09.csv`) and on the nine AWS runs (`e1_aws_2026-12-09.csv`, also the queue-depth rule):
+
+| Jobs a minute | Simulator, any step of a good job | Compose, queue depth | AWS, queue depth |
+|---|---|---|---|
+| 1.5 | 28 | 29 (+4%) | 15 (-46%) |
+| 2.5 | 123 | 135 (+10%) | 108 (-12%) |
+| 6 | 482 | 494 (+2%) | 436 (-10%) |
+
+Counted the same way, every Compose queue-depth point is within 15% of the simulator, so the -22%, -22% and -2% gaps in the
+first table are the counting difference. On AWS, 2.5 and 6 jobs a minute are within 15%, but 1.5 is not: 15 wasted calls
+against 28. That point is **not explained**. AWS also finished more briefs than the simulator at 6 jobs a minute (the +31%
+point), and more used calls means fewer wasted ones, so the two gaps may share a cause; that is not measured either.
+`python -m experiments.e1.wasted_calls_check` prints all four cases.

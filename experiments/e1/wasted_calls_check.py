@@ -33,6 +33,8 @@ import system as sim_system  # noqa: E402
 CASES = (
     ("backlog", ROOT / "results" / "e1" / "e1_compose_backlog_2026-12-09.csv", "on"),
     ("off", ROOT / "results" / "e1" / "e1_compose_2026-12-09.csv", "off"),
+    ("on", ROOT / "results" / "e1" / "e1_compose_2026-12-09.csv", "on"),  # queue-depth rule, Compose
+    ("on", ROOT / "results" / "e1" / "e1_aws_2026-12-09.csv", "on"),  # queue-depth rule, AWS
 )
 RATES = (1.5, 2.5, 6)
 SEEDS = (0, 1, 2)
@@ -87,15 +89,15 @@ def deployed_medians(path: Path, label: str) -> dict[float, dict]:
 
 
 def main() -> None:
-    print("| Admission | Jobs a minute | Simulator: wasted (in brief) | Simulator: wasted (any step, like the harness) "
+    print("| Admission | Deployed file | Jobs a minute | Simulator: wasted (in brief) | Simulator: wasted (any step, like the harness) "
           "| Deployed: wasted | Simulator completeness | Deployed completeness |")
-    print("|---|---|---|---|---|---|---|")
+    print("|---|---|---|---|---|---|---|---|")
     for mode, path, label in CASES:
         dep = deployed_medians(path, label)
         for rate in RATES:
             runs = [one_run(rate, s, mode) for s in SEEDS]
             med = lambda k: statistics.median(r[k] for r in runs)  # noqa: E731
-            print(f"| {mode} | {rate:g} | {med('wasted_in_brief'):.0f} | {med('wasted_any_step'):.0f} | "
+            print(f"| {mode} | {path.name} | {rate:g} | {med('wasted_in_brief'):.0f} | {med('wasted_any_step'):.0f} | "
                   f"{dep[rate]['wasted_calls']:.0f} | {med('completeness_mean'):.2f} | {dep[rate]['completeness_mean']:.2f} |")
 
 

@@ -1,0 +1,10 @@
+run_id,setting,seed,briefs_per_min,complete_briefs_per_min,on_time_correct,wrong_briefs,late,expired,rejected,failed,upstream_calls,calls_per_brief,p95_latency_s,completeness_mean,cache_hits,merged,wasted_calls,max_queue_depth,violations
+e1-aws-w4-r1.5-on-s0,"workers=4,rate=1.5,admission=on",0,1.3,0.9666666666666667,39,0,0,8,0,0,349,8.948717948717949,119.53,0.8547008547008548,36,3,41,2,0
+e1-aws-w4-r1.5-on-s1,"workers=4,rate=1.5,admission=on",1,1.6666666666666667,1.6,50,0,0,1,0,0,407,8.14,118.31,0.98,46,6,8,3,0
+e1-aws-w4-r1.5-on-s2,"workers=4,rate=1.5,admission=on",2,1.5333333333333334,1.4666666666666666,46,0,0,2,0,0,376,8.173913043478262,117.36,0.9782608695652174,48,6,15,2,0
+e1-aws-w4-r2.5-on-s0,"workers=4,rate=2.5,admission=on",0,1.6,1.3,48,0,0,38,0,0,499,10.395833333333334,119.28,0.9027777777777778,63,8,124,3,0
+e1-aws-w4-r2.5-on-s1,"workers=4,rate=2.5,admission=on",1,1.9,1.3333333333333333,57,0,0,27,0,0,548,9.614035087719298,119.43,0.8362573099415205,65,7,108,3,0
+e1-aws-w4-r2.5-on-s2,"workers=4,rate=2.5,admission=on",2,1.7,1.4,51,0,0,26,0,0,510,10.0,119.33,0.9019607843137255,62,9,105,2,0
+e1-aws-w4-r6-on-s0,"workers=4,rate=6,admission=on",0,0.5666666666666667,0.3,17,0,0,180,0,0,571,33.588235294117645,119.51,0.7058823529411765,61,11,436,3,0
+e1-aws-w4-r6-on-s1,"workers=4,rate=6,admission=on",1,0.5333333333333333,0.2,16,0,0,195,0,0,585,36.5625,119.42,0.625,58,11,460,2,0
+e1-aws-w4-r6-on-s2-retry,"workers=4,rate=6,admission=on",2,0.6333333333333333,0.26666666666666666,19,0,0,146,0,0,569,29.94736842105263,119.47,0.6666666666666666,59,16,416,2,0

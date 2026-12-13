@@ -3,9 +3,10 @@
 Runs a few Experiment 2 points on the real services and compares them with the simulator. The simulator
 sweeps 72 settings in two minutes; a deployed point takes real minutes, so three are chosen.
 
-**Status: the driver has not run against a live stack yet.** The provider and gateway services are not on
-`main`. The planning, the workload files and the comparison are tested; the Compose and AWS steps below are
-how it is meant to run.
+**Status: run on Compose on 2026-12-12** (27 runs: 3 points x 3 reuse modes x 3 seeds, 16 worker containers, `RD_TIME_SCALE=0.1`,
+0 provider violations). Results: `results/deployed/e2_compose_2026-12-12.csv`; comparison with the simulator:
+`results/deployed/e2_compare_2026-12-12.md`. 7 of the 9 points are within 15%; the two `none` points with N=3 are
+26% to 30% below the simulator, and their cause is not measured yet. Not run on AWS.
 
 ## The points
 
@@ -36,7 +37,7 @@ convention (0% to 10% on these points: largest without reuse, and for the wide j
 pip install -e ".[dev]"
 python experiments/e2/make_workloads.py            # one workload file per point and seed (generated, not committed)
 python experiments/e2/run_compose.py --dry-run     # print every command first
-python experiments/e2/run_compose.py               # writes results/deployed/e2_compose_2026-11-28.csv
+python experiments/e2/run_compose.py               # writes results/deployed/e2_compose_2026-12-12.csv
 ```
 
 For each reuse mode the driver restarts the stack with `RD_REUSE_MODE` set (the mode is a service setting; the
@@ -61,7 +62,7 @@ RDS; the provider simulator on its own instance so the gateway-to-provider call 
 ## Comparing
 
 ```
-python experiments/e2/compare.py --deployed results/deployed/e2_compose_2026-11-28.csv --out results/deployed/e2_compare.md
+python experiments/e2/compare.py --deployed results/deployed/e2_compose_2026-12-12.csv --out results/deployed/e2_compare.md
 ```
 
 It joins the two CSVs by setting label, takes the median over the seeds, and prints, per point,

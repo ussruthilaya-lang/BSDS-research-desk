@@ -40,8 +40,8 @@ seed 0 had 115 arrivals and seed 1 had 123, and the cache finished nearly all of
 that actually arrived, these two runs finish 0.99 of them, never more than all. So a value above 1 means "more
 jobs arrived than average", not that jobs finished twice.
 
-Wide jobs, N = 10 subagents (30 searches, which take 150 s of provider time without reuse, longer than the
-120 s deadline):
+Wide jobs, N = 10 subagents (30 searches, 90 s of provider calls at one every 3 s; alone, such a job finishes in 102 s
+of its 120 s deadline, so under load it has almost no slack):
 
 | Setting | No reuse | Cache | Cache + merge |
 |---|---|---|---|
@@ -62,8 +62,9 @@ Wide jobs, N = 10 subagents (30 searches, which take 150 s of provider time with
   pool, merging adds +0.16, +0.26 and +0.05 over the cache for c = 3, 9 and 30. The gain is smallest for
   c = 30, which has the fewest repeats, but it does not fall steadily with c. In the hot pool merging adds
   little, because the cache is already warm.
-- **Wide jobs become possible.** A job of 10 subagents cannot finish by itself without reuse (150 s of
-  provider time, 120 s deadline). With reuse, the hot pool finishes 1.03 of the offered jobs.
+- **Wide jobs become possible under load.** Alone, a job of 10 subagents finishes in 102 s of its 120 s (simulator).
+  At 1.5 times the no-reuse ceiling, only 0.07 of the offered wide jobs finish complete without reuse; with reuse,
+  the hot pool finishes 1.03 of them.
 - **Merging was slightly worse than the cache alone in 4 of 72 runs.** All four have one subagent and the
   mostly unique pool, and each loses 1 to 3 briefs in 30 minutes. With one subagent there is nothing to merge
   inside a job. We tested one explanation: that a merged call carries the latest waiter's deadline and so is kept

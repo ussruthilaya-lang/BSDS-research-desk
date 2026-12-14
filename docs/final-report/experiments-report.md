@@ -43,9 +43,9 @@
 
 | Limit | Why | Future work |
 |---|---|---|
-| AWS is +31% at 6 jobs a minute | 3 to 4 briefs out of about 190 jobs; 3 seeds cannot resolve it; cause not measured | 10 or more seeds; log per-call timing on AWS |
-| Backlog rule not run on AWS; 1 and 2 workers not deployed | Credits and time | Run both |
-| Deployed wasted calls differ from the simulator by 13% to 61% | Not measured | Compare event timelines per job |
+| AWS (backlog rule) is +16% at 6 jobs a minute, +12% at 2.5 | Consistent in all 3 seeds: 72 to 74 on-time briefs a run against the simulator's 62 to 63; cause not measured | Log per-call timing on AWS and compare it with the simulator |
+| 1 and 2 workers deployed on Compose only | 7 of 8 points within 15% of the simulator (worst +18%, 0.43 against 0.37 briefs a minute) | Run them on AWS |
+| Deployed wasted calls differ from the simulator by 13% to 61% | Partly a counting difference: the simulator counts a call as used only if it is in the brief, the harness any step of a good job. Counted alike, 5 of 9 Compose points match within 15% | Count used calls one way in both |
 
 ## E2. Cache and merging: stop paying twice for the same search
 
@@ -71,12 +71,12 @@
 | `merge` (N=3, unique pool) | 0.77 → 0.57 (**-26%**) | 2.43 → 2.30 | 2.93 → 2.90 |
 | `wide` (N=10, hot pool) | 0.33 → 0.30 | 1.03 → 1.03 | 1.03 → 1.03 |
 
-- **Advantages:** without reuse only 0.03 to 0.18 of offered jobs finish; with a hot pool the cache finishes 0.87 to 1.14. Merging adds +0.16, +0.26 and +0.05 (cluster sizes 3, 9, 30) when repeats are inside a job. A 10-subagent job (150 s of calls, 120 s deadline) finishes **only** with reuse. On AWS, merging finishes 86 jobs on time with 559 calls against 69 with 587 for the cache alone. Deployed against simulator: 7 of 9 points within 15%.
+- **Advantages:** without reuse only 0.03 to 0.18 of offered jobs finish; with a hot pool the cache finishes 0.87 to 1.14. Merging adds +0.16, +0.26 and +0.05 (cluster sizes 3, 9, 30) when repeats are inside a job. A 10-subagent job needs 30 calls (alone it finishes in 102 s of its 120 s); at 1.5× load only 0.07 of them finish complete without reuse, and all of them with reuse. On AWS, merging finishes 86 jobs on time with 559 calls against 69 with 587 for the cache alone. Deployed against simulator: 7 of 9 points within 15%.
 - **Cost of the cache (staleness):** lifetime 30 s → 600 s cuts calls from 426 to 130, but at one new corpus version every 300 s the stale share of hits rises from 0.02 to 0.59.
 
 | Limit | Why | Future work |
 |---|---|---|
-| The two no-reuse points are 26% and 30% low | The measured call gap is **3.15 s**, not 3 s (3.015 s at real speed), which explains seeds 0 and 2; **seed 1 is unexplained** | Split the 15 ms per-call overhead; more seeds |
+| The two no-reuse points are 26% and 30% low | The measured call gap is **3.15 s**, not 3 s (3.015 s at real speed), which explains seeds 0 and 2; **seed 1 is unexplained**. At real speed on AWS: 22 briefs against the simulator's 23 (one seed) | Split the 15 ms per-call overhead; more seeds |
 | Merging was worse in 4 of 72 runs (1 to 3 briefs) | One explanation tested, none confirmed | Trace those runs' events |
 | Deployed corpus never changes; cost of a stale answer unmeasured | Staleness was measured in the simulator only | Versioned corpus on the stack; rate answer quality |
 | 60-query hot pool is synthetic | Shows when reuse pays, not how often | Replay real query logs |
@@ -117,7 +117,7 @@
 
 - **Tested:** leases off against 5, 10 and 20 s.
 - **Why:** a crashed worker leaves its subagent stuck and the job never ends; a short lease detects death sooner but may take over a slow healthy worker.
-- **How:** 1 job, 3 subagents × 6 searches, 4 workers, `docker kill` after 2 steps, 3 seeds, Compose at 0.1× and real speed, one AWS run.
+- **How:** 1 job, 3 subagents × 6 searches, 4 workers, `docker kill` after 2 steps, 3 seeds, Compose at 0.1× and real speed, one AWS run per arm.
 
 </div><pre class="arch">  worker 1: heartbeat every 3 s  [X killed]
         redis key expires after lease
@@ -140,7 +140,7 @@
 | False-takeover threshold unknown | The test never slowed a healthy worker | Inject pauses and slowness; find the shortest safe lease |
 | A crash between provider reply and checkpoint repeats one call | Window of a few ms | Idempotent request ids at the provider |
 | Gateway, provider and Redis are single points of failure | Out of scope here | Gateway failover; replicated Redis |
-| 3 seeds, one crash per run, one AWS run | Time | More crashes and seeds |
+| 3 seeds, one crash per run, one AWS run per arm | Time | More crashes and seeds |
 
 ## E5. Which queue binds when jobs have several subagents?
 

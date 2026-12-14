@@ -90,8 +90,24 @@ At 6 jobs a minute, past the ceiling, the backlog rule restores 1.97 briefs a mi
 from 183 to 12 and wasted calls from 487 to 92. It does not raise the number of provider calls; it changes what they
 are spent on.
 
-**E1 with 1 and 2 workers on Compose: PENDING.** Runs started 2026-12-13 (`results/e1/e1_compose_w1_*.csv`,
-`e1_compose_w2_*.csv`); add the table and the 15% check when they finish.
+**E1 with 1 and 2 workers on Compose (scale 0.1, rates 2.5 and 6, 3 seeds, 24 runs, violations 0, wrong briefs 0).**
+Median over the seeds, deployed against the simulator's `backlog` rows (`results/e1/e1_compose_w1_combined_2026-12-13.csv`,
+`e1_compose_w2_combined_2026-12-13.csv`; tables `e1_sim_vs_deployed_w1_2026-12-13.md`, `..._w2_...md`):
+
+| Workers | Jobs a minute | Briefs a minute, no admission (deployed / simulator) | Briefs a minute, backlog rule (deployed / simulator) | Rejected (deployed / simulator) | Expired, off to on | Wasted calls, off to on |
+|---|---|---|---|---|---|---|
+| 1 | 2.5 | 0.53 / 0.53 | 0.73 / 0.67 (+10%) | 34 / 34 | 68 to 25 | 83 to 36 |
+| 1 | 6 | 0.27 / 0.27 | 0.77 / 0.80 (-4%) | 139 / 141 | 189 to 35 | 160 to 65 |
+| 2 | 2.5 | 1.00 / 1.03 | 1.20 / 1.17 (+3%) | 26 / 27 | 54 to 18 | 133 to 66 |
+| 2 | 6 | 0.37 / 0.37 | 1.13 / 1.07 (+6%) | 134 / 134 | 186 to 30 | 320 to 144 |
+
+All 8 briefs-a-minute points are within 15% of the simulator (largest +10%), and the rule rejects almost exactly as many
+jobs as the simulator does. Past the ceiling it about triples throughput at both worker counts (0.27 to 0.77 with 1 worker, 0.37 to
+1.13 with 2). Wasted calls are 19% to 56% below the simulator at 6 of the 8 points, the same direction as at 4 workers; see
+the wasted-call paragraph in `experiments/e1/README.md` for the part of that gap that the counting convention explains.
+**Provenance:** the no-admission rows come from the first run (images built 2026-12-09). Its admission-on rows rejected 0
+jobs, because the images predated the backlog rule (commit of 2026-12-10), so the admission-on arm was rerun on rebuilt
+images (2026-12-13) and only those rows are used.
 
 ## 4. Simulator against deployed
 
@@ -103,6 +119,7 @@ only the window, so a point can differ by a few percent from counting alone.
 |---|---|---|---|
 | E1, queue-depth rule | Compose, 4 workers | 3 of 3 (+7%, 0%, +8%) | none |
 | E1, backlog rule | Compose, 4 workers | 3 of 3 (briefs within 5%) | wasted calls 51% and 61% below the simulator at 2.5 and 6 jobs a minute |
+| E1, backlog rule | Compose, 1 and 2 workers, rates 2.5 and 6 | 8 of 8 (largest +10%) | wasted calls 19% to 56% below the simulator at 6 of 8 points |
 | E1, queue-depth rule | AWS, 4 workers | 2 of 3 (+12%, +11%) | **6 jobs a minute: +31%** |
 | E2 | Compose, 3 points x 3 reuse modes | 7 of 9 | the two N=3 no-reuse points, 26% and 30% below |
 
@@ -116,11 +133,11 @@ backlog rule (the AWS runs used the queue-depth rule); replace this paragraph wi
 
 ## 5. Limitations
 
-- One workers setting on AWS (4); workers 1 and 2 run on Compose only (PENDING above).
+- One workers setting on AWS (4); workers 1 and 2 run on Compose only, rates 2.5 and 6 only.
 - One laptop as the load generator, scale 0.1, three seeds per point.
-- No AWS point for E2 or E4 yet (**PENDING**: if not run, state it as not done).
-- Wasted calls on the deployed system differ from the simulator by 13% to 61% depending on the point; the cause is not
-  measured. Deployed runs count briefs of jobs that arrive in the last two minutes, which the simulator does not.
+- E4 on AWS is one seed per arm at real speed (Satyaa, `results/e4/e4_aws_2026-12-13.csv`); E2 on AWS is **PENDING**: if not run, state it as not done.
+- Wasted calls on the deployed system differ from the simulator by 13% to 61% depending on the point; the cause is only
+  partly measured (the counting convention, `experiments/e1/README.md`). Deployed runs count briefs of jobs that arrive in the last two minutes, which the simulator does not.
 - Per-user quotas are not in force in any measured run; they are on only in the public MCP service, which is never used
   during a measured run.
 - Admission rules were compared under one workload shape (3 subagents, 3 searches, no reuse).

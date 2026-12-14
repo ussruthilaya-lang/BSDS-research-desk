@@ -1,7 +1,6 @@
 # Architecture, observability, Experiment 1 and the simulator-against-deployed check
 
-Draft of M11 (Muskan). Numbers come from the files named in each paragraph. Lines marked **PENDING** wait for runs
-that are not in the repository yet; replace them or turn them into stated limitations before submission.
+Draft of M11 (Muskan). Numbers come from the files named in each paragraph. All runs this draft depends on are now in the repository.
 
 ## 1. Architecture
 
@@ -157,7 +156,7 @@ counted in the next.
 
 - One workers setting on AWS (4); workers 1 and 2 run on Compose only, rates 2.5 and 6 only.
 - One laptop as the load generator, scale 0.1, three seeds per point.
-- E4 on AWS is one seed per arm at real speed (Satyaa, `results/e4/e4_aws_2026-12-13.csv`); E2 on AWS is **PENDING**: if not run, state it as not done.
+- E4 on AWS is one seed per arm at real speed (Satyaa, `results/e4/e4_aws_2026-12-13.csv`); E2 on AWS is 6 runs, seed 0 only (Sruthilaya, `results/deployed/e2_aws_2026-12-13.csv`), and E2 at real speed was not run.
 - Wasted calls on the deployed system differ from the simulator by 13% to 61% depending on the point; the cause is only
   partly measured (the counting convention, `experiments/e1/README.md`). Deployed runs count briefs of jobs that arrive in the last two minutes, which the simulator does not.
 - Per-user quotas are not in force in any measured run; they are on only in the public MCP service, which is never used

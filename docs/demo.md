@@ -130,11 +130,12 @@ identical plan is what makes a merge likely; two users sending the same query at
 4. Ask: "Use four paper-searcher subagents in parallel, one each for: raft, paxos, leader election, log replication."
 5. The control room shows four searches arriving from `satyaa` and sharing the 3 s pacing.
 
-Not confirmed: that a subagent's `tools` field accepts one tool of an MCP server in the form `mcp__<server>__<tool>`.
-The subagent page I read verbatim does not say it; an example in a summary of the rest of that page uses that
-form. The team plan also lists this as unchecked. **Test it before the lab session**: after step 3, ask a subagent to
-call `start_research`; it must refuse or fail. If the name form is wrong, the fix is to put `search_papers` in its own
-small MCP server, as the handoff says.
+**Tested 2026-12-13 (Claude Code 2.1.329, a local stdio server, not the tunnel):** a subagent whose file says
+`tools: mcp__researchdesk__search_papers` could call `search_papers` and reported that `start_research` "is not
+available to me". The same subagent file without the `tools` line called `start_research`. So the `tools` field
+limits a subagent to one tool of an MCP server, in the form `mcp__<server>__<tool>`, and the limit is not just the
+model holding back. The server name in the tool is the name given to `claude mcp add` (here `researchdesk`), so keep
+that name in Scene 2. Not tested: the same through the tunnel, or in the Desktop "Code" tab.
 
 Whether the Claude Desktop "Code" tab reads `.claude/agents/` the same way the terminal does was not checked. If it
 does not, record this scene from the terminal.

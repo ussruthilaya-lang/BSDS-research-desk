@@ -98,16 +98,19 @@ Median over the seeds, deployed against the simulator's `backlog` rows (`results
 |---|---|---|---|---|---|---|
 | 1 | 2.5 | 0.53 / 0.53 | 0.73 / 0.67 (+10%) | 34 / 34 | 68 to 25 | 83 to 36 |
 | 1 | 6 | 0.27 / 0.27 | 0.77 / 0.80 (-4%) | 139 / 141 | 189 to 35 | 160 to 65 |
-| 2 | 2.5 | 1.00 / 1.03 | 1.20 / 1.17 (+3%) | 26 / 27 | 54 to 18 | 133 to 66 |
-| 2 | 6 | 0.37 / 0.37 | 1.13 / 1.07 (+6%) | 134 / 134 | 186 to 30 | 320 to 144 |
+| 2 | 2.5 | 1.00 / 1.03 | 1.20 / 1.17 (+3%) | 26 / 27 | 54 to 18 | 126 to 66 |
+| 2 | 6 | 0.43 / 0.37 (**+18%**) | 1.13 / 1.07 (+6%) | 134 / 134 | 184 to 30 | 307 to 144 |
 
-All 8 briefs-a-minute points are within 15% of the simulator (largest +10%), and the rule rejects almost exactly as many
-jobs as the simulator does. Past the ceiling it about triples throughput at both worker counts (0.27 to 0.77 with 1 worker, 0.37 to
-1.13 with 2). Wasted calls are 19% to 56% below the simulator at 6 of the 8 points, the same direction as at 4 workers; see
-the wasted-call paragraph in `experiments/e1/README.md` for the part of that gap that the counting convention explains.
-**Provenance:** the no-admission rows come from the first run (images built 2026-12-09). Its admission-on rows rejected 0
-jobs, because the images predated the backlog rule (commit of 2026-12-10), so the admission-on arm was rerun on rebuilt
-images (2026-12-13) and only those rows are used.
+Seven of the 8 briefs-a-minute points are within 15% of the simulator (largest +10%), and the rule rejects almost exactly as
+many jobs as the simulator does. **One point is over: 2 workers at 6 jobs a minute without admission is +18%**, which is 13
+correct briefs against the simulator's 11 (seeds 13, 11 and 13); 15% of 11 briefs is under two briefs, so three seeds cannot
+resolve it, and its cause is not measured. Past the ceiling the rule raises throughput 2.6 to 2.9 times (0.27 to 0.77 with 1
+worker, 0.43 to 1.13 with 2). Wasted calls are 19% to 56% below the simulator at 6 of the 8 points, the same direction as at
+4 workers; see the wasted-call paragraph in `experiments/e1/README.md` for the part of that gap that the counting convention
+explains.
+**Provenance:** every row was run on one build of the images (rebuilt 2026-12-13 after a first run, on images from 2026-12-09,
+rejected 0 jobs with admission on because they predated the backlog rule of 2026-12-10). Both arms were rerun on the rebuilt
+images; the first run's rows are not used.
 
 ## 4. Simulator against deployed
 
@@ -119,7 +122,7 @@ only the window, so a point can differ by a few percent from counting alone.
 |---|---|---|---|
 | E1, queue-depth rule | Compose, 4 workers | 3 of 3 (+7%, 0%, +8%) | none |
 | E1, backlog rule | Compose, 4 workers | 3 of 3 (briefs within 5%) | wasted calls 51% and 61% below the simulator at 2.5 and 6 jobs a minute |
-| E1, backlog rule | Compose, 1 and 2 workers, rates 2.5 and 6 | 8 of 8 (largest +10%) | wasted calls 19% to 56% below the simulator at 6 of 8 points |
+| E1, backlog rule | Compose, 1 and 2 workers, rates 2.5 and 6 | 7 of 8 (largest +10%) | 2 workers, 6 jobs a minute, no admission: +18% (13 briefs against 11); wasted calls 19% to 56% below the simulator at 6 of 8 points |
 | E1, queue-depth rule | AWS, 4 workers | 2 of 3 (+12%, +11%) | **6 jobs a minute: +31%** |
 | E2 | Compose, 3 points x 3 reuse modes | 7 of 9 | the two N=3 no-reuse points, 26% and 30% below |
 

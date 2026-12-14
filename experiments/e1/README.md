@@ -173,11 +173,12 @@ point), and more used calls means fewer wasted ones, so the two gaps may share a
 ## Deployed on Compose, 1 and 2 workers (2026-12-13)
 
 `python -m experiments.e1.run_compose --workers 1` and `--workers 2`, rates 2.5 and 6 jobs a minute, admission off and on,
-seeds 0 to 2 (24 runs, `violations` 0 and `wrong_briefs` 0 in every row). The first run used Docker images built on 2026-12-09,
-before the backlog rule; its `admission=on` rows rejected 0 jobs and equalled `off`, so the `on` arm was rerun after
-`docker compose build` and only the rerun is kept. `results/e1/e1_compose_w{1,2}_combined_2026-12-13.csv` hold the first run's
-`off` rows and the rerun's `on` rows. Tables: `results/e1/e1_sim_vs_deployed_w{1,2}_2026-12-13.md`
-(`python -m experiments.e1.compare <csv> --sim-admission backlog`). Briefs a minute are within 15% of the simulator at all 8
-points (largest +10%); rejected jobs match (34/34, 139/141, 26/27, 134/134); wasted calls are 19% to 56% below it at 6 of 8
-points, which is the gap already described above. Limits: two rates, one laptop, scale 0.1. The driver does not rebuild images,
-so run `docker compose -p rd-e1 -f docker-compose.yml build` after any change to `src/` before an E1 run.
+seeds 0 to 2 (24 runs, `violations` 0 and `wrong_briefs` 0 in every row), all on Docker images rebuilt on 2026-12-13. A
+first run on images from 2026-12-09, before the backlog rule, rejected 0 jobs with admission on (it equalled `off`), so both
+arms were rerun after `docker compose build` and the first run is not used. `results/e1/e1_compose_w{1,2}_combined_2026-12-13.csv`
+hold the two reruns. Tables: `results/e1/e1_sim_vs_deployed_w{1,2}_2026-12-13.md`
+(`python -m experiments.e1.compare <csv> --sim-admission backlog`). Briefs a minute are within 15% of the simulator at 7 of 8
+points (largest +10%); the eighth, 2 workers at 6 jobs a minute without admission, is +18% (13 briefs against 11). Rejected
+jobs match (34/34, 139/141, 26/27, 134/134); wasted calls are 19% to 56% below the simulator at 6 of 8 points, which is the gap
+already described above. Limits: two rates, one laptop, scale 0.1. The driver does not rebuild images, so run
+`docker compose -p rd-e1 -f docker-compose.yml build` after any change to `src/` before an E1 run.

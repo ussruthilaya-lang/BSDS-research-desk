@@ -289,7 +289,9 @@ def test_no_time_left_to_retry_drops_with_provider_error():
     p = FakeProvider(fail=True)
 
     async def go(gw, p):
-        return await gw.dispatch(req(deadline_ms=1500))  # after the 1000 ms try, 500 left; p95 is 1000
+        # 900 ms of slack before the first try (9 real ms at SCALE 0.01, so a slow CI runner does not drop it
+        # first); after the 1000 ms try only 900 ms are left, under the p95 of 1000, so no retry
+        return await gw.dispatch(req(deadline_ms=1900))
 
     res = run(go, provider=p)
     assert (res.status, res.reason) == ("dropped", "provider_error") and len(p.starts) == 1

@@ -1,0 +1,187 @@
+<p class="title">Research Desk: experiments report</p>
+<p class="meta">Sruthilaya Umasankari Soma Shanmuga Sundaram, Satyaa Sudarshan Guruswamy Sethuraman, Muskan Jain · CS6650 Building Scalable Distributed Systems, Fall 2026</p>
+<p class="meta">Code: <a href="https://github.com/ussruthilaya-lang/BSDS-research-desk">github.com/ussruthilaya-lang/BSDS-research-desk</a> · simulator in <code>prototype/</code> · deployed experiments in <code>experiments/</code> · frozen results in <code>results/</code></p>
+
+## The system in one picture
+
+<pre class="arch wide">  jobs --> JOB API --> lead.plan --> TASK QUEUE --> WORKERS --> CACHE/MERGE --> GATEWAY --> PROVIDER
+           admit? (E1)               waits for a    leases (E4)  (E2)            3 s pacing   20 calls a minute
+                                     worker (E5)                                 1 in flight  violations: 0
+  lead.gather: wait_all | deadline_partial (E3) --> brief</pre>
+
+- **Problem.** A deep-research job is one question split into N subagent tasks of k searches each. All searches share **one provider budget** (one call in flight, 3 s apart, 20 calls a minute). Two 3-search, 3-subagent jobs a minute already use almost all of it.
+- **How we measured.** Scripted, repeatable runs: the simulator for wide sweeps, Docker Compose and AWS for chosen points. The provider counts every pacing violation: **it reads 0 in every run here.**
+
+![Four panels: E1 admission, E2 reuse, E3 gather, E4 lease length.](fig_summary.png)
+
+*Figure 1. One panel per experiment, medians of 3 seeds, drawn from the frozen CSVs (`make_figure.py`). E1, E2 and E3 are simulator results; E4 is real speed on Compose.*
+
+## E1. Admission control: stop jobs that cannot finish
+
+<div class="row" markdown="1"><div markdown="1">
+
+- **Tested:** no admission, the first rule (calls plus gateway queue depth) and the backlog rule (calls the admitted jobs still owe), against the deadline.
+- **Why:** past the provider's ceiling, jobs expire but still spend calls: 504 of 594 calls were wasted at 6 jobs a minute.
+- **How:** 3 subagents × 3 searches, no reuse, 120 s deadline, 30 min, seeds 0 to 2. Simulator at 1, 2 and 4 workers; Compose and AWS at 4.
+
+</div><pre class="arch">   job arrives
+       |
+   [ ADMIT? ]  owed calls x 3 s
+       |       vs deadline left
+  yes  |  no --> rejected at once,
+       v         no call spent
+   workers --> gateway --> provider</pre></div>
+
+| Jobs a minute (4 workers, Compose, 3 seeds) | No admission | Backlog rule | Rejected | Expired, off to on | Wasted calls, off to on |
+|---|---|---|---|---|---|
+| 1.5 | 1.47 | 1.43 | 2 | 4 to 3 | 29 to 25 |
+| 2.5 | 1.53 | 1.90 | 19 | 36 to 5 | 149 to 38 |
+| 6 | 0.47 | **1.97** | 126 | 183 to 12 | 487 to 92 |
+
+- **Advantage:** at 6 jobs a minute briefs rise from 0.47 to 1.97 and wasted calls fall from 487 to 92. The provider makes the same number of calls; they are spent on jobs that can finish. The simulator agrees with Compose within 15% at all 3 points.
+- **Finding:** the first rule **never rejected a job** (0 in all 72 simulator runs), because it only sees the gateway queue (at most W calls); the queue that grows is in front of the workers. Counting owed calls fixed that.
+
+| Limit | Why | Future work |
+|---|---|---|
+| AWS is +31% at 6 jobs a minute | 3 to 4 briefs out of about 190 jobs; 3 seeds cannot resolve it; cause not measured | 10 or more seeds; log per-call timing on AWS |
+| Backlog rule not run on AWS; 1 and 2 workers not deployed | Credits and time | Run both |
+| Deployed wasted calls differ from the simulator by 13% to 61% | Not measured | Compare event timelines per job |
+
+## E2. Cache and merging: stop paying twice for the same search
+
+<div class="row" markdown="1"><div markdown="1">
+
+- **Tested:** no reuse, cache, cache with merging.
+- **Why:** subagents repeat searches inside a job, and popular topics return across jobs; calls are the bottleneck.
+- **How:** 216 simulator runs (N = 1 to 10 subagents, 3 cluster sizes, unique or hot query pool, 3 seeds) at 1.5× the no-reuse ceiling; 27 Compose runs; 6 AWS runs.
+
+</div><pre class="arch">  subagent A --+
+               v
+         key --> [CACHE] hit --> answer
+  subagent B     | miss
+   (same key)    v
+      waits <-- [IN-FLIGHT claim]
+      (merge)    | winner only
+                 v
+              gateway --> provider</pre></div>
+
+| Briefs a minute, deployed (median of 3 seeds), sim → deployed | none | cache | cache + merge |
+|---|---|---|---|
+| `base` (N=3, hot pool) | 0.77 → 0.53 (**-30%**) | 3.27 → 3.27 | 3.27 → 3.27 |
+| `merge` (N=3, unique pool) | 0.77 → 0.57 (**-26%**) | 2.43 → 2.30 | 2.93 → 2.90 |
+| `wide` (N=10, hot pool) | 0.33 → 0.30 | 1.03 → 1.03 | 1.03 → 1.03 |
+
+- **Advantages:** without reuse only 0.03 to 0.18 of offered jobs finish; with a hot pool the cache finishes 0.87 to 1.14. Merging adds +0.16, +0.26 and +0.05 (cluster sizes 3, 9, 30) when repeats are inside a job. A 10-subagent job (150 s of calls, 120 s deadline) finishes **only** with reuse. On AWS, merging finishes 86 jobs on time with 559 calls against 69 with 587 for the cache alone. Deployed against simulator: 7 of 9 points within 15%.
+- **Cost of the cache (staleness):** lifetime 30 s → 600 s cuts calls from 426 to 130, but at one new corpus version every 300 s the stale share of hits rises from 0.02 to 0.59.
+
+| Limit | Why | Future work |
+|---|---|---|
+| The two no-reuse points are 26% and 30% low | The measured call gap is **3.15 s**, not 3 s (3.015 s at real speed), which explains seeds 0 and 2; **seed 1 is unexplained** | Split the 15 ms per-call overhead; more seeds |
+| Merging was worse in 4 of 72 runs (1 to 3 briefs) | One explanation tested, none confirmed | Trace those runs' events |
+| Deployed corpus never changes; cost of a stale answer unmeasured | Staleness was measured in the simulator only | Versioned corpus on the stack; rate answer quality |
+| 60-query hot pool is synthetic | Shows when reuse pays, not how often | Replay real query logs |
+
+## E3. Gather policy: a partial brief on time, or a complete brief late
+
+<div class="row" markdown="1"><div markdown="1">
+
+- **Tested:** `wait_all` against `deadline_partial` (stop at deadline minus 5 s).
+- **Why:** one slow subagent should not make the whole brief late.
+- **How:** simulator, 4 subagents × 3 searches, provider slowdown 1×, 2×, 5×, moderate and heavy load, 3 seeds; the same jobs under both policies.
+
+</div><pre class="arch">  subagents  A  B  C  D(slow)
+  wait_all ........ waits for D
+        --> brief LATE, 100% complete
+  deadline_partial: stop at deadline-5s
+        --> brief ON TIME, 75% complete
+            (A, B, C only)</pre></div>
+
+| Load | Slowdown | On time per min: wait_all | deadline_partial | Completeness of partial briefs | Late briefs, wait_all (median run) |
+|---|---|---|---|---|---|
+| heavy | 1x | 0.90 | 1.03 | 0.90 | 7 |
+| heavy | 2x | 0.87 | 1.00 | 0.93 | 8 |
+| heavy | 5x | 0.17 | 0.30 | 0.61 | 8 |
+
+- **Advantage:** `deadline_partial` was at least as good on time in **18 of 18** paired runs and wrote **no late brief** (`wait_all` wrote 117).
+- **Catch:** the gain is small (0 to 10 briefs in 30 min) and all of it is incomplete briefs; complete on-time counts are equal in 15 of 18 pairs. At heavy load and 1x, 14 jobs expired against 8, because with no subagent finished there is nothing to write.
+
+| Limit | Why | Future work |
+|---|---|---|
+| We cannot say a partial brief is worth more than a late one | Completeness counts subagents, not usefulness | Rate brief quality with a rubric or readers |
+| Fixed 5 s margin and one job width | Held constant to isolate the policy | Tune the margin per job; vary width |
+| Simulator only | The policy needs no deployed system, but real agents vary | Run the policy on the stack |
+
+## E4. Leases: resume a subagent whose worker died
+
+<div class="row" markdown="1"><div markdown="1">
+
+- **Tested:** leases off against 5, 10 and 20 s.
+- **Why:** a crashed worker leaves its subagent stuck and the job never ends; a short lease detects death sooner but may take over a slow healthy worker.
+- **How:** 1 job, 3 subagents × 6 searches, 4 workers, `docker kill` after 2 steps, 3 seeds, Compose at 0.1× and real speed, one AWS run.
+
+</div><pre class="arch">  worker 1: heartbeat every 3 s  [X killed]
+        redis key expires after lease
+  worker 2 sees expired key
+        --> reclaims the task
+        --> resumes at last checkpoint
+        --> job ends on time</pre></div>
+
+| Leases | Recovered | Detection (s) | Recovery time (s) | Kill to done (s) | Duplicates / false takeovers |
+|---|---|---|---|---|---|
+| off | 0 of 3 | never | never | never | 0 / 0 |
+| 5 s | 3 of 3 | 3.09 | 28.23 | 30.95 | 0 / 0 |
+| 10 s | 3 of 3 | 8.22 | 29.39 | 38.15 | 0 / 0 |
+| 20 s | 3 of 3 | 18.20 | 28.54 | 47.30 | 0 / 0 |
+
+- **Advantages:** without leases the job never finishes; with them 9 of 9 finish `on_time`, with exactly 18 provider calls each. Detection takes under one lease. Recovery time stays near 29 s (the work still to run), so a longer lease costs only detection. Results match at a tenth of real time and on AWS (detection 8.89 s, kill to done 38.48 s).
+
+| Limit | Why | Future work |
+|---|---|---|
+| False-takeover threshold unknown | The test never slowed a healthy worker | Inject pauses and slowness; find the shortest safe lease |
+| A crash between provider reply and checkpoint repeats one call | Window of a few ms | Idempotent request ids at the provider |
+| Gateway, provider and Redis are single points of failure | Out of scope here | Gateway failover; replicated Redis |
+| 3 seeds, one crash per run, one AWS run | Time | More crashes and seeds |
+
+## E5. Which queue binds when jobs have several subagents?
+
+<div class="row" markdown="1"><div markdown="1">
+
+- **Tested:** the size of the queue at the gateway against the queue of tasks waiting for a worker.
+- **Why:** it tells us where admission must look and how large the gateway queue must be.
+- **How:** simulator, 4 workers, N = 1, 3, 5 subagents, no reuse, no admission, load 0.5×, 1× and 1.5× the provider's capacity, 3 seeds.
+
+</div><pre class="arch">  jobs --> [ task queue ] --> 4 workers
+           waits for a worker   |
+           grows to 46          v
+                          [ gateway queue ]
+                          stays at 3 or less
+                                |
+                                v
+                            provider</pre></div>
+
+| N (load 0.5× · 1× · 1.5×) | Complete briefs a min | Wasted share of calls | Gateway queue, max | Tasks waiting for a worker, max |
+|---|---|---|---|---|
+| N=1 | 3.17 · 5.57 · 1.93 | 0.01 · 0.07 · 0.70 | 2 · 3 · 2 | 3 · 11 · 27 |
+| N=3 | 1.00 · 1.23 · 0.63 | 0.04 · 0.27 · 0.56 | 2 · 3 · 3 | 9 · 26 · 46 |
+| N=5 | 0.43 · 0.67 · 0.57 | 0.04 · 0.18 · 0.34 | 3 · 3 · 3 | 11 · 23 · 36 |
+
+- **Advantage:** **the worker slots bind, not the gateway.** The gateway's 50-call bound was never approached (deepest queue in any measured run: 20), so no job failed from a full queue. This is why the E1 rule must count owed calls, not queue depth.
+
+| Limit | Why | Future work |
+|---|---|---|
+| Simulator only; 4 workers; no reuse | Wide sweeps are cheap there | Deployed sweep over N, workers and reuse |
+
+## Conclusion: why this matters in practice
+
+**Scenario.** A company runs an AI research assistant. Hundreds of users each ask a question, and every question fans out into several agents that search a literature API (arXiv, PubMed, Semantic Scholar) through one shared, rate-limited key. Agents run for minutes, burst together, repeat each other's searches and sometimes crash. Without control, bursts blow the rate limit (the key gets blocked), jobs time out after spending their calls, and a crash loses a whole task.
+
+| Real problem | What Research Desk does | Evidence |
+|---|---|---|
+| Rate limit blocks the key | One paced gateway is the only caller | Violations read **0** in every run |
+| A burst of jobs makes everything late | Admission rejects early (E1) | Briefs 0.47 → 1.97 a minute; wasted calls 487 → 92 |
+| Agents repeat the same searches | Shared cache and merging (E2) | Same 20 calls a minute: 3.27 briefs a minute instead of 0.53 when searches repeat (`base`) |
+| One slow agent delays the answer | Deadline-aware gather (E3) | No late briefs; partial ones are marked incomplete |
+| A worker crashes mid-job | Leases and checkpoints (E4) | 9 of 9 recovered; none without leases |
+| Where to look when load grows | Worker queue binds (E5) | Gateway queue at most 3 of 50 |
+
+**What to take away.** When many agents share one limited resource, **what you spend calls on matters more than how many you make.** Reject what cannot finish, never pay twice, return what you have by the deadline, and resume what dies. The same design applies to any shared, rate-limited tool behind agents. **Honest limits:** the provider is a simulator of arXiv, agents are scripted in every measured run (a real Claude agent appears only in the demo), the gains depend on how much searches overlap, and most points have 3 seeds, so the direction is clear but small differences are not.

@@ -1,0 +1,7 @@
+run_id,sent,gap_median_s,gap_mean_s,gap_p10_s,gap_p90_s,gap_min_s
+e2-base-none-s0,595,3.16,3.162,3.14,3.18,3.13
+e2-merge-none-s0,595,3.15,3.16,3.14,3.18,3.13
+e2-base-cache-s0,153,3.215,11.58,3.14,35.152,3.13
+e2-merge-cache-s0,587,3.15,3.169,3.14,3.18,3.13
+e2-base-cache_merge-s0,132,5.39,13.439,3.15,38.946,3.14
+e2-merge-cache_merge-s0,559,3.15,3.291,3.14,3.17,3.13

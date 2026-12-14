@@ -75,7 +75,7 @@ Wide jobs, N = 10 subagents (30 searches, which take 150 s of provider time with
 pool, c = 9), `merge` (N = 3, mostly unique pool, c = 9) and `wide` (N = 10, hot pool, c = 9). Each ran under all
 three reuse modes and 3 seeds: 27 runs, each on a fresh stack (a warm cache never carries over), with 16 workers,
 admission control off and `RD_TIME_SCALE=0.1`. The provider counted 0 rule violations in every run. The services run
-in Docker Compose on one laptop; we did not run E2 on AWS. The simulator reference is counted the way the replay
+in Docker Compose on one laptop; a smaller set also ran on AWS, described below. The simulator reference is counted the way the replay
 harness counts, so the two are comparable (the difference from window counting is 0% to 10% on these points). The
 metric is briefs finished on time and correct, per minute; the table shows the median of the 3 seeds, and the
 tolerance is 15% (proposed by the team).
@@ -102,9 +102,43 @@ tolerance is 15% (proposed by the team).
   to every gap, which at our 10 times faster clock is 50 simulated ms, 1.7% of the gap, plus the time of the network
   hop. Rerunning the simulator with a 3.09 s gap (3% longer) gave 20, 36 and 17 briefs on time, which moves
   seeds 0 and 2 towards the deployed 15 and 16 but not all the way, and leaves more complete briefs (10, 19 and 9
-  against 7, 23 and 12). **So a slightly longer gap is consistent with part of the shortfall; the cause is not
-  found.** We did not measure the deployed gap, and 3 seeds of 16 to 36 briefs cannot separate the rest from chance.
-  At real speed the safety margin would be a tenth of this (0.17%); we did not run E2 at real speed.
+  against 7, 23 and 12). So a slightly longer gap is consistent with part of the shortfall. We then measured the
+  gap on AWS (next section): **it is 3.15 s, 5% longer than the contract's 3 s, and the simulator at that gap
+  reproduces the deployed call counts. We call this the likely cause of most of the shortfall; seed 1 does not
+  match.** At real speed the same overhead would be a tenth as large; we did not run E2 at real speed.
+
+**On AWS.** The same three modes ran at two of the points, `base` and `merge`, on the two-instance stack of
+`deploy/up.sh` (a `t3.small` for the provider, a `t3.large` for the redis, gateway, API and 16 workers; us-east-1),
+with `RD_TIME_SCALE=0.1`, admission off and a fresh stack per run: 6 runs, one seed (seed 0), 0 rule violations. The
+table compares seed 0 in the simulator, in Compose and on AWS (briefs on time and correct, per minute; one seed, so
+it is not the 3-seed median of the table above).
+
+| Point / reuse | Simulator | Compose | AWS | AWS vs simulator | AWS vs Compose |
+|---|---|---|---|---|---|
+| base / none (seed 0) | 0.77 | 0.50 | 0.50 | -35% | 0% |
+| base / cache (seed 0) | 3.27 | 3.27 | 3.27 | 0% | 0% |
+| base / cache_merge (seed 0) | 3.27 | 3.27 | 3.27 | 0% | 0% |
+| merge / none (seed 0) | 0.77 | 0.57 | 0.43 | -43% | -24% |
+| merge / cache (seed 0) | 2.77 | 2.30 | 2.30 | -17% | 0% |
+| merge / cache_merge (seed 0) | 3.03 | 2.90 | 2.87 | -5% | -1% |
+
+- **AWS gives the Compose result.** Five of six points are within 1% of Compose, and four are identical, so the
+  shortfall against the simulator is not an artefact of Docker on one laptop. The exception is `merge / none`: 13
+  briefs on time on AWS against 17 in Compose, one seed (4 briefs); we do not know whether that is chance.
+- **Merging helps at the `merge` point on AWS too.** With the cache alone 69 jobs finish on time and the provider
+  makes 587 calls; with merging 86 finish and it makes 559 calls (93 searches were merged). At `base` merging gives
+  the same 98 on-time briefs with 132 calls instead of 153.
+- **The pacing gap is 3.15 s.** The gateway's `gateway.sent` events give the time between consecutive provider
+  calls. In the four runs that keep the provider busy (the two no-reuse runs, `merge / cache` and `merge / cache_merge`;
+  the other two leave it idle, so their gaps include waiting) the median gap is 3.15 to 3.16 s, with 10th to 90th percentile 3.14 to
+  3.18 s and a minimum of 3.13 s: never below the contract's 3 s, so no rule was broken, but about 0.15 s (5%) longer.
+  At `RD_TIME_SCALE=0.1` that is 15 to 16 real ms per call beyond the 300 ms gap; 5 ms of it is the gateway's safety
+  margin, and **the other 10 to 11 ms (wake-up and the provider's reply) we did not separate**. Rerunning the simulator
+  with a 3.15 s gap gives 16, 32 and 14 briefs on time for seeds 0 to 2 (3.0 s: 23, 36, 21; Compose: 15, 36, 16) and
+  598, 592 and 579 provider calls (Compose: 599, 595, 584). So a gap of 3.15 s reproduces the calls within 1% and
+  seeds 0 and 2; **seed 1 still differs (32 against 36), and with 3 seeds of 14 to 36 briefs we cannot say the gap
+  explains all of the shortfall.** We expect the effect to shrink at real speed, where 16 ms is 0.5% of the gap, but
+  we did not measure it.
 
 **Staleness.** The frozen sweep above has a fixed corpus, so it cannot show the price of the cache. We ran a small
 separate sweep (`prototype/exp2_staleness.py`, the frozen sweep is unchanged): jobs of 3 subagents, the hot pool, cache
@@ -134,6 +168,7 @@ depends on repeats inside a job, and merging is what catches those. When searche
 the staleness cost of reuse is measured only in the small simulator sweep above: the frozen sweep and the deployed
 runs have a fixed corpus, and what a stale answer costs a reader is not measured. The 216-run sweep comes from the simulator, with scripted agents and a
 synthetic corpus, at one overload level (1.5 times the limit) and with 16 worker slots. The 27 deployed runs
-cover three settings, on one laptop with Docker networking only, and not on AWS. The hot pool has 60 queries; real traffic may
+cover three settings, on one laptop with Docker networking only; the 6 AWS runs cover two of them with one seed, at
+`RD_TIME_SCALE=0.1`, and none ran at real speed. The hot pool has 60 queries; real traffic may
 repeat less, so the results show when reuse pays, not how often. Three seeds show the direction well but not
 the size of small differences, such as the four runs where merging was worse.

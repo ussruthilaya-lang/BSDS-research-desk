@@ -270,3 +270,39 @@ def test_staleness_table_matches_the_frozen_csv():
     cells = table_rows(REPORT / "e2-reuse.md", tuple(r[0] for r in expected))
     assert [c[:6] for c in cells] == expected
     assert "stale" in prose(REPORT / "e2-reuse.md").lower()
+
+
+# ------------------------------------------------------- Experiment 2 on AWS ----
+
+AWS = sweep.read_rows(ROOT / "results" / "deployed" / "e2_aws_2026-12-13.csv")
+AWS_GAPS = sweep.read_rows(ROOT / "results" / "deployed" / "e2_aws_2026-12-13_gaps.csv")
+
+
+def seed0(rows):
+    return {r["setting"]: float(r["briefs_per_min"]) for r in rows if float(r["seed"]) == 0}
+
+
+def test_e2_aws_table_matches_the_three_csvs():
+    from experiments.e2 import points
+
+    sim, comp, aws = seed0(SIM_DRAIN), seed0(DEPLOYED), seed0(AWS)
+    names = tuple(f"{n} / {m} (seed 0)" for n in ("base", "merge") for m in points.REUSE_MODES)
+    cells = table_rows(REPORT / "e2-reuse.md", names)
+    assert len(cells) == 6
+    for row in cells:
+        name, mode = row[0].replace(" (seed 0)", "").split(" / ")
+        label = points.label(name, mode)
+        assert row[1:4] == [f"{sim[label]:.2f}", f"{comp[label]:.2f}", f"{aws[label]:.2f}"], row
+        assert row[4] == percent(100 * (aws[label] - sim[label]) / sim[label]), row
+        assert row[5] == percent(100 * (aws[label] - comp[label]) / comp[label]), row
+
+
+def test_e2_aws_runs_broke_no_rule_and_the_pacing_gap_is_in_the_text():
+    assert len(AWS) == 6 and all(float(r["violations"]) == 0 for r in AWS)
+    busy = [r for r in AWS_GAPS if int(r["sent"]) > 500]  # the provider was never idle in these
+    assert len(busy) == 4
+    medians = [float(r["gap_median_s"]) for r in busy]
+    assert (min(medians), max(medians)) == (3.15, 3.16)
+    assert min(float(r["gap_min_s"]) for r in AWS_GAPS) >= 3.0  # the contract's gap is never broken
+    text = prose(REPORT / "e2-reuse.md")
+    assert "3.15 to 3.16 s" in text and "6 runs" in text and "seed 1 still differs" in text

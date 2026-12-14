@@ -1,0 +1,7496 @@
+[
+{
+"client": "test",
+"event": "worker.started",
+"fields": {
+"pid": 1
+},
+"job_id": "",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": null,
+"trace_id": "",
+"ts_ms": 1797225498005,
+"user": "",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "test",
+"event": "worker.started",
+"fields": {
+"pid": 1
+},
+"job_id": "",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": null,
+"trace_id": "",
+"ts_ms": 1797225502350,
+"user": "",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "test",
+"event": "worker.started",
+"fields": {
+"pid": 1
+},
+"job_id": "",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": null,
+"trace_id": "",
+"ts_ms": 1797225504398,
+"user": "",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "test",
+"event": "worker.started",
+"fields": {
+"pid": 1
+},
+"job_id": "",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": null,
+"trace_id": "",
+"ts_ms": 1797225506130,
+"user": "",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "0a9707cc686f",
+"ts_ms": 1797225631979,
+"user": "muskan",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "0a9707cc686f",
+"ts_ms": 1797225632009,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 46.2,
+"request_id": "2a665c518a354dfd9018fb27c8d6db3b"
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "0a9707cc686f",
+"ts_ms": 1797225632010,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "0a9707cc686f",
+"ts_ms": 1797225632121,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1490.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "0a9707cc686f",
+"ts_ms": 1797225632127,
+"user": "muskan",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "job.submitted",
+"fields": {
+"deadline_ms": 120000
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824581,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.planned",
+"fields": {
+"k": 3,
+"n_subagents": 2
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824782,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "test",
+"event": "gateway.admission",
+"fields": {
+"admitted": true,
+"calls_ahead": 0,
+"estimated_ms": 18000,
+"reason": null
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "",
+"ts_ms": 1797225824792,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.admitted",
+"fields": {
+"estimated_ms": 18000
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824794,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"How do Raft",
+"How do Raft survey",
+"How do Raft recent advances"
+]
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824796,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"Paxos choose a leader",
+"Paxos choose a leader survey",
+"Paxos choose a leader recent advances"
+]
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824796,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824934,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824934,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824935,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824936,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 116410
+},
+"job_id": "88e0bc435dd1",
+"key": "do how raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824939,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 116410
+},
+"job_id": "88e0bc435dd1",
+"key": "a choose leader paxos",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824940,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "88e0bc435dd1",
+"key": "do how raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824994,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 8.2,
+"request_id": "ff5a96aa73544d498a3075423bdf89eb"
+},
+"job_id": "88e0bc435dd1",
+"key": "do how raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824995,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "88e0bc435dd1",
+"key": "a choose leader paxos",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225824998,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "do how raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825103,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1700.0,
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "do how raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825108,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "ff5a96aa73544d498a3075423bdf89eb",
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825109,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825237,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825238,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 3112.1,
+"request_id": "6ead0cb8eaf0483dab8b20583e1f1447"
+},
+"job_id": "88e0bc435dd1",
+"key": "a choose leader paxos",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825310,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "a choose leader paxos",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825414,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 4820.0,
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "a choose leader paxos",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825420,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "6ead0cb8eaf0483dab8b20583e1f1447",
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825421,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825538,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825539,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825839,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825840,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 106690
+},
+"job_id": "88e0bc435dd1",
+"key": "do how raft survey",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825912,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "88e0bc435dd1",
+"key": "do how raft survey",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825922,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 7.3,
+"request_id": "ce75c4947d4c4a879d1aa237e9ac781b"
+},
+"job_id": "88e0bc435dd1",
+"key": "do how raft survey",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225825923,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "do how raft survey",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826027,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1210.0,
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "do how raft survey",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826033,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "ce75c4947d4c4a879d1aa237e9ac781b",
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826034,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826140,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826141,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 103570
+},
+"job_id": "88e0bc435dd1",
+"key": "a choose leader paxos survey",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826224,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "88e0bc435dd1",
+"key": "a choose leader paxos survey",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826234,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 7.0,
+"request_id": "5df8b4f1b1e44479b65672117e864c71"
+},
+"job_id": "88e0bc435dd1",
+"key": "a choose leader paxos survey",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826235,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "a choose leader paxos survey",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826339,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1240.0,
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "a choose leader paxos survey",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826346,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "5df8b4f1b1e44479b65672117e864c71",
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826347,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826442,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826442,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826743,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826743,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 97440
+},
+"job_id": "88e0bc435dd1",
+"key": "advances do how raft recent",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826837,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "88e0bc435dd1",
+"key": "advances do how raft recent",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826850,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 10.0,
+"request_id": "a34696e995354f2784fe2c513d532912"
+},
+"job_id": "88e0bc435dd1",
+"key": "advances do how raft recent",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826851,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "advances do how raft recent",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826955,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1250.0,
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "advances do how raft recent",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826960,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "a34696e995354f2784fe2c513d532912",
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225826962,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827044,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827045,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 94310
+},
+"job_id": "88e0bc435dd1",
+"key": "a advances choose leader paxos recent",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827149,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "88e0bc435dd1",
+"key": "a advances choose leader paxos recent",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827159,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 28.7,
+"request_id": "1d5a7665ef864abca8da3113383fd171"
+},
+"job_id": "88e0bc435dd1",
+"key": "a advances choose leader paxos recent",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827162,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "a advances choose leader paxos recent",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827266,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1250.0,
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "a advances choose leader paxos recent",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827273,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "1d5a7665ef864abca8da3113383fd171",
+"source": "provider"
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827274,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827346,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827346,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827647,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827647,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 3
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 0,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827763,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225827948,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 3
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 1,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225828075,
+"user": "satyaa",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "job.gathered",
+"fields": {
+"completeness": 1.0,
+"policy": "deadline_partial"
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225828111,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.finished",
+"fields": {
+"completeness": 1.0,
+"latency_ms": 39320.0,
+"status": "on_time"
+},
+"job_id": "88e0bc435dd1",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "88e0bc435dd1",
+"ts_ms": 1797225828512,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.submitted",
+"fields": {
+"deadline_ms": 120000
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225849908,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.planned",
+"fields": {
+"k": 3,
+"n_subagents": 3
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850109,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "test",
+"event": "gateway.admission",
+"fields": {
+"admitted": true,
+"calls_ahead": 0,
+"estimated_ms": 27000,
+"reason": null
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "",
+"ts_ms": 1797225850119,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.admitted",
+"fields": {
+"estimated_ms": 27000
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850121,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft leader election overview",
+"raft leader election overview survey",
+"raft leader election overview recent advances"
+]
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850122,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft leader election methods",
+"raft leader election methods survey",
+"raft leader election methods recent advances"
+]
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850123,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft leader election evaluation",
+"raft leader election evaluation survey",
+"raft leader election evaluation recent advances"
+]
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850124,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850209,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850210,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 116950
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader overview raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850212,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader overview raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850221,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 7.1,
+"request_id": "f91e982719324977b719bb0813f1f84e"
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader overview raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850222,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850273,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850274,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 116300
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader methods raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850277,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850298,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850299,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 116060
+},
+"job_id": "896ce0a80e5a",
+"key": "election evaluation leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850301,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "896ce0a80e5a",
+"key": "election evaluation leader raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850321,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 2
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader methods raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850322,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election leader overview raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850328,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1220.0,
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader overview raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850333,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "f91e982719324977b719bb0813f1f84e",
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850334,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850511,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 2146.7,
+"request_id": "214bb930db3b4b40a8fffc52f8937713"
+},
+"job_id": "896ce0a80e5a",
+"key": "election evaluation leader raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850536,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850575,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850601,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election evaluation leader raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850641,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 3450.0,
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "election evaluation leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850645,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "214bb930db3b4b40a8fffc52f8937713",
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850647,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850812,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 5257.2,
+"request_id": "615bcb35683f416f92b0b65df4e97db9"
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader methods raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850848,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850876,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850902,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election leader methods raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850953,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 6820.0,
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader methods raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850958,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "615bcb35683f416f92b0b65df4e97db9",
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225850959,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851113,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 107710
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader overview raft survey",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851136,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader overview raft survey",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851146,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 139.8,
+"request_id": "70c0bb164b9f4d66a4100256145e6d85"
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader overview raft survey",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851160,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851177,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851203,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election leader overview raft survey",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851265,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1340.0,
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader overview raft survey",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851270,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "70c0bb164b9f4d66a4100256145e6d85",
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851271,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851414,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 104600
+},
+"job_id": "896ce0a80e5a",
+"key": "election evaluation leader raft survey",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851449,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "896ce0a80e5a",
+"key": "election evaluation leader raft survey",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851459,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 119.3,
+"request_id": "18e0f2946f3842acb46195dd519ffd96"
+},
+"job_id": "896ce0a80e5a",
+"key": "election evaluation leader raft survey",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851471,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851478,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851505,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election evaluation leader raft survey",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851575,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1320.0,
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "election evaluation leader raft survey",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851580,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "18e0f2946f3842acb46195dd519ffd96",
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851581,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851715,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 101460
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader methods raft survey",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851762,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader methods raft survey",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851772,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851779,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 109.0,
+"request_id": "bfc1f25d816b4c42801398a7c6da7f5e"
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader methods raft survey",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851783,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851806,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election leader methods raft survey",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851887,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1310.0,
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "election leader methods raft survey",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851892,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "bfc1f25d816b4c42801398a7c6da7f5e",
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225851893,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852016,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 98340
+},
+"job_id": "896ce0a80e5a",
+"key": "advances election leader overview raft recent",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852073,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852080,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "896ce0a80e5a",
+"key": "advances election leader overview raft recent",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852084,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 109.3,
+"request_id": "a5221ffdb0f04f5995fd4501706fea7d"
+},
+"job_id": "896ce0a80e5a",
+"key": "advances election leader overview raft recent",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852095,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852107,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "advances election leader overview raft recent",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852199,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1320.0,
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "advances election leader overview raft recent",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852204,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "a5221ffdb0f04f5995fd4501706fea7d",
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852205,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "e2ff1f48ddcc",
+"ts_ms": 1797225852290,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "e2ff1f48ddcc",
+"ts_ms": 1797225852300,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852318,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852382,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 95240
+},
+"job_id": "896ce0a80e5a",
+"key": "advances election evaluation leader raft recent",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852383,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 2
+},
+"job_id": "896ce0a80e5a",
+"key": "advances election evaluation leader raft recent",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852393,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 1051.2,
+"request_id": "e852dc7efe2b47f281a7e3e1f3f48eed"
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "e2ff1f48ddcc",
+"ts_ms": 1797225852405,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852407,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "e2ff1f48ddcc",
+"ts_ms": 1797225852511,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 2270.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "e2ff1f48ddcc",
+"ts_ms": 1797225852516,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852619,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852683,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 92120
+},
+"job_id": "896ce0a80e5a",
+"key": "advances election leader methods raft recent",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852695,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "896ce0a80e5a",
+"key": "advances election leader methods raft recent",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852705,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852708,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.failed",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 1,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852710,
+"user": "sruthilaya",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 3255.5,
+"request_id": "9e068f58695748eeb0aee1a14fa41d60"
+},
+"job_id": "896ce0a80e5a",
+"key": "advances election evaluation leader raft recent",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852718,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "advances election evaluation leader raft recent",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852822,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 4450.0,
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "advances election evaluation leader raft recent",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852827,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "9e068f58695748eeb0aee1a14fa41d60",
+"source": "provider"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 2,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852828,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225852920,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 3
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 0,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225853007,
+"user": "sruthilaya",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225853010,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225853311,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225853612,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 3
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 2,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225853629,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "job.gathered",
+"fields": {
+"completeness": 0.6666666666666666,
+"policy": "deadline_partial"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225853649,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.finished",
+"fields": {
+"completeness": 0.6666666666666666,
+"latency_ms": 41430.0,
+"status": "on_time"
+},
+"job_id": "896ce0a80e5a",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "896ce0a80e5a",
+"ts_ms": 1797225854051,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.submitted",
+"fields": {
+"deadline_ms": 120000
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724494,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.submitted",
+"fields": {
+"deadline_ms": 120000
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724495,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.planned",
+"fields": {
+"k": 2,
+"n_subagents": 2
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724695,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.planned",
+"fields": {
+"k": 2,
+"n_subagents": 2
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724696,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "test",
+"event": "gateway.admission",
+"fields": {
+"admitted": true,
+"calls_ahead": 0,
+"estimated_ms": 12000,
+"reason": null
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "",
+"ts_ms": 1797227724718,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "test",
+"event": "gateway.admission",
+"fields": {
+"admitted": true,
+"calls_ahead": 4,
+"estimated_ms": 24000,
+"reason": null
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "",
+"ts_ms": 1797227724720,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.admitted",
+"fields": {
+"estimated_ms": 12000
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724721,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.admitted",
+"fields": {
+"estimated_ms": 24000
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724723,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft leader election",
+"paxos leader"
+]
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724725,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft leader election",
+"paxos leader"
+]
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724726,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft log replication"
+]
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724727,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft log replication"
+]
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724728,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724737,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724740,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724740,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 117530
+},
+"job_id": "5c3b5160d815",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724743,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724742,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "search.merged",
+"fields": {
+"waiters": 2
+},
+"job_id": "941084c1f7c1",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724749,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724754,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724757,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 117340
+},
+"job_id": "5c3b5160d815",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724761,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724763,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724765,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.merged",
+"fields": {
+"waiters": 2
+},
+"job_id": "941084c1f7c1",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724771,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "5c3b5160d815",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724770,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 30.8,
+"request_id": "ccd871a2ae46486d8e2e4a3f6819f59c"
+},
+"job_id": "5c3b5160d815",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724773,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "5c3b5160d815",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724810,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724884,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1480.0,
+"source": "provider"
+},
+"job_id": "5c3b5160d815",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724890,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1450.0,
+"source": "merged"
+},
+"job_id": "941084c1f7c1",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724892,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "ccd871a2ae46486d8e2e4a3f6819f59c",
+"source": "provider"
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227724892,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "ccd871a2ae46486d8e2e4a3f6819f59c",
+"source": "merged"
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227724894,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725048,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725049,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725066,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725068,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 2821.1,
+"request_id": "2cd65b8dc61841829f5a915f0b07365a"
+},
+"job_id": "5c3b5160d815",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725092,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725200,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 4460.0,
+"source": "provider"
+},
+"job_id": "5c3b5160d815",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725207,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 4410.0,
+"source": "merged"
+},
+"job_id": "941084c1f7c1",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725208,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "2cd65b8dc61841829f5a915f0b07365a",
+"source": "merged"
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725210,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "2cd65b8dc61841829f5a915f0b07365a",
+"source": "provider"
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725210,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725349,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725350,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725368,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725370,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "job.submitted",
+"fields": {
+"deadline_ms": 120000
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227725613,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725651,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725652,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725669,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725671,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 108010
+},
+"job_id": "5c3b5160d815",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725694,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "search.merged",
+"fields": {
+"waiters": 2
+},
+"job_id": "941084c1f7c1",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725697,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "5c3b5160d815",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725707,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 11.9,
+"request_id": "5b74046515f1443aa484e6109f60fd23"
+},
+"job_id": "5c3b5160d815",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725709,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.planned",
+"fields": {
+"k": 2,
+"n_subagents": 2
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227725814,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725814,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1330.0,
+"source": "merged"
+},
+"job_id": "941084c1f7c1",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725828,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "5b74046515f1443aa484e6109f60fd23",
+"source": "merged"
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725833,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "test",
+"event": "gateway.admission",
+"fields": {
+"admitted": true,
+"calls_ahead": 5,
+"estimated_ms": 27000,
+"reason": null
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "",
+"ts_ms": 1797227725832,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1390.0,
+"source": "provider"
+},
+"job_id": "5c3b5160d815",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725834,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "job.admitted",
+"fields": {
+"estimated_ms": 27000
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227725836,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft leader election",
+"paxos leader"
+]
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227725840,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "5b74046515f1443aa484e6109f60fd23",
+"source": "provider"
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725838,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft log replication"
+]
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 1,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227725842,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725953,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725954,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227725970,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227725972,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 1
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 1,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227726011,
+"user": "satyaa",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 1
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 1,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227726011,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726016,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726016,
+"user": "sruthilaya",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726018,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.cache_hit",
+"fields": {
+"corpus_version": 0
+},
+"job_id": "d7d8a9a54b70",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726019,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726019,
+"user": "sruthilaya",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 10.0,
+"source": "cache"
+},
+"job_id": "d7d8a9a54b70",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726021,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.cache_hit",
+"fields": {
+"corpus_version": 0
+},
+"job_id": "d7d8a9a54b70",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726022,
+"user": "sruthilaya",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "ccd871a2ae46486d8e2e4a3f6819f59c",
+"source": "cache"
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726022,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 20.0,
+"source": "cache"
+},
+"job_id": "d7d8a9a54b70",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726023,
+"user": "sruthilaya",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "2cd65b8dc61841829f5a915f0b07365a",
+"source": "cache"
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726025,
+"user": "sruthilaya",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227726254,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227726255,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726319,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726322,
+"user": "sruthilaya",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227726556,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227726556,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726620,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726623,
+"user": "sruthilaya",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 2
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 0,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227726635,
+"user": "satyaa",
+"worker_id": "90a67e8f7dd2-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 2
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 0,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227726642,
+"user": "muskan",
+"worker_id": "b8126dde38dc-1"
+},
+{
+"client": "claude",
+"event": "job.gathered",
+"fields": {
+"completeness": 1.0,
+"policy": "deadline_partial"
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227726676,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.gathered",
+"fields": {
+"completeness": 1.0,
+"policy": "deadline_partial"
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227726677,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.cache_hit",
+"fields": {
+"corpus_version": 0
+},
+"job_id": "d7d8a9a54b70",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726824,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 20.0,
+"source": "cache"
+},
+"job_id": "d7d8a9a54b70",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726825,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 1
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 1,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726826,
+"user": "sruthilaya",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "5b74046515f1443aa484e6109f60fd23",
+"source": "cache"
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726828,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227726922,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "job.finished",
+"fields": {
+"completeness": 1.0,
+"latency_ms": 25830.0,
+"status": "on_time"
+},
+"job_id": "5c3b5160d815",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "5c3b5160d815",
+"ts_ms": 1797227727087,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.finished",
+"fields": {
+"completeness": 1.0,
+"latency_ms": 25940.0,
+"status": "on_time"
+},
+"job_id": "941084c1f7c1",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "941084c1f7c1",
+"ts_ms": 1797227727088,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227727223,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227727525,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 2
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 0,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227727629,
+"user": "sruthilaya",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "job.gathered",
+"fields": {
+"completeness": 1.0,
+"policy": "deadline_partial"
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227727637,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.finished",
+"fields": {
+"completeness": 1.0,
+"latency_ms": 24270.0,
+"status": "on_time"
+},
+"job_id": "d7d8a9a54b70",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "d7d8a9a54b70",
+"ts_ms": 1797227728039,
+"user": "sruthilaya",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "e53101c48259",
+"ts_ms": 1797227868469,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "e53101c48259",
+"ts_ms": 1797227868482,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 10.4,
+"request_id": "1cecae973985422289701628853cc1d5"
+},
+"job_id": "",
+"key": "raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "e53101c48259",
+"ts_ms": 1797227868483,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "election leader",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "9148db610303",
+"ts_ms": 1797227868526,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "election leader",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "9148db610303",
+"ts_ms": 1797227868537,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59960
+},
+"job_id": "",
+"key": "log replication",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "1fc2df24a341",
+"ts_ms": 1797227868561,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 2
+},
+"job_id": "",
+"key": "log replication",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "1fc2df24a341",
+"ts_ms": 1797227868572,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "e53101c48259",
+"ts_ms": 1797227868589,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1260.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "e53101c48259",
+"ts_ms": 1797227868595,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "paxos",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "394cb2652ee5",
+"ts_ms": 1797227868759,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 3
+},
+"job_id": "",
+"key": "paxos",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "394cb2652ee5",
+"ts_ms": 1797227868769,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 2604.6,
+"request_id": "941df73a0ab74cbf8e41849f73600442"
+},
+"job_id": "",
+"key": "election leader",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "9148db610303",
+"ts_ms": 1797227868798,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election leader",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "9148db610303",
+"ts_ms": 1797227868902,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 3830.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "election leader",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "9148db610303",
+"ts_ms": 1797227868908,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 5386.5,
+"request_id": "683a005d2fdc49d4892e380fbdc36aa5"
+},
+"job_id": "",
+"key": "log replication",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "1fc2df24a341",
+"ts_ms": 1797227869111,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "log replication",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "1fc2df24a341",
+"ts_ms": 1797227869217,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 6660.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "log replication",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "1fc2df24a341",
+"ts_ms": 1797227869223,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 6539.1,
+"request_id": "37ee5da508324335a4c05309a7c74182"
+},
+"job_id": "",
+"key": "paxos",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "394cb2652ee5",
+"ts_ms": 1797227869423,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "paxos",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "394cb2652ee5",
+"ts_ms": 1797227869528,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 7760.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "paxos",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "394cb2652ee5",
+"ts_ms": 1797227869534,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "job.submitted",
+"fields": {
+"deadline_ms": 120000
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198512,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.planned",
+"fields": {
+"k": 2,
+"n_subagents": 2
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198713,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "test",
+"event": "gateway.admission",
+"fields": {
+"admitted": true,
+"calls_ahead": 0,
+"estimated_ms": 12000,
+"reason": null
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "",
+"ts_ms": 1797228198723,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.admitted",
+"fields": {
+"estimated_ms": 12000
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": null,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198726,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft leader election",
+"paxos leader"
+]
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198728,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.enqueued",
+"fields": {
+"queries": [
+"raft log replication"
+]
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "api",
+"step": null,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198729,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198734,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198736,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "task.claimed",
+"fields": {
+"attempt": 0
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198738,
+"user": "muskan",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198741,
+"user": "muskan",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 117710
+},
+"job_id": "990605c4e108",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198740,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 117670
+},
+"job_id": "990605c4e108",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198744,
+"user": "muskan",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "990605c4e108",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198762,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 10.6,
+"request_id": "b522c65386d747d3860156784d59cdf2"
+},
+"job_id": "990605c4e108",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198763,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "990605c4e108",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198767,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198872,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1360.0,
+"source": "provider"
+},
+"job_id": "990605c4e108",
+"key": "log raft replication",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198878,
+"user": "muskan",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "b522c65386d747d3860156784d59cdf2",
+"source": "provider"
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228198879,
+"user": "muskan",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199043,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199043,
+"user": "muskan",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 3114.8,
+"request_id": "12d99eaa5bbe4d16898fbd1d7e08c64e"
+},
+"job_id": "990605c4e108",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199079,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199189,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 4570.0,
+"source": "provider"
+},
+"job_id": "990605c4e108",
+"key": "election leader raft",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199195,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "12d99eaa5bbe4d16898fbd1d7e08c64e",
+"source": "provider"
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 0,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199196,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199344,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199346,
+"user": "muskan",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199646,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199648,
+"user": "muskan",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 1
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 1,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199681,
+"user": "muskan",
+"worker_id": "9eb59266e36d-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199947,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 105120
+},
+"job_id": "990605c4e108",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228199999,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "990605c4e108",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228200012,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 9.0,
+"request_id": "9d1a0f5731344b0085e6ff92b3de8880"
+},
+"job_id": "990605c4e108",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228200013,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "1 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "c09f1d6cdfe8",
+"ts_ms": 1797228200076,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "1 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "c09f1d6cdfe8",
+"ts_ms": 1797228200086,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228200118,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1250.0,
+"source": "provider"
+},
+"job_id": "990605c4e108",
+"key": "leader paxos",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228200123,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "task.step_done",
+"fields": {
+"request_id": "9d1a0f5731344b0085e6ff92b3de8880",
+"source": "provider"
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": 1,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228200125,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228200248,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 2393.0,
+"request_id": "c95c6fc6c3ef4599ab66892135c0d155"
+},
+"job_id": "",
+"key": "1 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "c09f1d6cdfe8",
+"ts_ms": 1797228200326,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "1 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "c09f1d6cdfe8",
+"ts_ms": 1797228200431,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 3610.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "1 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "c09f1d6cdfe8",
+"ts_ms": 1797228200436,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228200550,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "2 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "34aa099fd18a",
+"ts_ms": 1797228200567,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "2 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "34aa099fd18a",
+"ts_ms": 1797228200577,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 611.2,
+"request_id": "244828cef75c4262abf4e4e9b825b663"
+},
+"job_id": "",
+"key": "2 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "34aa099fd18a",
+"ts_ms": 1797228200639,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "2 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "34aa099fd18a",
+"ts_ms": 1797228200744,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1830.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "2 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "34aa099fd18a",
+"ts_ms": 1797228200749,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "worker.heartbeat",
+"fields": {},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "worker",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228200852,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 60000
+},
+"job_id": "",
+"key": "3 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "40b2acea60c5",
+"ts_ms": 1797228200883,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "3 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "40b2acea60c5",
+"ts_ms": 1797228200894,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "task.done",
+"fields": {
+"steps": 2
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": 0,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228200926,
+"user": "muskan",
+"worker_id": "ddd2efc874e6-1"
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 572.7,
+"request_id": "8b9dfb258b484e02aae294f80a95fd92"
+},
+"job_id": "",
+"key": "3 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "40b2acea60c5",
+"ts_ms": 1797228200951,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "job.gathered",
+"fields": {
+"completeness": 1.0,
+"policy": "deadline_partial"
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228200976,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "3 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "40b2acea60c5",
+"ts_ms": 1797228201056,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1800.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "3 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "40b2acea60c5",
+"ts_ms": 1797228201062,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "4 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "3c4cfa4117c9",
+"ts_ms": 1797228201176,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "4 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "3c4cfa4117c9",
+"ts_ms": 1797228201187,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 766.0,
+"request_id": "0f3516c90aca4bb7bb39020c0ee0c6e6"
+},
+"job_id": "",
+"key": "4 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "3c4cfa4117c9",
+"ts_ms": 1797228201263,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "4 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "3c4cfa4117c9",
+"ts_ms": 1797228201368,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1990.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "4 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "3c4cfa4117c9",
+"ts_ms": 1797228201374,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "job.finished",
+"fields": {
+"completeness": 1.0,
+"latency_ms": 28660.0,
+"status": "on_time"
+},
+"job_id": "990605c4e108",
+"key": "",
+"run_id": "dev",
+"service": "lead",
+"step": null,
+"subagent_id": null,
+"trace_id": "990605c4e108",
+"ts_ms": 1797228201377,
+"user": "muskan",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "5 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "46cc2f70650b",
+"ts_ms": 1797228201489,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "5 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "46cc2f70650b",
+"ts_ms": 1797228201500,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 762.3,
+"request_id": "9feea245c42b4aea8cc3c0be82d21db9"
+},
+"job_id": "",
+"key": "5 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "46cc2f70650b",
+"ts_ms": 1797228201576,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "5 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "46cc2f70650b",
+"ts_ms": 1797228201682,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 2020.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "5 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "46cc2f70650b",
+"ts_ms": 1797228201690,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "6 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "1c9e64963f2e",
+"ts_ms": 1797228201797,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "6 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "1c9e64963f2e",
+"ts_ms": 1797228201807,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 826.6,
+"request_id": "78580f0801634090aac6f4aaf2183c88"
+},
+"job_id": "",
+"key": "6 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "1c9e64963f2e",
+"ts_ms": 1797228201890,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "6 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "1c9e64963f2e",
+"ts_ms": 1797228201995,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 2050.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "6 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "1c9e64963f2e",
+"ts_ms": 1797228202001,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "7 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "56857a831ed7",
+"ts_ms": 1797228202126,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "7 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "56857a831ed7",
+"ts_ms": 1797228202137,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 653.4,
+"request_id": "6d967253fc5c455ab3fe9c3d76b1dcf3"
+},
+"job_id": "",
+"key": "7 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "56857a831ed7",
+"ts_ms": 1797228202202,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "7 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "56857a831ed7",
+"ts_ms": 1797228202309,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1900.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "7 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "56857a831ed7",
+"ts_ms": 1797228202315,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59890
+},
+"job_id": "",
+"key": "8 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "7c8022bf324c",
+"ts_ms": 1797228202488,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "8 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "7c8022bf324c",
+"ts_ms": 1797228202519,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 9.5,
+"request_id": "e078fa19fdd74d8e99e01768f4c2db3c"
+},
+"job_id": "",
+"key": "8 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "7c8022bf324c",
+"ts_ms": 1797228202521,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "8 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "7c8022bf324c",
+"ts_ms": 1797228202626,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1550.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "8 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "7c8022bf324c",
+"ts_ms": 1797228202632,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "9 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "29a1b6fef241",
+"ts_ms": 1797228202751,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "9 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "29a1b6fef241",
+"ts_ms": 1797228202761,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "10 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "a054b1e5d67b",
+"ts_ms": 1797228202873,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "10 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "a054b1e5d67b",
+"ts_ms": 1797228202883,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "11 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "7e5a365e93ae",
+"ts_ms": 1797228202993,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "11 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "7e5a365e93ae",
+"ts_ms": 1797228203003,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "12 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "dfa5baceadd6",
+"ts_ms": 1797228203109,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "12 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "dfa5baceadd6",
+"ts_ms": 1797228203120,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "13 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "a523458238f1",
+"ts_ms": 1797228203218,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "13 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "a523458238f1",
+"ts_ms": 1797228203229,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "14 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "767b45a5199b",
+"ts_ms": 1797228203319,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "14 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "767b45a5199b",
+"ts_ms": 1797228203339,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "15 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "e42eb63f6bd1",
+"ts_ms": 1797228203454,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "15 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "e42eb63f6bd1",
+"ts_ms": 1797228203465,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "16 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "24991ebb9242",
+"ts_ms": 1797228203705,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "16 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "24991ebb9242",
+"ts_ms": 1797228203716,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "17 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "24f9f1172c3c",
+"ts_ms": 1797228203921,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "17 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "24f9f1172c3c",
+"ts_ms": 1797228203932,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "18 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "e2bf16fedb43",
+"ts_ms": 1797228204195,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "18 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "e2bf16fedb43",
+"ts_ms": 1797228204248,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "19 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "9fc7412611d4",
+"ts_ms": 1797228204392,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "19 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "9fc7412611d4",
+"ts_ms": 1797228204403,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "20 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "fe111ac2b0e7",
+"ts_ms": 1797228204665,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "20 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "fe111ac2b0e7",
+"ts_ms": 1797228204676,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "21 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "47e62780607e",
+"ts_ms": 1797228204920,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "21 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "47e62780607e",
+"ts_ms": 1797228204931,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "22 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "d955bb19be22",
+"ts_ms": 1797228205123,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "22 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "d955bb19be22",
+"ts_ms": 1797228205133,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "23 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "ea214691d1b3",
+"ts_ms": 1797228205358,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "23 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "ea214691d1b3",
+"ts_ms": 1797228205369,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "24 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "89f0230c847b",
+"ts_ms": 1797228205621,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "24 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "89f0230c847b",
+"ts_ms": 1797228205632,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "25 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "f44181230d26",
+"ts_ms": 1797228205874,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "25 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "f44181230d26",
+"ts_ms": 1797228205885,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "26 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "e8ec1044e1a6",
+"ts_ms": 1797228206086,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "26 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "e8ec1044e1a6",
+"ts_ms": 1797228206096,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "27 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "0a7717b2019f",
+"ts_ms": 1797228206336,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "27 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "0a7717b2019f",
+"ts_ms": 1797228206346,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 8.3,
+"request_id": "93afb309be8e4043b23287a7ab9254f3"
+},
+"job_id": "",
+"key": "27 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "0a7717b2019f",
+"ts_ms": 1797228206347,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "27 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "0a7717b2019f",
+"ts_ms": 1797228206453,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1240.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "27 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "0a7717b2019f",
+"ts_ms": 1797228206459,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "28 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "f038687cab8a",
+"ts_ms": 1797228206591,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.dropped",
+"fields": {
+"reason": "user_quota"
+},
+"job_id": "",
+"key": "28 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "f038687cab8a",
+"ts_ms": 1797228206602,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "29 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "3ddb8af5a142",
+"ts_ms": 1797228206823,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "29 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "3ddb8af5a142",
+"ts_ms": 1797228206834,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 8.7,
+"request_id": "03ce7041d34145aca801608393c6e264"
+},
+"job_id": "",
+"key": "29 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "3ddb8af5a142",
+"ts_ms": 1797228206835,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "29 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "3ddb8af5a142",
+"ts_ms": 1797228206940,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 1230.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "29 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "3ddb8af5a142",
+"ts_ms": 1797228206946,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "search.claimed",
+"fields": {
+"deadline_ms": 59990
+},
+"job_id": "",
+"key": "30 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "a6db33b9adb9",
+"ts_ms": 1797228207058,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+},
+{
+"client": "claude",
+"event": "gateway.queued",
+"fields": {
+"depth": 1
+},
+"job_id": "",
+"key": "30 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "a6db33b9adb9",
+"ts_ms": 1797228207068,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "gateway.sent",
+"fields": {
+"queue_wait_ms": 793.6,
+"request_id": "ec0ec48dd4a044aab6b7ac268dc2936a"
+},
+"job_id": "",
+"key": "30 raft",
+"run_id": "dev",
+"service": "gateway",
+"step": null,
+"subagent_id": null,
+"trace_id": "a6db33b9adb9",
+"ts_ms": 1797228207148,
+"user": "satyaa",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "provider.served",
+"fields": {
+"corpus_version": 0,
+"latency_ms": 1000.0
+},
+"job_id": "",
+"key": "30 raft",
+"run_id": "dev",
+"service": "provider",
+"step": null,
+"subagent_id": null,
+"trace_id": "a6db33b9adb9",
+"ts_ms": 1797228207253,
+"user": "",
+"worker_id": ""
+},
+{
+"client": "claude",
+"event": "search.done",
+"fields": {
+"latency_ms": 2020.0,
+"source": "provider"
+},
+"job_id": "",
+"key": "30 raft",
+"run_id": "dev",
+"service": "runner",
+"step": null,
+"subagent_id": null,
+"trace_id": "a6db33b9adb9",
+"ts_ms": 1797228207259,
+"user": "satyaa",
+"worker_id": "72248b59fdaf-1"
+}
+]

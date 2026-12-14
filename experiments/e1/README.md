@@ -182,3 +182,14 @@ points (largest +10%); the eighth, 2 workers at 6 jobs a minute without admissio
 jobs match (34/34, 139/141, 26/27, 134/134); wasted calls are 19% to 56% below the simulator at 6 of 8 points, which is the gap
 already described above. Limits: two rates, one laptop, scale 0.1. The driver does not rebuild images, so run
 `docker compose -p rd-e1 -f docker-compose.yml build` after any change to `src/` before an E1 run.
+
+## Deployed on AWS, backlog rule (2026-12-14)
+
+A fresh two-instance stack from `main` (`bd20998`: `t3.large` app with 4 workers and a `t3.small` provider, admission on by default,
+scale 0.1), replayed from this laptop: `python -m experiments.e1.run_compose --admission on --rates 6,2.5 --seeds 0,1,2 --remote ...`.
+Data: `results/e1/e1_aws_backlog_2026-12-14.csv` (6 rows, violations 0, wrong briefs 0). Table: `results/e1/e1_sim_vs_aws_backlog_2026-12-14.md`.
+Median briefs a minute: 2.40 at 6 jobs a minute (simulator 2.07, **+16%**) and 2.10 at 2.5 (simulator 1.87, +12%); rejected jobs match the
+simulator (123, 136, 93 against 125, 138, 95 at 6 jobs a minute). The +16% is one point over the 15% tolerance and its cause is not measured.
+One run (rate 6, seed 2) crashed in the harness (`Server disconnected`, while posting 180 jobs at once) and was redone as `...-s2-retry`.
+The wasted-call column is not reliable here: back-to-back runs on one stack leave a run's tail calls in the next, and two runs show
+negative values. Limits: one workers setting, two rates, one laptop, one stack, the "off" arm was not run on AWS.

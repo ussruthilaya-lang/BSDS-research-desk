@@ -262,8 +262,8 @@ worker 2 sees it expired
       <h2 style="margin-top:0">Real Claude agents on the same system</h2>
       <ul class="small" style="font-size:16px">
         <li>A <b>thin MCP wrapper over the Job API</b>, public through a Cloudflare tunnel with per-user quotas. Not used for any measured number.</li>
-        <li><b>Scene 1:</b> three users paste the same request; one provider call serves them all (merged).</li>
-        <li><b>Scene 2:</b> four Claude Code subagents, one tool. <b>Scene 3:</b> one handle floods; <code>user_quota</code> drops hit only it. Violations stay <b class="green">0</b>.</li>
+        <li><b>Live run, 12/14:</b> three users connected from Claude Code (Claude Desktop's custom connector was blocked for one account). <b>6 of 6 jobs finished on time</b>; 3 merged searches and 3 cache hits; <b>0 provider violations</b> (37 calls).</li>
+        <li><b>Flood scene:</b> one handle sent 30 searches and got <b>19</b> <code>user_quota</code> drops; the other two handles' scene jobs had none.</li>
       </ul>
       <img src="../../demo/control-room-aws-mcp-2026-12-10.png" style="width:62%;border:1px solid #cfd8e3;border-radius:6px;margin-top:.06in">
     </div>
@@ -298,6 +298,7 @@ worker 2 sees it expired
         <tr><td><b>E2 reuse</b></td><td>Cache and merging: <b>3.27</b> briefs a minute instead of 0.53 when searches repeat. A 10-subagent job finishes only with reuse.</td></tr>
         <tr><td><b>E3 gather</b></td><td>A deadline-aware gather wrote <b>no late briefs</b> and was at least as good in 18 of 18 paired runs.</td></tr>
         <tr><td><b>E4 leases</b></td><td><b>9 of 9</b> killed workers recovered, against 0 of 3 without leases.</td></tr>
+        <tr><td><b>Live demo</b></td><td>Three users on the public service: <b>6 of 6</b> jobs on time, a flood got 19 quota drops, <b>0</b> violations.</td></tr>
         <tr><td><b>Simulator</b></td><td>Matched the deployed system within 15% at most points, and each gap has a cause or is marked unmeasured.</td></tr>
       </table>
     </div>

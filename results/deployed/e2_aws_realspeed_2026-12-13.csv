@@ -1,0 +1,2 @@
+run_id,setting,seed,briefs_per_min,complete_briefs_per_min,on_time_correct,wrong_briefs,late,expired,rejected,failed,upstream_calls,calls_per_brief,p95_latency_s,completeness_mean,cache_hits,merged,wasted_calls,max_queue_depth,violations
+e2-base-none-s0,"reuse=none,N=3,c=9,pool=hot",0,0.7333333333333333,0.4,22,0,0,76,0,0,622,28.272727272727273,119.047,0.7424242424242423,0,0,428,20,0

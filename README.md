@@ -15,7 +15,7 @@ one question is split into N parallel subagent tasks, and each subagent runs k p
 | **Code** | this repository. Service: `src/researchdesk/`; simulator: `prototype/`; replay harness: `harness/`; experiments: `experiments/`; tests: `tests/`; deployment: `deploy/`, `docker-compose.yml` |
 | **Project management** | [`docs/project-management/README.md`](docs/project-management/README.md) (design to final state, who did what, problems), the dated decision log [`docs/project-management/LOG.md`](docs/project-management/LOG.md), per-person task lists [`docs/handoff/`](docs/handoff/), the agreed interfaces [`docs/contracts.md`](docs/contracts.md); GitHub issues and pull requests |
 | **Experiments report (PDF, 5 pages)** | [`docs/final-report/Research-Desk-Experiments-Report.pdf`](docs/final-report/Research-Desk-Experiments-Report.pdf) (source: `docs/final-report/experiments-report.md`; longer per-experiment write-ups in `docs/report/`; frozen data in `results/`) |
-| **Community engagement** | Piazza post: _add the post URL here_ |
+| **Community engagement** | Piazza post: [https://piazza.com/class/mtjky38bxxi60o/post/1213](https://piazza.com/class/mtjky38bxxi60o/post/1213) |
 | **Presentation slides (PDF)** | [`docs/slides/submission/Research-Desk-Presentation.pdf`](docs/slides/submission/Research-Desk-Presentation.pdf) (HTML source and `build.sh` next to it) |
 
 ## Why we built it

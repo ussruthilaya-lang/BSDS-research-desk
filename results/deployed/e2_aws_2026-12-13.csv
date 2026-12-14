@@ -1,0 +1,7 @@
+run_id,setting,seed,briefs_per_min,complete_briefs_per_min,on_time_correct,wrong_briefs,late,expired,rejected,failed,upstream_calls,calls_per_brief,p95_latency_s,completeness_mean,cache_hits,merged,wasted_calls,max_queue_depth,violations
+e2-base-none-s0,"reuse=none,N=3,c=9,pool=hot",0,0.5,0.26666666666666666,15,0,0,83,0,0,595,39.666666666666664,119.49,0.7555555555555556,0,0,462,14,0
+e2-merge-none-s0,"reuse=none,N=3,c=9,pool=mostly_unique",0,0.43333333333333335,0.26666666666666666,13,0,0,85,0,0,595,45.76923076923077,119.47,0.8205128205128205,0,0,480,14,0
+e2-base-cache-s0,"reuse=cache,N=3,c=9,pool=hot",0,3.2666666666666666,3.2666666666666666,98,0,0,0,0,0,153,1.5612244897959184,77.75,1.0,729,0,0,11,0
+e2-merge-cache-s0,"reuse=cache,N=3,c=9,pool=mostly_unique",0,2.3,1.2,69,0,0,29,0,0,587,8.507246376811594,119.49,0.7342995169082125,167,0,136,14,0
+e2-base-cache_merge-s0,"reuse=cache_merge,N=3,c=9,pool=hot",0,3.2666666666666666,3.2666666666666666,98,0,0,0,0,0,132,1.346938775510204,51.81,1.0,730,20,0,6,0
+e2-merge-cache_merge-s0,"reuse=cache_merge,N=3,c=9,pool=mostly_unique",0,2.8666666666666667,2.1333333333333333,86,0,0,12,0,0,559,6.5,119.37,0.8798449612403101,186,93,51,14,0

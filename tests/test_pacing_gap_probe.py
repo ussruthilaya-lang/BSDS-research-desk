@@ -30,3 +30,16 @@ def test_a_three_percent_longer_gap_moves_the_simulator_towards_the_deployed_sys
         assert abs(longer[s]["upstream_calls"] - DEPLOYED[s]["calls"]) < abs(plain[s]["upstream_calls"] - DEPLOYED[s]["calls"])
     for s in (0, 2):  # seed 1 matches on on-time briefs already
         assert abs(longer[s]["on_time_correct"] - DEPLOYED[s]["on_time"]) < abs(plain[s]["on_time_correct"] - DEPLOYED[s]["on_time"])
+
+
+def test_a_gap_of_3_15_seconds_matches_the_deployed_calls_and_seeds_0_and_2(monkeypatch):
+    """The gap measured on AWS (results/deployed/e2_aws_2026-12-13_gaps.csv: median 3.15 to 3.16 s)."""
+    longer = {s: run(s, 3.15, monkeypatch) for s in (0, 1, 2)}
+    assert [longer[s]["on_time_correct"] for s in (0, 1, 2)] == [16, 32, 14]
+    assert [longer[s]["upstream_calls"] for s in (0, 1, 2)] == [598, 592, 579]
+    for s in (0, 1, 2):
+        assert abs(longer[s]["upstream_calls"] - DEPLOYED[s]["calls"]) <= 5  # within 1%
+        assert longer[s]["violations"] == 0
+    for s in (0, 2):
+        assert abs(longer[s]["on_time_correct"] - DEPLOYED[s]["on_time"]) <= 2
+    assert abs(longer[1]["on_time_correct"] - DEPLOYED[1]["on_time"]) == 4  # seed 1 is the one that does not match

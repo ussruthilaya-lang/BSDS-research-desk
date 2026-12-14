@@ -27,7 +27,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from experiments.e2 import points
+from experiments.e2 import gaps, points
 from experiments.e2.run_compose import DEFAULT_WORKLOADS, finished_run_ids, run_id
 from experiments.e4.aws import STATE, Stack, read_state  # noqa: F401  (read_state is re-exported for the tests)
 
@@ -92,6 +92,9 @@ def main(argv: list[str] | None = None) -> int:
         stack.wait_ready()
         args.out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(replay, check=True, stdout=subprocess.DEVNULL)
+        # the gateway's realized start-to-start gap, saved now because the next run starts from an empty Redis
+        row = gaps.record(f"redis://{stack.state['APP_PUB']}:6379/0", rid, args.scale, args.out)
+        print(f"  realized pacing gap: median {row['gap_median_s']} s over {row['sent']} sends", flush=True)
     return 0
 
 

@@ -105,6 +105,23 @@ def _emit(r: redis.Redis, run_id: str, name: str, **fields) -> None:
     r.xadd(c.EVENT_STREAM, {c.EVENT_FIELD: rec.to_json()}, maxlen=c.EVENT_STREAM_MAXLEN, approximate=True)
 
 
+def post_job(http: httpx.Client, api: str, body: dict) -> str:
+    """POST /jobs and return the job id. A pooled connection that the server closed while it sat idle
+    ("Server disconnected without sending a response", seen on AWS when jobs arrive seconds apart) is retried
+    once; if the first attempt did reach the API, the retry gets a 409 and the job id is already ours."""
+    for attempt in (1, 2):
+        try:
+            res = http.post(f"{api}/jobs", json=body)
+        except httpx.RemoteProtocolError:
+            if attempt == 2:
+                raise
+            continue
+        if res.status_code == 409 and attempt == 2:
+            return body["job_id"]
+        res.raise_for_status()
+        return res.json()["job_id"]
+
+
 def replay(workload: c.WorkloadFile, *, api: str, provider: str, r: redis.Redis, run_id: str, setting: str,
            seed: int, time_scale: float, out: Path) -> dict:
     http = httpx.Client(timeout=30)
@@ -114,9 +131,7 @@ def replay(workload: c.WorkloadFile, *, api: str, provider: str, r: redis.Redis,
 
     def post(job: c.WorkloadJob):
         time.sleep(max(post_delay_s(job, time_scale) - (time.monotonic() - start), 0))
-        res = http.post(f"{api}/jobs", json=job_request(job, run_id))
-        res.raise_for_status()
-        return res.json()["job_id"]
+        return post_job(http, api, job_request(job, run_id))
 
     with ThreadPoolExecutor(max_workers=max(len(workload.jobs), 1)) as pool:  # POST /jobs blocks for plan time
         ids = list(pool.map(post, workload.jobs))

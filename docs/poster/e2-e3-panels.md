@@ -19,10 +19,11 @@ and a test keeps them equal.
 - A longer cache lifetime saves calls but serves older answers: from 30 s to 600 s, provider calls fall from 426 to 130
   and, if the corpus changes every 300 s, the stale share of the hits rises from 0.02 to 0.59 (simulator sweep).
 - On the real services (27 runs, Docker Compose), 7 of 9 points match the simulator within 15%; the cache lifts
-  the hot pool from 0.53 to 3.27 briefs a minute. The two no-reuse points at N = 3 are 26% to 30% below it; we did
-  not measure why.
+  the hot pool from 0.53 to 3.27 briefs a minute. The two no-reuse points at N = 3 are 26% to 30% below it. On AWS
+  (6 runs, one seed) the results match Compose, and the measured gap between provider calls is 3.15 s, not 3.0 s;
+  a simulator at 3.15 s reproduces the calls and two of three seeds, so we call it the likely cause.
 
-**Limit.** The sweep is simulator only; the deployed runs are three settings on one laptop, not on AWS. Staleness is measured only in that small simulator sweep.
+**Limit.** The sweep is simulator only; the deployed runs are three settings on one laptop plus 6 runs on AWS (one seed, not real speed). Staleness is measured only in that small simulator sweep.
 
 ## Panel: Experiment 3, partial answers
 

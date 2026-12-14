@@ -105,3 +105,34 @@ def test_e2_deployed_table_matches_the_compose_csv_and_the_simulator_drain_csv()
             d = f2(med([r for r in dep if r["setting"] == key], "briefs_per_min"))
             assert col.startswith(f"{s} → {d}"), (name, mode, col, s, d)
     assert all(int(r["violations"]) == 0 for r in dep)
+
+
+# ------------------------------------------------- limits that went stale ---
+
+import re  # noqa: E402
+
+# the slide text without HTML tags, so a phrase split by <b>…</b> is still found
+SLIDES = re.sub(r"<[^>]+>", "", (ROOT / "docs" / "slides" / "submission" / "slides.html").read_text(encoding="utf-8"))
+
+
+def test_limits_do_not_claim_runs_that_exist():
+    """A limit row is free text, so the table tests above do not see it. These claims went stale once already
+    (the report said the backlog rule was not run on AWS after it was). Each pair: a phrase, and the result file
+    whose existence makes the phrase false."""
+    stale = [
+        ("Backlog rule not run on AWS", R / "e1" / "e1_aws_backlog_2026-12-14.csv"),
+        ("1 and 2 workers not deployed", R / "e1" / "e1_compose_w1_combined_2026-12-13.csv"),
+        ("AWS is +31%", R / "e1" / "e1_aws_backlog_2026-12-14.csv"),
+    ]
+    for phrase, path in stale:
+        if path.exists():
+            assert phrase not in REPORT, f"report still says {phrase!r} but {path.name} exists"
+            assert phrase not in SLIDES, f"slides still say {phrase!r} but {path.name} exists"
+
+
+def test_a_wide_job_is_30_calls_not_150_seconds():
+    """E2 runs N subagents of K = 3 searches, one call every 3 s: a 10-subagent job is 30 calls, 90 s of pacing.
+    The text once said 150 s and that such a job cannot finish without reuse; alone it finishes in about 102 s."""
+    for text in (REPORT, SLIDES):
+        flat = text.replace("**", "")
+        assert "150 s of calls" not in flat and "finishes only with reuse" not in flat

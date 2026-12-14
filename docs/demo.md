@@ -135,7 +135,13 @@ identical plan is what makes a merge likely; two users sending the same query at
 available to me". The same subagent file without the `tools` line called `start_research`. So the `tools` field
 limits a subagent to one tool of an MCP server, in the form `mcp__<server>__<tool>`, and the limit is not just the
 model holding back. The server name in the tool is the name given to `claude mcp add` (here `researchdesk`), so keep
-that name in Scene 2. Not tested: the same through the tunnel, or in the Desktop "Code" tab.
+that name in Scene 2.
+
+**Tested through the tunnel, 2026-12-14 00:23 (Claude Code, handle `satyaa`, the address of that night's stack):** `claude mcp add
+--transport http researchdesk <address>/mcp/u/satyaa` in an empty folder showed Connected; the three tools were listed;
+`start_research` then `get_research` finished `on_time` with completeness 1.0 (2 of 2 subagents); a subagent with
+`tools: mcp__researchdesk__search_papers` got provider paper ids from `search_papers` and said `start_research` "is not
+available to me". Not tested: the Claude Desktop custom connector (needs the app), and the Desktop "Code" tab.
 
 Whether the Claude Desktop "Code" tab reads `.claude/agents/` the same way the terminal does was not checked. If it
 does not, record this scene from the terminal.

@@ -61,6 +61,14 @@ The AWS run happened on 2026-12-13; its table is in `docs/report/e4-leases.md` (
 
 ## 3. Connector check (Satyaa, first, before the others connect)
 
+**Decision, 2026-12-14: the demo runs in Claude Code, not Claude Desktop.** On Satyaa's Northeastern account, "Add custom
+connector" in Claude is disabled ("Ask an organization owner to add this for your team"), checked on claude.ai the same
+night. Teammates on university seats would see the same. Everyone adds the server in Claude Code instead:
+`claude mcp add --transport http researchdesk <address>/mcp/u/<handle>` in an empty folder, then
+`claude --allowedTools "mcp__researchdesk__start_research" "mcp__researchdesk__get_research" "mcp__researchdesk__search_papers"`
+and `/mcp` to see the three tools. This was tested through the tunnel (see below). The Desktop steps that follow are kept
+for an account that is allowed to add custom connectors; they were not run.
+
 The docs I read on 2026-12-13 (Claude's custom connector pages and Claude Code's MCP page) say:
 
 - Claude connects to a custom connector **from Anthropic's cloud, not from the laptop**, so the address must be public

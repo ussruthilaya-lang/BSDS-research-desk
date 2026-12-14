@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Research Desk: final presentation</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #14213D; font-size: 19px; line-height: 1.35 }
+.s { width: 13.333in; height: 7.5in; padding: .55in .7in .45in; page-break-after: always; position: relative; overflow: hidden; background: #fff }
+.s:last-child { page-break-after: auto }
+.dark { background: #0B2545; color: #fff }
+h1 { font-family: Cambria, Georgia, serif; font-size: 36px; line-height: 1.15; color: #0B2545; margin-bottom: .18in }
+.dark h1 { color: #fff }
+h2 { font-size: 21px; color: #1F6F8B; margin: .12in 0 .06in; font-weight: 700 }
+.tag { position: absolute; top: .3in; right: .7in; font-size: 14px; letter-spacing: .08em; color: #7A8FA6; font-weight: 700 }
+.num { position: absolute; bottom: .22in; right: .7in; font-size: 12px; color: #7A8FA6 }
+ul { margin-left: .25in } li { margin: .05in 0 }
+.cols { display: flex; gap: .4in } .cols > div { flex: 1 }
+.box { border: 2px solid #1F6F8B; border-radius: 8px; padding: .1in .16in; background: #EEF2F7 }
+.big { font-size: 54px; font-weight: 700; color: #1F6F8B; line-height: 1 }
+.red { color: #C4452D } .green { color: #2E9C7F } .amber { color: #B87510 }
+table { border-collapse: collapse; width: 100%; font-size: 16.5px }
+th { background: #0B2545; color: #fff; text-align: left; padding: 5px 9px } td { padding: 5px 9px; border-bottom: 1px solid #cfd8e3 }
+td.hl { background: #FFF1D6; font-weight: 700 }
+.lim { font-size: 15.5px; color: #3b4a63; margin-top: .1in; border-left: 5px solid #F2A541; padding-left: .14in }
+.small { font-size: 15px; color: #3b4a63 }
+pre { font-family: Consolas, monospace; font-size: 14.5px; line-height: 1.3; background: #EEF2F7; border-radius: 8px; padding: .12in .16in }
+.foot { position: absolute; bottom: .2in; left: .7in; font-size: 12px; color: #7A8FA6 }
+</style></head><body>
+
+<!-- 1 TITLE -->
+<section class="s dark">
+  <div style="margin-top:1.5in">
+    <div style="font-size:20px;letter-spacing:.14em;color:#F2A541;font-weight:700">CS6650 BUILDING SCALABLE DISTRIBUTED SYSTEMS · FINAL PROJECT</div>
+    <h1 style="font-size:66px;margin-top:.2in;margin-bottom:.1in">Research Desk</h1>
+    <div style="font-size:30px;color:#cfe3f0">Many AI agents, one rate-limited search budget</div>
+    <div style="margin-top:.7in;font-size:21px;line-height:1.7">Sruthilaya Umasankari Soma Shanmuga Sundaram · Satyaa Sudarshan Guruswamy Sethuraman · Muskan Jain</div>
+    <div style="margin-top:.3in;font-size:17px;color:#9fb6cc">github.com/ussruthilaya-lang/BSDS-research-desk</div>
+  </div>
+</section>
+
+<!-- 2 IDEA AND WHY -->
+<section class="s"><div class="tag">THE IDEA</div>
+  <h1>Agents fan out. The search API does not.</h1>
+  <div class="cols">
+    <div>
+      <h2>The situation</h2>
+      <ul>
+        <li>A deep-research job is <b>one question split into N subagents</b>, each running k paper searches.</li>
+        <li>Every search goes through <b>one shared provider key</b>, modelled on arXiv: one call in flight, calls at least 3 s apart.</li>
+        <li>That is <b>20 calls a minute</b> for the whole system. Two small jobs a minute already use almost all of it.</li>
+      </ul>
+      <h2>What goes wrong without control</h2>
+      <ul>
+        <li>Bursts break the limit and the key gets blocked.</li>
+        <li>Jobs that are already too late still spend calls: <b>504 of 594 calls wasted</b> at 6 jobs a minute.</li>
+        <li>Agents repeat each other's searches. A crashed worker loses its whole task.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box" style="text-align:center;margin-bottom:.2in"><div class="big">20</div><div>provider calls a minute, for everyone</div></div>
+      <h2>Five fixes we build and measure</h2>
+      <table>
+        <tr><td><b>Shared cache</b></td><td>never pay twice for a result</td></tr>
+        <tr><td><b>Merging</b></td><td>identical in-flight searches share one call</td></tr>
+        <tr><td><b>Paced gateway + admission</b></td><td>one caller, and refuse jobs that cannot finish</td></tr>
+        <tr><td><b>Deadline-aware gather</b></td><td>return what you have on time</td></tr>
+        <tr><td><b>Task leases</b></td><td>resume a crashed subagent</td></tr>
+      </table>
+      <p class="small" style="margin-top:.12in">Goal: more <b>correct briefs on time per minute</b>, with provider violations at <b>0</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 SKETCH AND EVOLUTION -->
+<section class="s"><div class="tag">FIRST DESIGN AND HOW IT EVOLVED</div>
+  <h1>From a first sketch to the final design</h1>
+  <h2 style="margin:0">First sketch (v1, 11/19): share searches, nothing else</h2>
+  <svg viewBox="0 0 1100 250" width="86%" style="margin:.02in 0 .05in">
+    <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#1F6F8B"/></marker></defs>
+    <g font-family="Calibri" font-size="20" text-anchor="middle" fill="#14213D">
+      <rect x="10" y="80" width="150" height="80" rx="10" fill="#EEF2F7" stroke="#1F6F8B" stroke-width="2.5"/><text x="85" y="115">Students</text><text x="85" y="140" font-size="16">many at once</text>
+      <rect x="230" y="80" width="170" height="80" rx="10" fill="#EEF2F7" stroke="#1F6F8B" stroke-width="2.5"/><text x="315" y="115">Workers</text><text x="315" y="140" font-size="16">agent workflow</text>
+      <rect x="470" y="10" width="190" height="70" rx="10" fill="#FFF1D6" stroke="#F2A541" stroke-width="2.5"/><text x="565" y="40">Shared cache</text><text x="565" y="64" font-size="16">in Redis</text>
+      <rect x="470" y="160" width="190" height="70" rx="10" fill="#FFF1D6" stroke="#F2A541" stroke-width="2.5"/><text x="565" y="190">In-flight merge</text><text x="565" y="214" font-size="16">one call per key</text>
+      <rect x="730" y="80" width="150" height="80" rx="10" fill="#EEF2F7" stroke="#1F6F8B" stroke-width="2.5"/><text x="805" y="115">Gateway</text><text x="805" y="140" font-size="16">pacing</text>
+      <rect x="940" y="80" width="150" height="80" rx="10" fill="#0B2545"/><text x="1015" y="115" fill="#fff">Paper API</text><text x="1015" y="140" font-size="16" fill="#cfe3f0">3 s, 1 in flight</text>
+    </g>
+    <g stroke="#1F6F8B" stroke-width="2.5" fill="none" marker-end="url(#a)">
+      <line x1="160" y1="120" x2="228" y2="120"/><line x1="400" y1="105" x2="468" y2="55"/><line x1="400" y1="135" x2="468" y2="185"/>
+      <line x1="660" y1="55" x2="728" y2="105"/><line x1="660" y1="185" x2="728" y2="135"/><line x1="880" y1="120" x2="938" y2="120"/>
+    </g>
+  </svg>
+  <div class="cols">
+    <div style="flex:.8"><ul style="font-size:16.5px"><li>A support-style flow: a question becomes a few searches. The idea: <b>cache</b> and <b>merge</b> identical ones.</li>
+      <li><b>Missing:</b> real fan-out (so no deadline problem), control on how many jobs get in, and a story for a dead worker.</li></ul></div>
+    <div style="flex:1.3"><table style="font-size:15px">
+        <tr><td style="width:17%"><b>11/22</b></td><td><b>Deep research</b> replaces the support flow: one question, N subagents. Scripted agents; contract written first.</td></tr>
+        <tr><td><b>12/1</b></td><td>TA feedback: admission earlier, several subagents per job, lease timing at real speed. Plan v2 adds <b>admission, gather, leases</b>.</td></tr>
+        <tr><td><b>12/9</b></td><td><b>Admission rule changed</b> to count calls admitted jobs still owe (the first rule rejected <b>0 jobs in 72 runs</b>). Gateway paces by the provider's <b>reported start</b> (1 call in 20 started under 3 s).</td></tr>
+        <tr><td><b>12/10 to 13</b></td><td>Public MCP service with per-user quotas; runs on Compose, then <b>AWS</b>.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- 4 ARCHITECTURE AND METHOD -->
+<section class="s"><div class="tag">FINAL ARCHITECTURE AND METHOD</div>
+  <h1>One door to the provider, five controls on the way</h1>
+  <svg viewBox="0 0 1180 330" width="100%" style="margin-bottom:.04in">
+    <defs><marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#1F6F8B"/></marker></defs>
+    <g font-family="Calibri" font-size="19" text-anchor="middle" fill="#14213D">
+      <rect x="5" y="110" width="120" height="70" rx="9" fill="#EEF2F7" stroke="#1F6F8B" stroke-width="2.5"/><text x="65" y="140">Replay</text><text x="65" y="164" font-size="15">harness (A)</text>
+      <rect x="160" y="110" width="140" height="70" rx="9" fill="#FFF1D6" stroke="#F2A541" stroke-width="2.5"/><text x="230" y="138">Job API</text><text x="230" y="162" font-size="15">admit? (E1)</text>
+      <rect x="335" y="110" width="135" height="70" rx="9" fill="#EEF2F7" stroke="#1F6F8B" stroke-width="2.5"/><text x="402" y="138">Task queue</text><text x="402" y="162" font-size="15">waits for a worker</text>
+      <rect x="505" y="110" width="140" height="70" rx="9" fill="#FFF1D6" stroke="#F2A541" stroke-width="2.5"/><text x="575" y="138">Workers</text><text x="575" y="162" font-size="15">leases (E4)</text>
+      <rect x="680" y="110" width="140" height="70" rx="9" fill="#FFF1D6" stroke="#F2A541" stroke-width="2.5"/><text x="750" y="138">Cache + merge</text><text x="750" y="162" font-size="15">Redis (E2)</text>
+      <rect x="855" y="110" width="140" height="70" rx="9" fill="#EEF2F7" stroke="#1F6F8B" stroke-width="2.5"/><text x="925" y="138">Gateway</text><text x="925" y="162" font-size="15">3 s, 1 in flight</text>
+      <rect x="1030" y="110" width="140" height="70" rx="9" fill="#0B2545"/><text x="1100" y="138" fill="#fff">Provider</text><text x="1100" y="162" font-size="15" fill="#cfe3f0">arXiv-like</text>
+      <rect x="505" y="240" width="320" height="64" rx="9" fill="#FFF1D6" stroke="#F2A541" stroke-width="2.5"/><text x="665" y="268">Lead gather: wait_all or</text><text x="665" y="292">deadline_partial (E3) &#8594; brief</text>
+      <rect x="160" y="5" width="835" height="56" rx="9" fill="none" stroke="#7A8FA6" stroke-width="2" stroke-dasharray="7 5"/><text x="577" y="40" fill="#5B6C8F">Redis: queue, cache, claims, heartbeats  ·  events and metrics: control room, Grafana</text>
+    </g>
+    <g stroke="#1F6F8B" stroke-width="2.5" fill="none" marker-end="url(#b)">
+      <line x1="125" y1="145" x2="158" y2="145"/><line x1="300" y1="145" x2="333" y2="145"/><line x1="470" y1="145" x2="503" y2="145"/>
+      <line x1="645" y1="145" x2="678" y2="145"/><line x1="820" y1="145" x2="853" y2="145"/><line x1="995" y1="145" x2="1028" y2="145"/>
+      <line x1="575" y1="180" x2="620" y2="238"/>
+    </g>
+  </svg>
+  <div class="cols" style="gap:.25in;margin-top:.04in">
+    <div class="box" style="font-size:15.5px"><b>1. Simulator</b> (<code>prototype/</code>): a full sweep in seconds. 216 runs for E2, 72 for E1.</div>
+    <div class="box" style="font-size:15.5px"><b>2. Docker Compose:</b> the real services, at 0.1x or real time. Chosen points of each sweep.</div>
+    <div class="box" style="font-size:15.5px"><b>3. AWS:</b> t3.large app + t3.small provider. A few points per experiment, off a laptop.</div>
+  </div>
+  <ul class="small" style="font-size:16px;margin-top:.08in">
+    <li><b>Mode A (measured):</b> scripted jobs from a replay harness, seeds 0 to 2, medians of 3. <b>Mode B (demo only):</b> Claude agents over MCP.</li>
+    <li>Metric: <b>correct briefs on time per minute</b>. Only the gateway paces calls; the provider counts violations: <b class="green">0 in every run</b>.</li>
+  </ul>
+</section>
+
+<!-- 7 E1 -->
+<section class="s"><div class="tag">EXPERIMENTS 1 AND 5 · ADMISSION CONTROL</div>
+  <h1>Refuse jobs that cannot finish, and the collapse goes away</h1>
+  <div class="cols">
+    <div style="flex:1.05">
+      <h2>Tradeoff</h2><p>Rejecting a job costs one user a brief. Accepting it past the ceiling makes everyone late and still spends the calls.</p>
+      <h2>Tested</h2><p>No admission, a queue-depth rule, and a <b>backlog rule</b> (calls the admitted jobs still owe, times 3 s, against the deadline). 3 subagents x 3 searches, 120 s deadline, 3 seeds.</p>
+      <pre>job arrives
+   |
+[ ADMIT? ]  owed calls x 3 s
+   |        vs deadline left
+ no --> rejected at once, no call spent
+ yes --> workers --> gateway --> provider</pre>
+    </div>
+    <div style="flex:1.2">
+      <table>
+        <tr><th>Jobs / min</th><th>Briefs/min off</th><th>on</th><th>Wasted calls off to on</th></tr>
+        <tr><td>1.5</td><td>1.47</td><td>1.43</td><td>29 to 25</td></tr>
+        <tr><td>2.5</td><td>1.53</td><td>1.90</td><td>149 to 38</td></tr>
+        <tr><td>6</td><td>0.47</td><td class="hl">1.97</td><td class="hl">487 to 92</td></tr>
+      </table>
+      <p class="small" style="margin-top:.06in">Compose, 4 workers, medians of 3 seeds. The simulator is within 15% at all three points. 126 jobs rejected at the door at 6 a minute.</p>
+      <div class="box" style="margin-top:.1in;font-size:16px"><b>Finding:</b> the first rule rejected <b>0 jobs in 72 runs</b>: it sees only the gateway queue. <b>E5 shows why:</b> the queue that grows is the one in front of the workers (up to <b>46</b> tasks waiting at N=3, 1.5x load) while the gateway queue stays at 3 or less (bound 50, deepest in any run 20). So the rule must count owed calls.</div>
+    </div>
+  </div>
+  <div class="lim"><b>Limits:</b> E5 is simulator only (4 workers, no reuse). AWS is +31% at 6 jobs a minute (3 to 4 briefs of about 190, cause not measured). The backlog rule was not run at 1 or 2 workers on AWS. <b>Next:</b> 10 or more seeds, per-call timing on AWS.</div>
+</section>
+
+<!-- 8 E2 -->
+<section class="s"><div class="tag">EXPERIMENT 2 · CACHE AND MERGING</div>
+  <h1>Do not pay twice for the same search</h1>
+  <div class="cols">
+    <div style="flex:1.05">
+      <h2>Tradeoff</h2><p>Calls saved against <b>stale answers</b>: a longer cache lifetime saves more calls but serves old results.</p>
+      <h2>Tested</h2><p>No reuse, cache, cache + merge. 216 simulator runs (N = 1 to 10 subagents, 3 cluster sizes, hot or unique pool, 3 seeds), 27 Compose runs, 6 AWS runs.</p>
+      <pre>A --+
+    v
+ key --> [CACHE] hit --> answer
+ B       | miss
+ (same)  v
+ waits <-- [IN-FLIGHT claim]
+ (merge)   | winner only
+           v
+        gateway --> provider</pre>
+    </div>
+    <div style="flex:1.2">
+      <table>
+        <tr><th>Briefs/min, sim to deployed</th><th>none</th><th>cache</th><th>cache + merge</th></tr>
+        <tr><td>N=3, hot pool</td><td>0.77 to 0.53</td><td class="hl">3.27</td><td class="hl">3.27</td></tr>
+        <tr><td>N=3, unique pool</td><td>0.77 to 0.57</td><td>2.43 to 2.30</td><td class="hl">2.93 to 2.90</td></tr>
+        <tr><td>N=10, hot pool</td><td>0.33 to 0.30</td><td>1.03</td><td>1.03</td></tr>
+      </table>
+      <ul class="small" style="margin-top:.08in">
+        <li>With reuse, 3.27 briefs a minute instead of 0.53. A 10-subagent job finishes <b>only</b> with reuse.</li>
+        <li>On AWS merging finishes <b>86</b> jobs on time with 559 calls; the cache alone, 69 with 587.</li>
+        <li><b>Staleness:</b> lifetime 30 s to 600 s cuts calls 426 to 130, but stale hits rise from 0.02 to 0.59 when the corpus changes every 300 s.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lim"><b>Limits:</b> the two no-reuse points are 26% and 30% low, because the real call gap is <b>3.15 s</b> (3.015 s at real speed), which explains seeds 0 and 2; seed 1 is unexplained. Merging was worse in 4 of 72 runs, cause not found. The 60-query hot pool is synthetic. 7 of 9 points within 15%.</div>
+</section>
+
+<!-- 9 E3 -->
+<section class="s"><div class="tag">EXPERIMENT 3 · GATHER POLICY</div>
+  <h1>A partial brief on time, or a complete brief late?</h1>
+  <div class="cols">
+    <div style="flex:1.05">
+      <h2>Tradeoff</h2><p>Waiting for the slowest subagent gives a complete but late brief. Stopping at the deadline gives an on-time brief that is missing a subagent.</p>
+      <h2>Tested</h2><p><code>wait_all</code> against <code>deadline_partial</code> (stop 5 s before the deadline). Simulator, 4 subagents x 3 searches, provider slowdown 1x, 2x, 5x, moderate and heavy load, 3 seeds. The same jobs under both.</p>
+      <pre>subagents  A  B  C  D(slow)
+wait_all:         waits for D
+   brief LATE, 100% complete
+deadline_partial: stops at deadline-5s
+   brief ON TIME, A B C only</pre>
+    </div>
+    <div style="flex:1.2">
+      <table>
+        <tr><th>Heavy load</th><th>wait_all</th><th>deadline_partial</th><th>Completeness</th></tr>
+        <tr><td>1x slowdown</td><td>0.90</td><td class="hl">1.03</td><td>0.90</td></tr>
+        <tr><td>2x</td><td>0.87</td><td class="hl">1.00</td><td>0.93</td></tr>
+        <tr><td>5x</td><td>0.17</td><td class="hl">0.30</td><td>0.61</td></tr>
+      </table>
+      <p class="small" style="margin-top:.06in">On-time briefs per minute.</p>
+      <ul class="small"><li><code>deadline_partial</code> was at least as good in <b>18 of 18</b> paired runs and wrote <b>no late brief</b> (<code>wait_all</code> wrote 117).</li>
+        <li><b>The catch:</b> the gain is 0 to 10 briefs in 30 minutes, all of them incomplete. Complete on-time counts are equal in 15 of 18 pairs.</li></ul>
+    </div>
+  </div>
+  <div class="lim"><b>Limits:</b> we cannot say a partial brief is worth more than a late one (completeness counts subagents, not usefulness). Fixed 5 s margin and one job width. Simulator only. <b>Next:</b> rate brief quality with a rubric, tune the margin per job.</div>
+</section>
+
+<!-- 10 E4 -->
+<section class="s"><div class="tag">EXPERIMENT 4 · TASK LEASES</div>
+  <h1>A killed worker's subagent resumes from its last step</h1>
+  <div class="cols">
+    <div style="flex:1.05">
+      <h2>Tradeoff</h2><p>A short lease finds a dead worker sooner, but may take over a slow healthy one and repeat its work.</p>
+      <h2>Tested</h2><p>Leases off against 5, 10 and 20 s. One job, 3 subagents x 6 searches, 4 workers, <code>docker kill</code> after 2 steps. 3 seeds on Compose at 0.1x and real speed, plus one AWS run.</p>
+      <pre>worker 1: heartbeat every 3 s  [X killed]
+   key expires after the lease
+worker 2 sees it expired
+   reclaims the task
+   resumes at the last checkpoint
+   job ends on time</pre>
+    </div>
+    <div style="flex:1.2">
+      <table>
+        <tr><th>Leases</th><th>Recovered</th><th>Detection</th><th>Kill to done</th><th>False takeovers</th></tr>
+        <tr><td>off</td><td class="hl red">0 of 3</td><td>never</td><td>never</td><td>0</td></tr>
+        <tr><td>5 s</td><td class="hl">3 of 3</td><td>3.1 s</td><td>31.0 s</td><td>0</td></tr>
+        <tr><td>10 s</td><td class="hl">3 of 3</td><td>8.2 s</td><td>38.2 s</td><td>0</td></tr>
+        <tr><td>20 s</td><td class="hl">3 of 3</td><td>18.2 s</td><td>47.3 s</td><td>0</td></tr>
+      </table>
+      <ul class="small" style="margin-top:.08in"><li>9 of 9 recover, exactly 18 provider calls each. A dead worker is noticed in <b>under one lease</b>.</li>
+        <li>Recovery stays near 29 s (the work still to run), so a longer lease costs only <b>detection</b>.</li>
+        <li>Same result at a tenth of real time, and on AWS (detection 8.89 s, kill to done 38.48 s).</li></ul>
+    </div>
+  </div>
+  <div class="lim"><b>Limits:</b> the false-takeover threshold is unknown, because we never slowed a healthy worker. A crash between the provider reply and the checkpoint repeats one call. Gateway, provider and Redis are single points of failure. 3 seeds, one crash per run.</div>
+</section>
+
+<!-- 9 DEMO AND TEAM -->
+<section class="s"><div class="tag">DEMO AND TEAM</div>
+  <h1>A live demo, and how we built it</h1>
+  <div class="cols">
+    <div>
+      <h2 style="margin-top:0">Real Claude agents on the same system</h2>
+      <ul class="small" style="font-size:16px">
+        <li>A <b>thin MCP wrapper over the Job API</b>, public through a Cloudflare tunnel with per-user quotas. Not used for any measured number.</li>
+        <li><b>Scene 1:</b> three users paste the same request; one provider call serves them all (merged).</li>
+        <li><b>Scene 2:</b> four Claude Code subagents, one tool. <b>Scene 3:</b> one handle floods; <code>user_quota</code> drops hit only it. Violations stay <b class="green">0</b>.</li>
+      </ul>
+      <img src="../../demo/control-room-aws-mcp-2026-12-10.png" style="width:62%;border:1px solid #cfd8e3;border-radius:6px;margin-top:.06in">
+    </div>
+    <div>
+      <h2 style="margin-top:0">Who built what</h2>
+      <table style="font-size:14.5px">
+        <tr><td><b>Sruthilaya</b></td><td>Job model, subagent runner, cache, merge, gather. Leads E2, E3 (E2 also on AWS)</td></tr>
+        <tr><td><b>Satyaa</b></td><td>Contract, provider, gateway, admission, leases, MCP service, demo. Leads E4</td></tr>
+        <tr><td><b>Muskan</b></td><td>Job API, workers, Compose, harness, observability, control room, AWS. Leads E1</td></tr>
+      </table>
+      <h2>Process and problems</h2>
+      <ul class="small" style="font-size:15px">
+        <li>Contract first; one issue and branch per task; <b>every PR reviewed</b>; about 750 tests, CI on every PR.</li>
+        <li><b>Admission rule rejected nothing:</b> found in the simulator, fixed by counting owed calls.</li>
+        <li><b>Stale Docker images</b> made "admission on" equal "off": caught, rebuilt, rerun.</li>
+        <li>A fixed ~15 ms per-call overhead explains the simulator gap (3.15 s, 3.015 s at real speed).</li>
+        <li>Three people, three AWS lab accounts: each ran their own points.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10 CONCLUSION -->
+<section class="s"><div class="tag">CONCLUSION</div>
+  <h1>Spending calls well beat making more calls</h1>
+  <div class="cols">
+    <div style="flex:1.15">
+      <h2 style="margin-top:0">What we showed</h2>
+      <table style="font-size:16px">
+        <tr><td><b>Gateway</b></td><td>One paced caller kept the provider limit exact: violations <b class="green">0</b> in every run.</td></tr>
+        <tr><td><b>E1 admission</b></td><td>Counting owed calls turned a collapse (0.47) into <b>1.97</b> briefs a minute; wasted calls 487 to 92.</td></tr>
+        <tr><td><b>E2 reuse</b></td><td>Cache and merging: <b>3.27</b> briefs a minute instead of 0.53 when searches repeat. A 10-subagent job finishes only with reuse.</td></tr>
+        <tr><td><b>E3 gather</b></td><td>A deadline-aware gather wrote <b>no late briefs</b> and was at least as good in 18 of 18 paired runs.</td></tr>
+        <tr><td><b>E4 leases</b></td><td><b>9 of 9</b> killed workers recovered, against 0 of 3 without leases.</td></tr>
+        <tr><td><b>Simulator</b></td><td>Matched the deployed system within 15% at most points, and each gap has a cause or is marked unmeasured.</td></tr>
+      </table>
+    </div>
+    <div style="flex:.85">
+      <h2 style="margin-top:0">Where it stops</h2>
+      <ul class="small" style="font-size:16px">
+        <li>The provider is an arXiv simulator and agents are scripted, so runs repeat exactly.</li>
+        <li>Gains depend on how much searches overlap; most points have 3 seeds.</li>
+        <li>E3 and E5 are simulator only. A partial brief's worth is not rated.</li>
+      </ul>
+      <h2>Next</h2>
+      <ul class="small" style="font-size:16px">
+        <li>More seeds; find the shortest <b>safe</b> lease with slow workers.</li>
+        <li>Replay real query logs; rate partial-brief quality.</li>
+        <li>Gateway failover, replicated Redis, OAuth.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box" style="margin-top:.2in"><b>Takeaway.</b> When many agents share one limited resource, <b>what you spend calls on matters more than how many you make.</b> Reject what cannot finish, never pay twice, return what you have by the deadline, and resume what dies.</div>
+  <div class="small" style="text-align:center;margin-top:.2in;font-size:17px"><b>Questions?</b> · github.com/ussruthilaya-lang/BSDS-research-desk · report in <code>docs/final-report/</code></div>
+</section>
+
+</body></html>

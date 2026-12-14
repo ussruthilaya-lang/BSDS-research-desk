@@ -136,3 +136,15 @@ def test_a_wide_job_is_30_calls_not_150_seconds():
     for text in (REPORT, SLIDES):
         flat = text.replace("**", "")
         assert "150 s of calls" not in flat and "finishes only with reuse" not in flat
+
+
+def test_every_experiment_covers_tradeoff_analysis_limits_and_fig2():
+    """Every experiment (E1-E5) states its tradeoff and analysis limits, and Figure 2 exists for E2 staleness + E5."""
+    assert (ROOT / "docs" / "final-report" / "fig_e2_e5.png").exists()
+    assert "fig_e2_e5.png" in REPORT
+    sections = REPORT.split("\n## E")[1:]
+    assert len(sections) == 5
+    for idx, sec in enumerate(sections, 1):
+        body = sec.split("\n## Conclusion", 1)[0]
+        assert "**Tradeoff:**" in body, f"E{idx} missing explicit Tradeoff"
+        assert "**Analysis & limits:**" in body, f"E{idx} missing explicit Analysis & limits"

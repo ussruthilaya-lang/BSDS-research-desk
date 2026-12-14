@@ -6,7 +6,6 @@ import csv
 from pathlib import Path
 
 import queue_bottleneck as bottleneck
-import sweep
 
 CSV = Path(__file__).resolve().parents[1] / "results" / "prototype" / "bottleneck_2026-12-13.csv"
 

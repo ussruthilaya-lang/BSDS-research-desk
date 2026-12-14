@@ -104,8 +104,8 @@ tolerance is 15% (proposed by the team).
   seeds 0 and 2 towards the deployed 15 and 16 but not all the way, and leaves more complete briefs (10, 19 and 9
   against 7, 23 and 12). So a slightly longer gap is consistent with part of the shortfall. We then measured the
   gap on AWS (next section): **it is 3.15 s, 5% longer than the contract's 3 s, and the simulator at that gap
-  reproduces the deployed call counts. We call this the likely cause of most of the shortfall; seed 1 does not
-  match.** At real speed the same overhead would be a tenth as large; we did not run E2 at real speed.
+  reproduces the deployed call counts. We call this the likely cause of the shortfall at seeds 0 and 2; seed 1 is
+  not explained.** At real speed the same overhead is a tenth as large, and one point confirmed it (the AWS section).
 
 **On AWS.** The same three modes ran at two of the points, `base` and `merge`, on the two-instance stack of
 `deploy/up.sh` (a `t3.small` for the provider, a `t3.large` for the redis, gateway, API and 16 workers; us-east-1),
@@ -137,8 +137,14 @@ it is not the 3-seed median of the table above).
   with a 3.15 s gap gives 16, 32 and 14 briefs on time for seeds 0 to 2 (3.0 s: 23, 36, 21; Compose: 15, 36, 16) and
   598, 592 and 579 provider calls (Compose: 599, 595, 584). So a gap of 3.15 s reproduces the calls within 1% and
   seeds 0 and 2; **seed 1 still differs (32 against 36), and with 3 seeds of 14 to 36 briefs we cannot say the gap
-  explains all of the shortfall.** We expect the effect to shrink at real speed, where 16 ms is 0.5% of the gap, but
-  we did not measure it.
+  explains all of the shortfall.**
+- **At real speed the gap is 3.015 s and the shortfall is gone.** One more AWS run, `base / none` with seed 0 at
+  `RD_TIME_SCALE=1.0` (`results/deployed/e2_aws_realspeed_2026-12-13.csv`, 0 violations), had a median gap of 3.015 s
+  (10th to 90th percentile 3.014 to 3.017 s), made 622 provider calls and finished 22 briefs on time (0.73 a minute).
+  The simulator at 3 s has 626 calls and 23 briefs. The overhead is about 15 real ms per call at both clock speeds, so
+  it is a fixed real-time cost: our ten-times-faster clock stretches it to 0.15 s (5%), and at real speed it is 0.015 s
+  (0.5%). This is one point and one seed, and we did not split the 15 ms between the gateway's 5 ms margin, wake-up
+  time and the reply.
 
 **Staleness.** The frozen sweep above has a fixed corpus, so it cannot show the price of the cache. We ran a small
 separate sweep (`prototype/exp2_staleness.py`, the frozen sweep is unchanged): jobs of 3 subagents, the hot pool, cache
@@ -169,6 +175,7 @@ the staleness cost of reuse is measured only in the small simulator sweep above:
 runs have a fixed corpus, and what a stale answer costs a reader is not measured. The 216-run sweep comes from the simulator, with scripted agents and a
 synthetic corpus, at one overload level (1.5 times the limit) and with 16 worker slots. The 27 deployed runs
 cover three settings, on one laptop with Docker networking only; the 6 AWS runs cover two of them with one seed, at
-`RD_TIME_SCALE=0.1`, and none ran at real speed. The hot pool has 60 queries; real traffic may
+`RD_TIME_SCALE=0.1`, plus one point at real speed (`base / none`, seed 0). The hot pool has 60 queries; real traffic may
 repeat less, so the results show when reuse pays, not how often. Three seeds show the direction well but not
-the size of small differences, such as the four runs where merging was worse.
+the size of small differences, such as the four runs where merging was worse. No run came near the gateway's queue limit (the deepest queue was 20 of 50), so the
+handling of a full queue (`queue_full`) is not exercised by any result here.

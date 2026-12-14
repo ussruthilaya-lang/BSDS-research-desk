@@ -27,7 +27,7 @@ from gateway import Gateway
 from reuse import ReuseLayer
 from sim import Backend, Paper, Sim, make_corpus, query_key, search
 from workload import (
-    Job, JobList, Question, make_jobs, make_workload, repeat_fraction_across, repeat_fraction_within,
+    JobList, Question, make_jobs, make_workload, repeat_fraction_across, repeat_fraction_within,
 )
 
 # Mirror the contract's RD_PLAN_MS, RD_SYNTH_MS and RD_GATHER_MARGIN_MS (tests/test_prototype_fanout.py

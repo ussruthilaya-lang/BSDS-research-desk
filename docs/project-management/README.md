@@ -27,7 +27,7 @@ subagents, and check lease timing at real speed; plan v2 (`docs/PLAN.md`) took a
 | Satyaa | Contract, provider simulator, gateway, admission, leases, MCP server, demo | E4 |
 | Muskan | Job API, workers, Compose, replay harness, observability, live control room, AWS | E1, simulator-against-deployed check |
 
-Task lists with task IDs (S, T, M) are in [`docs/handoff/`](../handoff/). Contract reviews, merge reviews and the
+Task lists with task IDs (S, T, M) are in [`docs/handoff/`](../handoff/). Contract reviews and the
 final report sections were shared across all three.
 
 What the repository records (GitHub, 93 merged pull requests, 2026-12-14):
@@ -90,7 +90,7 @@ simulator work, and several results needed a second run (see below).
   56 minutes). The lab page may lag, so these are balances read, not exact costs. Satyaa's E4 stack ran 9 minutes and his lab
   showed $29.8 of $50 used before and after. The cost estimate of about $0.10 an hour for the two instances is from public
   prices and was not checked against a bill.
-- **Review time.** The main cost we expected in HW9. It showed up as late-night merge sessions rather than as a delay in any one task.
+- **Review time.** The main cost we expected in HW9. We did not measure it.
 - **Subscription and token spending.** Not measured. HW9 said we would log it; we did not, and this page does not guess.
 - **CI.** The GitHub Actions suite (about 750 tests) runs on every PR.
 

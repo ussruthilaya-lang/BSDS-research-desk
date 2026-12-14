@@ -27,6 +27,7 @@ from researchdesk.metrics import events
 SERVICE = "gateway"
 LATENCY_WINDOW = 100  # the p95 estimate looks at the last 100 provider latencies
 SIM_MINUTE_MS = 60_000  # the per-user quota counts calls in a rolling simulated minute
+GONE_POLL_REAL_S = 0.05  # how often a waiting search checks whether its caller has disconnected (real seconds)
 
 
 @dataclass
@@ -48,6 +49,7 @@ class _Pending:
     failures: int = 0  # provider attempts that failed so far
     unsent: bool = False  # waiting for its next provider call (queued, or in a retry backoff)
     released: bool = False  # its first provider call is no longer owed (it was sent, or it was dropped)
+    released_by_gone: bool = False  # already dropped as client_gone (so it is counted once)
 
 
 @dataclass
@@ -124,8 +126,14 @@ class Gateway:
 
     # --------------------------------------------------------- dispatch ---
 
-    async def dispatch(self, req: c.DispatchRequest) -> c.DispatchResult:
-        """Queue one search and hold until its result or a drop."""
+    async def dispatch(self, req: c.DispatchRequest,
+                       is_gone: Callable[[], Awaitable[bool]] | None = None) -> c.DispatchResult:
+        """Queue one search and hold until its result or a drop.
+
+        `is_gone` (the HTTP layer passes the request's `is_disconnected`) is polled while the search waits. A caller that
+        disconnects before its provider call is dropped as `client_gone` (contract section 5): no provider call is made,
+        and the drop is counted and logged. A call already in flight finishes; its result is discarded.
+        """
         self.last_run_id = req.run_id
         now = self._mono_ms()
         pending = _Pending(req, asyncio.get_running_loop().create_future(), now, now + self._real(req.deadline_ms))
@@ -139,7 +147,23 @@ class Gateway:
         self._enqueue(pending)
         self._emit(c.EventName.GATEWAY_QUEUED.value, req, depth=len(self.queue))
         self._wake.set()
-        return await pending.future  # a caller that gives up cancels the future; the loop skips it
+        try:
+            if is_gone is not None:
+                while not pending.future.done():
+                    await asyncio.wait({pending.future}, timeout=GONE_POLL_REAL_S)
+                    if not pending.future.done() and await is_gone():
+                        self._client_gone(pending)
+            return await pending.future
+        except asyncio.CancelledError:  # the caller's task was cancelled: it is gone too
+            self._client_gone(pending)
+            raise
+
+    def _client_gone(self, p: _Pending) -> None:
+        """The caller left. If the search is still waiting for its provider call, drop it as `client_gone`: the
+        dispatcher skips it, so it costs no call. If the call is already in flight, let it finish."""
+        if p.unsent and not p.released_by_gone:
+            p.released_by_gone = True
+            self._drop(p, c.DropReason.CLIENT_GONE)
 
     # ------------------------------------------------- per-user quotas ---
 

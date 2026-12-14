@@ -10,7 +10,7 @@ import os
 import time
 
 import httpx
-from fastapi import Body, FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, PlainTextResponse
 
@@ -66,7 +66,7 @@ def create_app(settings: c.Settings, send=None) -> FastAPI:
         return {"status": "ok", "service": SERVICE, "contract_version": c.CONTRACT_VERSION}
 
     @app.post("/dispatch")
-    async def post_dispatch(payload: dict = Body(...)):
+    async def post_dispatch(request: Request, payload: dict = Body(...)):
         try:
             req = c.DispatchRequest.from_dict(payload)
         except ValueError as err:
@@ -75,7 +75,7 @@ def create_app(settings: c.Settings, send=None) -> FastAPI:
             _bad(f"unknown client {req.client!r}")
         if not c.valid_user(req.user):
             _bad("user must match [a-z0-9-]{1,32}")
-        res = await holder["gateway"].dispatch(req)
+        res = await holder["gateway"].dispatch(req, is_gone=request.is_disconnected)  # a crashed caller: client_gone
         if res.status == "ok":
             code = 200
         else:

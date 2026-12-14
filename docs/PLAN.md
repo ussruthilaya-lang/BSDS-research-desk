@@ -26,9 +26,9 @@ leases that resume a crashed subagent from its last step.
 | State | What |
 |---|---|
 | Merged and measured | Contract v1.2 and the section 5 wording change (admission counts the calls the admitted jobs still owe); the simulator with jobs, fan-out, gather, cache, merge and admission; the provider (T4), gateway (T5, T6), Job API, workers, runner (S7), lead (S8), leases (T7), versioned corpus (T1), the public MCP service (T12), the live control room, Grafana dashboard and the replay harness |
-| Experiments done | E1 on the simulator, Compose (4 workers) and AWS (queue-depth rule); E1 backlog rule on Compose; E2 on the simulator and on Compose (27 runs, 7 of 9 points within 15%); E3 on the simulator; E4 on Compose at scale 0.1 and 1.0 |
+| Experiments done | E1 on the simulator, Compose (4 workers) and AWS (queue-depth rule); E1 backlog rule on Compose (4 workers, and 1 and 2 workers at rates 2.5 and 6); E2 on the simulator and on Compose (27 runs, 7 of 9 points within 15%); E3 on the simulator; E4 on Compose at scale 0.1 and 1.0, and on AWS (one seed per arm, real speed, 2026-12-13) |
 | Report material on `main` | E2 and E3 report sections, poster panels and blog section (S10); architecture, observability, E1 and simulator-against-deployed draft (M11, `docs/report/architecture-observability-e1.md`) |
-| Not done, to state as limitations if it stays so | E1 on AWS with the backlog rule and with 1 or 2 workers; E2 and E4 on AWS; staleness on the deployed system (it is in a small simulator sweep only, `results/prototype/exp2_staleness_2026-12-13.csv`); the causes of the merge-below-cache runs and of the E2 N=3 no-reuse gap (leads tested, not proven); a real Claude Desktop connector test; the demo video and slides (not in the repository) |
+| Not done, to state as limitations if it stays so | E1 on AWS with the backlog rule; E2 on AWS; staleness on the deployed system (it is in a small simulator sweep only, `results/prototype/exp2_staleness_2026-12-13.csv`); the causes of the merge-below-cache runs and of the E2 N=3 no-reuse gap (leads tested, not proven); a real Claude Desktop connector test; the demo video (the slides are in `docs/slides/`) |
 
 The simulator results already say a lot: without reuse throughput collapses past the ceiling (E1 baseline and E2);
 reuse lifts it when searches overlap, and merging adds most where subagents of one job repeat each other (E2); stopping
@@ -80,7 +80,7 @@ complete briefs finished on time per minute.
 | E1 | Where does throughput stop rising, and does admission control stop the collapse after it? | simulator, Compose, a few AWS points | Muskan (simulator half: S11) | Baseline without admission frozen. Simulator sweep with admission by Thu 12/3 (S11); deployed points by Sun 12/6 (M9) |
 | E2 | How much do the cache and merging save, and when? | simulator, Compose, a few AWS points | Sruthilaya | Simulator sweep done (216 runs). Deployed points planned (S9). Staleness not measured until T1 |
 | E3 | Is a partial answer on time better than a complete answer late? | simulator only | Sruthilaya | Done (36 runs) |
-| E4 | Does a crashed worker cost the job? Leases off or on, three lease lengths | Compose, a few AWS points | Satyaa (T8) | Not started; needs T7. One point at scale 1.0 (see section 3) |
+| E4 | Does a crashed worker cost the job? Leases off or on, three lease lengths | Compose, a few AWS points | Satyaa (T8) | Done on Compose at scales 0.1 and 1.0 (3 seeds); AWS one seed per arm at real speed (`results/e4/e4_aws_2026-12-13.csv`) |
 | E5, E6 | Fairness across jobs; gateway failover | future work, not promised | none | none |
 
 **Workloads.** Base case: a moderate arrival rate below the ceiling, N = 3 and k = 3, mostly unique topics, a

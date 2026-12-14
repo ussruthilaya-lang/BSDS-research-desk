@@ -276,7 +276,7 @@ worker 2 sees it expired
       </table>
       <h2>Process and problems</h2>
       <ul class="small" style="font-size:15px">
-        <li>Contract first; one issue and branch per task; <b>every PR reviewed</b>; about 750 tests, CI on every PR.</li>
+        <li>Contract first; one issue and branch per task; about 750 tests, CI on every PR.</li>
         <li><b>Admission rule rejected nothing:</b> found in the simulator, fixed by counting owed calls.</li>
         <li><b>Stale Docker images</b> made "admission on" equal "off": caught, rebuilt, rerun.</li>
         <li>A fixed ~15 ms per-call overhead explains the simulator gap (3.15 s, 3.015 s at real speed).</li>

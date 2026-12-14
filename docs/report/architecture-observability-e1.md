@@ -124,6 +124,7 @@ only the window, so a point can differ by a few percent from counting alone.
 | E1, backlog rule | Compose, 4 workers | 3 of 3 (briefs within 5%) | wasted calls 51% and 61% below the simulator at 2.5 and 6 jobs a minute |
 | E1, backlog rule | Compose, 1 and 2 workers, rates 2.5 and 6 | 7 of 8 (largest +10%) | 2 workers, 6 jobs a minute, no admission: +18% (13 briefs against 11); wasted calls 19% to 56% below the simulator at 6 of 8 points |
 | E1, queue-depth rule | AWS, 4 workers | 2 of 3 (+12%, +11%) | **6 jobs a minute: +31%** |
+| E1, backlog rule | AWS, 4 workers, rates 2.5 and 6 | 1 of 2 (+12%) | **6 jobs a minute: +16%** (rejected jobs match the simulator) |
 | E2 | Compose, 3 points x 3 reuse modes | 7 of 9 | the two N=3 no-reuse points, 26% and 30% below |
 
 **The +31% point on AWS is a three-to-four-brief difference.** Correct on-time briefs per seed at 6 jobs a minute:
@@ -131,8 +132,26 @@ AWS 17, 16 and 19; simulator 13, 13 and 19; Compose 13, 13 and 17 (`results/e1/e
 `results/prototype/exp1_admission_2026-12-09.csv`). Seed 2 matches the simulator exactly. Seeds 0 and 1 have 3 and 4
 more briefs out of about 190 jobs. At a median of 13 briefs, 15% is two briefs, so the tolerance is tighter than three
 seeds can resolve at this point. The cause of those 3 to 4 briefs is **not measured**; one run (seed 2) was redone under
-a new run id after the API dropped a connection while 180 jobs were posted at once. **PENDING:** the AWS rerun with the
-backlog rule (the AWS runs used the queue-depth rule); replace this paragraph with its table.
+a new run id after the API dropped a connection while 180 jobs were posted at once.
+
+**E1 on AWS with the backlog rule (4 workers, scale 0.1, 3 seeds, 6 runs, violations 0, wrong briefs 0).** Rerun on 2026-12-14
+on a fresh stack built from `main` (commit `bd20998`, admission on by default, the backlog ledger present in the gateway), from
+the same laptop and Learner Lab as the first AWS run (`results/e1/e1_aws_backlog_2026-12-14.csv`, table
+`results/e1/e1_sim_vs_aws_backlog_2026-12-14.md`):
+
+| Jobs a minute | Correct briefs per seed | Briefs a minute (AWS / simulator) | Rejected per seed (AWS / simulator) | Expired per seed (AWS / simulator) |
+|---|---|---|---|---|
+| 6 | 72, 74, 72 | 2.40 / 2.07 (**+16%**) | 123, 136, 93 / 125, 138, 95 | 2, 1, 0 / 6, 7, 4 |
+| 2.5 | 63, 68, 60 | 2.10 / 1.87 (+12%) | 23, 16, 16 / 25, 18, 16 | 0, 0, 1 / 2, 1, 1 |
+
+The rule works on AWS: at 6 jobs a minute it gives 2.40 briefs a minute where the queue-depth AWS run gave 0.57 and the
+simulator without admission gives 0.43. The rejected jobs match the simulator closely. Briefs a minute are above the
+simulator at both rates (+12% and +16%): about 10 more correct briefs per seed at 6 jobs a minute, with 5 fewer expired jobs
+than the simulator, the same direction as the earlier +31% AWS point. The +16% is one point over the 15% tolerance and its
+cause is **not measured**. One run (rate 6, seed 2) was redone under a new run id (`-retry`) after the same dropped
+connection as before; its first attempt wrote no row. **Wasted calls are not reported for AWS:** two of the rate-2.5 runs
+show negative values (-5 and -2), because the runs were back to back on one stack and calls from one run's tail are
+counted in the next.
 
 ## 5. Limitations
 

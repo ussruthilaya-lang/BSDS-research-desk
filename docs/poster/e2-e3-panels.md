@@ -21,9 +21,10 @@ and a test keeps them equal.
 - On the real services (27 runs, Docker Compose), 7 of 9 points match the simulator within 15%; the cache lifts
   the hot pool from 0.53 to 3.27 briefs a minute. The two no-reuse points at N = 3 are 26% to 30% below it. On AWS
   (6 runs, one seed) the results match Compose, and the measured gap between provider calls is 3.15 s, not 3.0 s;
-  a simulator at 3.15 s reproduces the calls and two of three seeds, so we call it the likely cause.
+  a simulator at 3.15 s reproduces the calls and two of three seeds, and at real speed the gap is 3.015 s and the
+  result lands on the simulator (22 against 23 briefs).
 
-**Limit.** The sweep is simulator only; the deployed runs are three settings on one laptop plus 6 runs on AWS (one seed, not real speed). Staleness is measured only in that small simulator sweep.
+**Limit.** The sweep is simulator only; the deployed runs are three settings on one laptop plus 6 runs on AWS (one seed; one point at real speed). Staleness is measured only in that small simulator sweep.
 
 ## Panel: Experiment 3, partial answers
 

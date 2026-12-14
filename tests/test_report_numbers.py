@@ -306,3 +306,13 @@ def test_e2_aws_runs_broke_no_rule_and_the_pacing_gap_is_in_the_text():
     assert min(float(r["gap_min_s"]) for r in AWS_GAPS) >= 3.0  # the contract's gap is never broken
     text = prose(REPORT / "e2-reuse.md")
     assert "3.15 to 3.16 s" in text and "6 runs" in text and "seed 1 still differs" in text
+
+
+def test_e2_real_speed_point_matches_its_csvs_and_the_text():
+    run = sweep.read_rows(ROOT / "results" / "deployed" / "e2_aws_realspeed_2026-12-13.csv")
+    gap = sweep.read_rows(ROOT / "results" / "deployed" / "e2_aws_realspeed_2026-12-13_gaps.csv")
+    assert len(run) == 1 and float(run[0]["violations"]) == 0
+    assert (int(float(run[0]["upstream_calls"])), int(float(run[0]["on_time_correct"]))) == (622, 22)
+    assert float(gap[0]["gap_median_s"]) == 3.015 and (float(gap[0]["gap_p10_s"]), float(gap[0]["gap_p90_s"])) == (3.014, 3.017)
+    text = prose(REPORT / "e2-reuse.md")
+    assert "3.015 s" in text and "622 provider calls" in text and "22 briefs on time" in text

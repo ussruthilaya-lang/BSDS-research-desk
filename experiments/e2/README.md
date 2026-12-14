@@ -3,10 +3,12 @@
 Runs a few Experiment 2 points on the real services and compares them with the simulator. The simulator
 sweeps 72 settings in two minutes; a deployed point takes real minutes, so three are chosen.
 
-**Status: run on Compose on 2026-12-12** (27 runs: 3 points x 3 reuse modes x 3 seeds, 16 worker containers, `RD_TIME_SCALE=0.1`,
+**Status.** Compose, 2026-12-12: 27 runs (3 points x 3 reuse modes x 3 seeds, 16 worker containers, `RD_TIME_SCALE=0.1`,
 0 provider violations). Results: `results/deployed/e2_compose_2026-12-12.csv`; comparison with the simulator:
 `results/deployed/e2_compare_2026-12-12.md`. 7 of the 9 points are within 15%; the two `none` points with N=3 are
-26% to 30% below the simulator, and their cause is not measured yet. Not run on AWS.
+26% to 30% below the simulator. AWS, 2026-12-13: 6 runs (`base` and `merge` x 3 modes, seed 0,
+`results/deployed/e2_aws_2026-12-13.csv`), and one real-speed point (`e2_aws_realspeed_2026-12-13.csv`). The realized pacing gap is 3.15 s, not 3 s,
+at scale 0.1 and 3.015 s at real speed, which explains the shortfall (`docs/report/e2-reuse.md`).
 
 ## The points
 
@@ -54,10 +56,15 @@ RDS; the provider simulator on its own instance so the gateway-to-provider call 
 
 - Check the credit balance in the lab console before and after each session and log it in
   `docs/project-management/LOG.md`. Stop the instances at the end of every session.
-- Start the stack with the same two `-f` files, setting `RD_REUSE_MODE` in the shell, then run the harness from
-  a host that can reach the api, provider and Redis (`--api`, `--provider`, `--redis`).
-- Run only the points that are worth the credits (`--points base merge`), and let the resume rule carry the work
-  across sessions. Write to a separate file (`--out results/deployed/e2_aws_<date>.csv`).
+- Bring the stack up with `RD_WORKERS=16 deploy/up.sh`, then `python -m experiments.e2.make_workloads`.
+- `python -m experiments.e2.aws --dry-run --modes none cache cache_merge --points base merge --seeds 0` prints the ssh and
+  replay commands; without `--dry-run` it runs them. Each run restarts both instances' services (`down -v`) so no cache
+  carries over, and a run already in the output CSV is skipped, so a lab session can be resumed.
+- It writes `<out>` and, next to it, `<out>_gaps.csv`: the realized pacing gap of each run, from `gateway.sent` events
+  (`experiments/e2/gaps.py`). Only runs that keep the provider busy give a meaningful gap.
+- On Windows: set `RD_KEY_FILE` to a `D:/...` path (not `/d/...`), restrict the key's permissions with `icacls`, and
+  set `MSYS_NO_PATHCONV=1` in Git Bash before `deploy/up.sh`.
+- `--scale 1.0` runs at real speed (about 35 minutes for one point).
 
 ## Comparing
 

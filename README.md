@@ -41,6 +41,10 @@ Experiments run on three levels: the simulator (`prototype/`, wide sweeps in sec
 
 ## Architecture
 
+The whole distributed system on one A3 sheet, drawn from `main` (`ebae5fd`, 2026-12-14). Click the image to open it full size, or see [`docs/architecture.md`](docs/architecture.md) for the colour key and limits.
+
+[![Research Desk A3 architecture poster](docs/architecture/research-desk-architecture.jpg)](docs/architecture/research-desk-architecture.jpg)
+
 ```
 jobs --> JOB API --> lead.plan --> TASK QUEUE --> WORKERS --> CACHE / MERGE --> GATEWAY --> PROVIDER
          admit? (E1)               waits for a    leases (E4)  (E2)             3 s pacing   20 calls a minute

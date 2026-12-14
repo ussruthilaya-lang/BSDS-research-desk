@@ -286,14 +286,15 @@ def test_a_budget_of_zero_makes_no_retry():
 
 
 def test_no_time_left_to_retry_drops_with_provider_error():
-    p = FakeProvider(fail=True)
+    # A 10 s provider (100 ms real at SCALE) with a 19 s deadline: 9 s (90 ms real) of slack before the first try, so a
+    # slow CI runner does not drop the search first; after the 10 s try only 9 s are left, under the p95 of 10 s, so no retry.
+    p = FakeProvider(latency_sim_ms=10_000, fail=True)
 
     async def go(gw, p):
-        # 900 ms of slack before the first try (9 real ms at SCALE 0.01, so a slow CI runner does not drop it
-        # first); after the 1000 ms try only 900 ms are left, under the p95 of 1000, so no retry
-        return await gw.dispatch(req(deadline_ms=1900))
+        return await gw.dispatch(req(deadline_ms=19_000))
 
-    res = run(go, provider=p)
+    settings = c.Settings(time_scale=SCALE, run_id="t", provider_latency_ms=10_000)
+    res = run(go, settings=settings, provider=p)
     assert (res.status, res.reason) == ("dropped", "provider_error") and len(p.starts) == 1
 
 

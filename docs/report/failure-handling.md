@@ -17,6 +17,7 @@ and **designed** with no test of the failure itself.
 | Too many jobs arrive for the provider | Admission control rejects a job at the door when the calls still owed plus its own do not fit before its deadline. | **Measured**: Experiment 1, on Compose and in the simulator (see the gateway section) |
 | One subagent is slow or fails | The lead stops waiting at the deadline minus a margin and writes the brief from the subagents that are done (`deadline_partial`). | **Measured in the simulator only**: Experiment 3. Not run on a deployed system with an injected slowdown |
 | Two workers ask the same question | One claims it with a short lease and the others wait for its result. If the claimant is dropped, a waiter whose deadline is still ahead claims again. | **Measured**: Experiment 2 (deployed on Compose) for the effect on calls; the claimant's death itself is **tested** only |
+| A caller disconnects while its search waits at the gateway (a crashed worker) | The gateway checks every 50 ms whether the HTTP caller is still there. If it has gone before its provider call, the search is dropped as `client_gone`: no provider call, and the drop is counted and logged. A call already in flight finishes and its result is discarded. | **Tested**: three unit tests in `tests/test_gateway.py`, and a live check with a real uvicorn gateway where a caller hung up while queued (dropped as `client_gone`, no provider call). Added on 2026-12-14, after every measured run, so no experiment used it. In E4 the killed worker's step was not queued at the kill (each run made exactly 18 calls), so E4's numbers would not change |
 | The corpus changes while a result is cached | A cache hit older than the provider's current corpus version is served but counted as stale. | **Designed and counted**. The simulator does not model it, so staleness is **not measured** (see below) |
 
 **What is not handled.** These failures stop the system, and we did not test them:
@@ -26,10 +27,6 @@ and **designed** with no test of the failure itself.
 - *Redis dies.* The task stream, the checkpoints, the cache and the heartbeats all live in one Redis. We did not
   add replication.
 - *The provider is down for a long time.* Searches fail after their retries and jobs expire. We did not test it.
-- *A caller disconnects while its request waits in the gateway queue.* The contract (v1.2) says the gateway drops
-  such a request with `client_gone` and makes no provider call. We searched the gateway code and found no
-  implementation of it, so a request from a crashed worker is still sent to the provider. It costs one wasted call
-  at most for each such request.
 - *A takeover that comes too late.* `lease.py` and `worker.py` never mention the task's deadline, so a takeover
   does not check it. We did not check whether the runner stops a step whose deadline has passed, so the new worker
   may do work that nobody will use.

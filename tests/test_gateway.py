@@ -227,6 +227,81 @@ def test_a_caller_that_gives_up_while_queued_costs_no_provider_call():
     assert len(p.starts) == 1
 
 
+def test_a_caller_that_disconnects_while_queued_is_dropped_as_client_gone_with_no_provider_call(r):
+    """Contract section 5, client_gone: a queued request whose caller left costs no provider call, and the drop is
+    counted and logged."""
+    hold = asyncio.Event()
+    p = FakeProvider(hold=hold)
+    gone = {"flag": False}
+
+    async def is_gone():
+        return gone["flag"]
+
+    async def go(gw, p):
+        first = asyncio.create_task(gw.dispatch(req(key="in-flight")))
+        await asyncio.sleep(0.02)
+        waiting = asyncio.create_task(gw.dispatch(req(key="gone"), is_gone=is_gone))
+        await asyncio.sleep(0.02)
+        gone["flag"] = True                    # the worker crashed while its search waited
+        res = await asyncio.wait_for(waiting, 2)
+        hold.set()
+        await first
+        await asyncio.sleep(0.1)               # time for the loop to pass the dropped request
+        return res, dict(gw.drops)
+
+    res, drops = run(go, provider=p)
+    assert (res.status, res.reason, res.request_id) == ("dropped", "client_gone", None)
+    assert p.keys == ["in-flight"]             # no provider call for the request whose caller left
+    assert drops[("t", "client_gone")] == 1
+    evs = [c.EventRecord.from_json(f[c.EVENT_FIELD]) for _i, f in r.xrange(c.EVENT_STREAM)]
+    assert any(e.event == "gateway.dropped" and e.fields["reason"] == "client_gone" for e in evs)
+
+
+def test_a_caller_that_disconnects_after_its_call_started_is_not_dropped():
+    """A call already in flight finishes (it still counts as an upstream call); no client_gone drop is recorded."""
+    hold = asyncio.Event()
+    p = FakeProvider(hold=hold)
+    gone = {"flag": False}
+
+    async def is_gone():
+        return gone["flag"]
+
+    async def go(gw, p):
+        t = asyncio.create_task(gw.dispatch(req(key="mine"), is_gone=is_gone))
+        await asyncio.sleep(0.02)              # the call has started at the provider
+        gone["flag"] = True
+        await asyncio.sleep(0.15)
+        hold.set()
+        res = await asyncio.wait_for(t, 2)
+        return res, dict(gw.drops)
+
+    res, drops = run(go, provider=p)
+    assert res.status == "ok" and p.keys == ["mine"]
+    assert ("t", "client_gone") not in drops
+
+
+def test_a_cancelled_caller_is_counted_as_client_gone():
+    """The older path, a cancelled task, now records the drop as well as skipping the call."""
+    hold = asyncio.Event()
+    p = FakeProvider(hold=hold)
+
+    async def go(gw, p):
+        first = asyncio.create_task(gw.dispatch(req(key="in-flight")))
+        await asyncio.sleep(0.02)
+        waiting = asyncio.create_task(gw.dispatch(req(key="gone")))
+        await asyncio.sleep(0.01)
+        waiting.cancel()
+        await asyncio.sleep(0.01)
+        hold.set()
+        await first
+        await asyncio.sleep(0.1)
+        return dict(gw.drops)
+
+    drops = run(go, provider=p)
+    assert p.keys == ["in-flight"]
+    assert drops[("t", "client_gone")] == 1
+
+
 def test_events_queued_sent_and_dropped(r):
     async def go(gw, p):
         await gw.dispatch(req(key="ok"))

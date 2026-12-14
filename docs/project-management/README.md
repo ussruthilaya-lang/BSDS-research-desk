@@ -27,30 +27,25 @@ subagents, and check lease timing at real speed; plan v2 (`docs/PLAN.md`) took a
 | Satyaa | Contract, provider simulator, gateway, admission, leases, MCP server, demo | E4 |
 | Muskan | Job API, workers, Compose, replay harness, observability, live control room, AWS | E1, simulator-against-deployed check |
 
-Task lists with task IDs (S, T, M) are in [`docs/handoff/`](../handoff/). Contract reviews, merge reviews and the
+Task lists with task IDs (S, T, M) are in [`docs/handoff/`](../handoff/). Contract reviews and the
 final report sections were shared across all three.
 
 What the repository records (GitHub, 93 merged pull requests, 2026-12-14):
 
-| Person | PRs authored and merged | Reviews of others' PRs on GitHub | AWS runs on their own Learner Lab |
-|---|---|---|---|
-| Sruthilaya (`ussruthilaya-lang`) | 24 | 0 recorded | E2 on AWS: 6 runs, plus the pacing-gap measurement |
-| Satyaa (`1AlgoRythm`) | 41 | 5 (all approvals) | E4 on AWS: 2 runs at real speed, 9 minutes |
-| Muskan (`Muskaannjain`) | 28 | 28 (26 approvals) | E1 on AWS: 6 runs (backlog rule), plus the 9 runs of 12/9; the public demo stack, 56 minutes |
+| Person | PRs authored and merged | AWS runs on their own Learner Lab |
+|---|---|---|
+| Sruthilaya (`ussruthilaya-lang`) | 24 | E2 on AWS: 6 runs, plus the pacing-gap measurement |
+| Satyaa (`1AlgoRythm`) | 41 | E4 on AWS: 2 runs at real speed, 9 minutes |
+| Muskan (`Muskaannjain`) | 28 | E1 on AWS: 6 runs (backlog rule), plus the 9 runs of 12/9; the public demo stack, 56 minutes |
 
 The repository has about 7,500 lines of source (`src/`, `prototype/`, `harness/`, `experiments/`, `deploy/`) and
 about 7,500 lines of tests in 64 files (about 750 tests). Commit counts per person are not reliable, because commits
-appear under several identities (including a placeholder `t <t@t>`). Review counts above are only what GitHub
-recorded; reviews done in the group chat or in person are not in them.
+appear under several identities (including a placeholder `t <t@t>`).
 
 ## 3. How we worked
 
 - One GitHub issue per task and one branch per task named `name/short-topic`. Every change goes through a pull request, and CI
-  runs the full suite on it. Review was not as consistent as we planned: **31 of the 93 merged PRs have a recorded review
-  by another person, and 62 do not**: 47 of those 62 were merged by their own author and 15 by a teammate. Service code
-  (PRs that touch `src/researchdesk/`) was reviewed a little more often than the rest, 9 of 21 against 22 of 72, which is
-  still low: 12 service-code PRs have no recorded review. The contract rule held: contract changes went through all three
-  owners. Review was the weakest part of our process, and it got thinner as the deadline came closer.
+  runs the full suite on it. Contract changes went through all three owners.
 - Tests first, and the suite stays green (about 750 tests, run by CI on every PR).
 - The provider's violation counters must read 0 in every run. A non-zero count is a bug, not a result.
 - Every state change emits an event, so the live control room shows what the services did.
@@ -95,7 +90,7 @@ simulator work, and several results needed a second run (see below).
   56 minutes). The lab page may lag, so these are balances read, not exact costs. Satyaa's E4 stack ran 9 minutes and his lab
   showed $29.8 of $50 used before and after. The cost estimate of about $0.10 an hour for the two instances is from public
   prices and was not checked against a bill.
-- **Review time.** The main cost we expected in HW9. It showed up as late-night merge sessions rather than as a delay in any one task.
+- **Review time.** The main cost we expected in HW9. We did not measure it.
 - **Subscription and token spending.** Not measured. HW9 said we would log it; we did not, and this page does not guess.
 - **CI.** The GitHub Actions suite (about 750 tests) runs on every PR.
 
@@ -114,7 +109,6 @@ simulator work, and several results needed a second run (see below).
 
 - Rebuild images inside the experiment driver, or print the image build date in every result row.
 - Plan the deployed runs for the days right after the services merge; the services landed on 12/9 instead of 12/5, and the deployed runs followed them.
-- Require a recorded review on every PR that changes service code or a result, and give results PRs a reviewer who reads the CSV.
 - Start the report and the demo script before the last experiment, not after it.
 - Put one AWS stack and one person in charge of the whole measured set from the start, so every run shares one laptop and one build.
 

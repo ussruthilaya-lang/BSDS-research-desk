@@ -1,6 +1,5 @@
 """The Experiment 2 and 3 sweeps (task S5): grid shape, contract columns, clean rows, CSV helpers."""
 import math
-from pathlib import Path
 
 import pytest
 

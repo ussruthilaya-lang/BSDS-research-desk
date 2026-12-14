@@ -1,7 +1,6 @@
 """Staleness in the simulator: the cache layer counts a hit as stale when the cached answer's corpus version is
 older than the provider's version now (docs/contracts.md section 8). A result fetched from the provider is never
 stale; with no version changes (version_every = 0) nothing is. The frozen E2 sweep does not use this."""
-import pytest
 
 from gateway import Gateway
 from reuse import ReuseLayer

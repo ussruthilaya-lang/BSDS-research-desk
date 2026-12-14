@@ -8,7 +8,6 @@ from pathlib import Path
 
 import pytest
 
-import sweep
 from experiments.e2 import points, run_compose
 
 OUT = Path("results/deployed/e2_test.csv")

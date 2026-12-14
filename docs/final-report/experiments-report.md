@@ -43,7 +43,7 @@
 
 | Limit | Why | Future work |
 |---|---|---|
-| AWS (backlog rule) is +16% at 6 jobs a minute, +12% at 2.5 | Consistent in all 3 seeds: 72 to 74 on-time briefs a run against the simulator's 62 to 63; cause not measured | Log per-call timing on AWS and compare it with the simulator |
+| AWS (backlog rule) is +16% at 6 jobs a minute, +12% at 2.5 | Above the simulator in all 3 seeds; at 6 jobs a minute 72 to 74 on-time briefs a run against the simulator's 62 to 63 (at 2.5: 60 to 68 against 54 to 61); cause not measured | Log per-call timing on AWS and compare it with the simulator |
 | 1 and 2 workers deployed on Compose only | 7 of 8 points within 15% of the simulator (worst +18%, 0.43 against 0.37 briefs a minute) | Run them on AWS |
 | Deployed wasted calls differ from the simulator by 13% to 61% | Partly a counting difference: the simulator counts a call as used only if it is in the brief, the harness any step of a good job. Counted alike, 5 of 9 Compose points match within 15% | Count used calls one way in both |
 
